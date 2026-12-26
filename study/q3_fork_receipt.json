@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "77b6475e0d51171e601d8ac785a2848ea90a48bcf9a6901c6bc1a049f5dd5bf4",
+  "batch": 768,
+  "batches": 48,
+  "checkpoint_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "choices": [
+    "=A",
+    "=B"
+  ],
+  "context": 3072,
+  "decimals": 8,
+  "engine": "0.3.38",
+  "export_sha256": "b73f86d2e9c6bd54b1f185d0ba2999e44914a6b1c7d4ab1c79e46b963c0394c2",
+  "fixed_sha256": "1ad9f46c3b7c9f1df06a58444621d8a0cd387049a6672363589e40f89d9a1c30",
+  "forks": 10752,
+  "group": 32,
+  "max_abs_logp_drift": 3.6736507300000003,
+  "mean_abs_logp_drift": 0.4300074267643229,
+  "model": "q3",
+  "nodes": 72546,
+  "numpy": "2.3.5",
+  "observed_log_probs": 21504,
+  "prior_order": [
+    "",
+    "A",
+    "B",
+    "AA",
+    "AB",
+    "BA",
+    "BB"
+  ],
+  "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+  "rows": 1536,
+  "source_sha256": "72f0528f0a04b5db2c4368a44be66375b4d3cd3adc60d2050affa404f3fdf5d3",
+  "threads": 4,
+  "true_path_comparisons": 4608,
+  "units": "natural_log_probability",
+  "version": 1
+}

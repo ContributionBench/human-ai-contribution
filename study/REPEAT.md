@@ -1,0 +1,7 @@
+# Additional reliability check
+
+We decided to request one additional response to every value prompt while the first collection was in progress. The existing plan, generator, primary contrasts and models remain fixed. The primary score uses the original request per cell. This extra panel is a repetition of the same 1,536 prompts per generator with a new request order. Responses need distinct request receipts, but identical text is legitimate. The provider does not guarantee independence or stationarity.
+
+Apply every predictor unchanged. Report the same primary utility on the second set, decisions that disagree across draws, and a second outcome ranking by the sum of the two observed weighted utilities per arm. Repeated data are paired within the original 96 cases. Do not double the source count. A predictor that simply uses the other draw of the same model is an information-rich baseline. It is allowed a separate response from the exact target generator for every prompt. The baseline cannot be used to compute the utility on the very draw that produced that prediction.
+
+Exploratory comparators also include masked and unmasked controls, other models' actions, and a finite grammar over Qwen3's three decision forks. These require extra information or inference. A score using ground-truth action rewards needs the solution key. The benchmark tests how well controlled prompt effects predict utility changes when such a key exists.

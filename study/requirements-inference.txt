@@ -1,0 +1,6 @@
+# For local inference only. Replay uses Python 3.12 standard library.
+llama-cpp-python==0.3.38
+numpy==2.3.5
+diskcache==5.6.4
+Jinja2==3.1.6
+MarkupSafe==3.0.4

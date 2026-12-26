@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="336" viewBox="0 0 980 336" role="img" aria-labelledby="title desc">
+<title id="title">Does grading improve the ranking of disclosures?</title>
+<desc id="desc">H_TR minus pooling in ranking points. All three paired 95% intervals include zero.</desc>
+<rect width="980" height="336" fill="#f6f8f6" rx="14"/>
+<g fill="#193137" font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="41" font-size="24" font-weight="bold">H_TR minus pooled likelihood</text>
+<text x="30" y="69" font-size="17" fill="#38585b">Ranking points · paired 95% intervals across 96 cases</text>
+<g font-size="15" fill="#445e61">
+<text x="218" y="107">Favors pooling</text>
+<text x="736" y="107" text-anchor="end">Favors H_TR</text>
+<text x="949" y="107" text-anchor="end">Gap [95% interval]</text></g>
+<path d="M218 122 V282" stroke="#d3dfdb" stroke-width="1.5"/>
+<text x="218" y="309" text-anchor="middle" font-size="16">-3</text>
+<path d="M292 122 V282" stroke="#d3dfdb" stroke-width="1.5"/>
+<text x="292" y="309" text-anchor="middle" font-size="16">-2</text>
+<path d="M366 122 V282" stroke="#d3dfdb" stroke-width="1.5"/>
+<text x="366" y="309" text-anchor="middle" font-size="16">-1</text>
+<path d="M440 122 V282" stroke="#284c51" stroke-width="1.5"/>
+<text x="440" y="309" text-anchor="middle" font-weight="bold" font-size="16">0</text>
+<path d="M514 122 V282" stroke="#d3dfdb" stroke-width="1.5"/>
+<text x="514" y="309" text-anchor="middle" font-size="16">+1</text>
+<path d="M588 122 V282" stroke="#d3dfdb" stroke-width="1.5"/>
+<text x="588" y="309" text-anchor="middle" font-size="16">+2</text>
+<path d="M662 122 V282" stroke="#d3dfdb" stroke-width="1.5"/>
+<text x="662" y="309" text-anchor="middle" font-size="16">+3</text>
+<path d="M736 122 V282" stroke="#d3dfdb" stroke-width="1.5"/>
+<text x="736" y="309" text-anchor="middle" font-size="16">+4</text>
+<text x="30" y="154" font-size="19" font-weight="bold">Qwen3 0.6B</text>
+<path d="M280.68 148 H475.26 M280.68 141v14 M475.26 141v14" stroke="#007466" stroke-width="3"/>
+<circle cx="377.17" cy="148" r="8" fill="#007466" stroke="#fff" stroke-width="2"/>
+<text x="949" y="154" text-anchor="end" font-size="17">−0.85 [−2.15, +0.48]</text>
+<text x="30" y="208" font-size="19" font-weight="bold">Qwen2.5 0.5B</text>
+<path d="M430.63 202 H707.32 M430.63 195v14 M707.32 195v14" stroke="#007466" stroke-width="3"/>
+<circle cx="568.54" cy="202" r="8" fill="#007466" stroke="#fff" stroke-width="2"/>
+<text x="949" y="208" text-anchor="end" font-size="17">+1.74 [−0.13, +3.61]</text>
+<text x="30" y="262" font-size="19" font-weight="bold">SmolLM2 360M</text>
+<path d="M391.89 256 H650.24 M391.89 249v14 M650.24 249v14" stroke="#007466" stroke-width="3"/>
+<circle cx="523.77" cy="256" r="8" fill="#007466" stroke="#fff" stroke-width="2"/>
+<text x="949" y="262" text-anchor="end" font-size="17">+1.13 [−0.65, +2.84]</text>
+</g></svg>

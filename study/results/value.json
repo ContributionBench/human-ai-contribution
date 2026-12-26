@@ -1,0 +1,3173 @@
+{
+  "evaluators": {
+    "q25": {
+      "by_family": {
+        "appointments": {
+          "binary_htr": 0.5092230902777778,
+          "count": 0.5,
+          "graded_htr": 0.5126591435185185,
+          "graded_information": 0.5051359953703703,
+          "graded_on_binary_support": 0.5102719907407408,
+          "graded_probability": 0.5031828703703703,
+          "masked_raw": 0.5250651041666666,
+          "positive_support_equal": 0.5082465277777778,
+          "positive_support_raw": 0.5061487268518519,
+          "raw_common": 0.5052083333333334,
+          "raw_full": 0.5052083333333334,
+          "solver_headroom": 0.5631510416666666,
+          "solver_prior": 0.5892650462962963,
+          "tie": 0.5,
+          "uniform_semantic": 0.5106336805555556
+        },
+        "capacity": {
+          "binary_htr": 0.5174334490740741,
+          "count": 0.5,
+          "graded_htr": 0.5209418402777778,
+          "graded_information": 0.5084273726851852,
+          "graded_on_binary_support": 0.5180121527777778,
+          "graded_probability": 0.4991319444444444,
+          "masked_raw": 0.529296875,
+          "positive_support_equal": 0.5117910879629629,
+          "positive_support_raw": 0.5073784722222222,
+          "raw_common": 0.5083188657407408,
+          "raw_full": 0.5083188657407408,
+          "solver_headroom": 0.5424985532407408,
+          "solver_prior": 0.585720486111111,
+          "tie": 0.5,
+          "uniform_semantic": 0.515842013888889
+        },
+        "intervals": {
+          "binary_htr": 0.5263310185185185,
+          "count": 0.5,
+          "graded_htr": 0.5299840856481481,
+          "graded_information": 0.5064019097222222,
+          "graded_on_binary_support": 0.5322265625,
+          "graded_probability": 0.5070167824074074,
+          "masked_raw": 0.535373263888889,
+          "positive_support_equal": 0.5192418981481481,
+          "positive_support_raw": 0.4928385416666667,
+          "raw_common": 0.4947916666666667,
+          "raw_full": 0.4947916666666667,
+          "solver_headroom": 0.5644892939814815,
+          "solver_prior": 0.6145109953703703,
+          "tie": 0.5,
+          "uniform_semantic": 0.5079571759259259
+        },
+        "tariffs": {
+          "binary_htr": 0.5164207175925927,
+          "count": 0.5,
+          "graded_htr": 0.5243417245370371,
+          "graded_information": 0.5061848958333334,
+          "graded_on_binary_support": 0.5170717592592592,
+          "graded_probability": 0.5251012731481481,
+          "masked_raw": 0.5103443287037037,
+          "positive_support_equal": 0.5172887731481481,
+          "positive_support_raw": 0.5029658564814815,
+          "raw_common": 0.5101273148148148,
+          "raw_full": 0.5101273148148148,
+          "solver_headroom": 0.5431134259259259,
+          "solver_prior": 0.5546151620370371,
+          "tie": 0.5,
+          "uniform_semantic": 0.5167100694444444
+        }
+      },
+      "by_writer": {
+        "L": {
+          "binary_htr": 0.5014829282407408,
+          "count": 0.5,
+          "graded_htr": 0.5063657407407408,
+          "graded_information": 0.4935619212962963,
+          "graded_on_binary_support": 0.5022063078703703,
+          "graded_probability": 0.4923683449074074,
+          "masked_raw": 0.5141420717592592,
+          "positive_support_equal": 0.5009403935185185,
+          "positive_support_raw": 0.4916087962962963,
+          "raw_common": 0.5007233796296297,
+          "raw_full": 0.5007233796296297,
+          "solver_headroom": 0.5203631365740741,
+          "solver_prior": 0.5787037037037037,
+          "tie": 0.5,
+          "uniform_semantic": 0.505642361111111
+        },
+        "M": {
+          "binary_htr": 0.5125868055555556,
+          "count": 0.5,
+          "graded_htr": 0.5118995949074074,
+          "graded_information": 0.5217737268518519,
+          "graded_on_binary_support": 0.5130208333333334,
+          "graded_probability": 0.5069444444444444,
+          "masked_raw": 0.5260778356481481,
+          "positive_support_equal": 0.505859375,
+          "positive_support_raw": 0.519748263888889,
+          "raw_common": 0.5214120370370371,
+          "raw_full": 0.5214120370370371,
+          "solver_headroom": 0.5358796296296297,
+          "solver_prior": 0.5384837962962963,
+          "tie": 0.5,
+          "uniform_semantic": 0.5101273148148148
+        },
+        "S": {
+          "binary_htr": 0.5415581597222222,
+          "count": 0.5,
+          "graded_htr": 0.5485026041666666,
+          "graded_information": 0.5142867476851852,
+          "graded_on_binary_support": 0.5452835648148148,
+          "graded_probability": 0.5245949074074074,
+          "masked_raw": 0.5397135416666666,
+          "positive_support_equal": 0.539279513888889,
+          "positive_support_raw": 0.5067997685185185,
+          "raw_common": 0.4998553240740741,
+          "raw_full": 0.4998553240740741,
+          "solver_headroom": 0.5955584490740741,
+          "solver_prior": 0.6144386574074074,
+          "tie": 0.5,
+          "uniform_semantic": 0.5238715277777778
+        },
+        "T": {
+          "binary_htr": 0.5137803819444444,
+          "count": 0.5,
+          "graded_htr": 0.5211588541666666,
+          "graded_information": 0.49652777777777773,
+          "graded_on_binary_support": 0.5170717592592592,
+          "graded_probability": 0.510525173611111,
+          "masked_raw": 0.5201461226851852,
+          "positive_support_equal": 0.5104890046296297,
+          "positive_support_raw": 0.49117476851851855,
+          "raw_common": 0.4964554398148148,
+          "raw_full": 0.4964554398148148,
+          "solver_headroom": 0.5614510995370371,
+          "solver_prior": 0.6124855324074074,
+          "tie": 0.5,
+          "uniform_semantic": 0.511501736111111
+        }
+      },
+      "htr": {
+        "bootstrap95": [
+          0.5027036313657407,
+          0.5425618489583334
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.5126591435185185,
+          "capacity": 0.5209418402777778,
+          "intervals": 0.5299840856481481,
+          "tariffs": 0.5243417245370371
+        },
+        "mean": 0.5219816984953703,
+        "negative": 0,
+        "omit_family": [
+          0.5193142361111112,
+          0.5250892168209877
+        ],
+        "positive": 96
+      },
+      "htr_minus": {
+        "binary_htr": {
+          "bootstrap95": [
+            -0.000940393518518518,
+            0.010398582175925916
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0034360532407407413,
+            "capacity": 0.0035083912037037015,
+            "intervals": 0.0036530671296296294,
+            "tariffs": 0.007921006944444432
+          },
+          "mean": 0.004629629629629626,
+          "negative": 50,
+          "omit_family": [
+            0.0035325038580246906,
+            0.0050274884259259205
+          ],
+          "positive": 45
+        },
+        "count": {
+          "bootstrap95": [
+            0.002703631365740734,
+            0.04256184895833332
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.01265914351851851,
+            "capacity": 0.020941840277777773,
+            "intervals": 0.02998408564814814,
+            "tariffs": 0.024341724537037035
+          },
+          "mean": 0.021981698495370364,
+          "negative": 45,
+          "omit_family": [
+            0.019314236111111105,
+            0.02508921682098765
+          ],
+          "positive": 51
+        },
+        "graded_information": {
+          "bootstrap95": [
+            -0.0012839988425925927,
+            0.03294994212962962
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.007523148148148144,
+            "capacity": 0.012514467592592586,
+            "intervals": 0.02358217592592593,
+            "tariffs": 0.018156828703703692
+          },
+          "mean": 0.015444155092592587,
+          "negative": 46,
+          "omit_family": [
+            0.012731481481481474,
+            0.018084490740740738
+          ],
+          "positive": 50
+        },
+        "graded_on_binary_support": {
+          "bootstrap95": [
+            -0.0034360532407407478,
+            0.008553964120370362
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0023871527777777645,
+            "capacity": 0.0029296874999999952,
+            "intervals": -0.00224247685185186,
+            "tariffs": 0.007269965277777776
+          },
+          "mean": 0.002586082175925919,
+          "negative": 47,
+          "omit_family": [
+            0.0010247878086419666,
+            0.004195601851851845
+          ],
+          "positive": 48
+        },
+        "graded_probability": {
+          "bootstrap95": [
+            0.0035988136574074,
+            0.023853443287037025
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.009476273148148145,
+            "capacity": 0.021809895833333325,
+            "intervals": 0.022967303240740727,
+            "tariffs": -0.0007595486111111142
+          },
+          "mean": 0.013373480902777771,
+          "negative": 39,
+          "omit_family": [
+            0.010175540123456785,
+            0.01808449074074073
+          ],
+          "positive": 57
+        },
+        "masked_raw": {
+          "bootstrap95": [
+            -0.015398943865740748,
+            0.009512442129629617
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.01240596064814817,
+            "capacity": -0.008355034722222229,
+            "intervals": -0.005389178240740744,
+            "tariffs": 0.013997395833333324
+          },
+          "mean": -0.0030381944444444545,
+          "negative": 58,
+          "omit_family": [
+            -0.008716724537037047,
+            8.439429012345071e-05
+          ],
+          "positive": 38
+        },
+        "positive_support_equal": {
+          "bootstrap95": [
+            0.0028844762731481464,
+            0.01297562210648147
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.004412615740740727,
+            "capacity": 0.009150752314814813,
+            "intervals": 0.010742187499999995,
+            "tariffs": 0.007052951388888879
+          },
+          "mean": 0.007839626736111103,
+          "negative": 39,
+          "omit_family": [
+            0.006872106481481473,
+            0.008981963734567895
+          ],
+          "positive": 55
+        },
+        "positive_support_raw": {
+          "bootstrap95": [
+            0.0015823929398148036,
+            0.03823965567129629
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.006510416666666657,
+            "capacity": 0.013563368055555533,
+            "intervals": 0.03714554398148148,
+            "tariffs": 0.021375868055555552
+          },
+          "mean": 0.019648799189814808,
+          "negative": 45,
+          "omit_family": [
+            0.013816550925925914,
+            0.02402826003086419
+          ],
+          "positive": 49
+        },
+        "raw_common": {
+          "bootstrap95": [
+            -0.0012659143518518555,
+            0.036123770254629615
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.007450810185185179,
+            "capacity": 0.012622974537037026,
+            "intervals": 0.03519241898148148,
+            "tariffs": 0.01421440972222221
+          },
+          "mean": 0.017370153356481472,
+          "negative": 42,
+          "omit_family": [
+            0.011429398148148138,
+            0.020676601080246906
+          ],
+          "positive": 54
+        },
+        "raw_full": {
+          "bootstrap95": [
+            -0.0012659143518518555,
+            0.036123770254629615
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.007450810185185179,
+            "capacity": 0.012622974537037026,
+            "intervals": 0.03519241898148148,
+            "tariffs": 0.01421440972222221
+          },
+          "mean": 0.017370153356481472,
+          "negative": 42,
+          "omit_family": [
+            0.011429398148148138,
+            0.020676601080246906
+          ],
+          "positive": 54
+        },
+        "solver_headroom": {
+          "bootstrap95": [
+            -0.05523003472222222,
+            -0.007658781828703711
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.05049189814814817,
+            "capacity": -0.021556712962962965,
+            "intervals": -0.034505208333333336,
+            "tariffs": -0.018771701388888885
+          },
+          "mean": -0.031331380208333336,
+          "negative": 56,
+          "omit_family": [
+            -0.03551793981481482,
+            -0.024944540895061727
+          ],
+          "positive": 40
+        },
+        "solver_prior": {
+          "bootstrap95": [
+            -0.08766456886574074,
+            -0.040247034143518524
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.07660590277777778,
+            "capacity": -0.06477864583333333,
+            "intervals": -0.08452690972222222,
+            "tariffs": -0.030273437500000003
+          },
+          "mean": -0.06404622395833333,
+          "negative": 69,
+          "omit_family": [
+            -0.07530381944444445,
+            -0.057219328703703706
+          ],
+          "positive": 27
+        },
+        "tie": {
+          "bootstrap95": [
+            0.002703631365740734,
+            0.04256184895833332
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.01265914351851851,
+            "capacity": 0.020941840277777773,
+            "intervals": 0.02998408564814814,
+            "tariffs": 0.024341724537037035
+          },
+          "mean": 0.021981698495370364,
+          "negative": 45,
+          "omit_family": [
+            0.019314236111111105,
+            0.02508921682098765
+          ],
+          "positive": 51
+        },
+        "uniform_semantic": {
+          "bootstrap95": [
+            -0.0021882233796296415,
+            0.020372178819444444
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.002025462962962958,
+            "capacity": 0.005099826388888879,
+            "intervals": 0.02202690972222222,
+            "tariffs": 0.0076316550925925875
+          },
+          "mean": 0.00919596354166666,
+          "negative": 42,
+          "omit_family": [
+            0.004918981481481475,
+            0.011586130401234561
+          ],
+          "positive": 54
+        }
+      },
+      "likelihood": {
+        "base_means": [
+          9.4102514353125,
+          1.1523563844791667,
+          1.3638933816666665,
+          27.861491
+        ],
+        "minimum_B": 0.08746368,
+        "receipt_prediction_shift": {
+          "binary_htr": {
+            "above_margin": 0.8680555555555556,
+            "absolute": 0.11583381309233395,
+            "n": 4608,
+            "signed": -0.006023212703547236
+          },
+          "graded_htr": {
+            "above_margin": 0.8556857638888888,
+            "absolute": 0.10185095472333038,
+            "n": 4608,
+            "signed": -0.006023212703547237
+          },
+          "positive_support_raw": {
+            "above_margin": 0.8645833333333334,
+            "absolute": 0.07353548995902762,
+            "n": 4608,
+            "signed": 0.06440583174124205
+          },
+          "raw_full": {
+            "above_margin": 1.0,
+            "absolute": 0.6512301870773746,
+            "n": 4608,
+            "signed": 0.6512301870773746
+          },
+          "uniform_semantic": {
+            "above_margin": 0.9908854166666666,
+            "absolute": 0.22873205424029702,
+            "n": 4608,
+            "signed": 0.22122835508102928
+          }
+        },
+        "receipt_share": 0.7004781977272253
+      },
+      "omitted": {},
+      "predictions_per_method": 13824,
+      "primary_count_including_roles": 55296,
+      "roles": {
+        "both_tied": 1447,
+        "by_kind": {
+          "dominance": {
+            "both_tied": 0,
+            "gap": 0.0,
+            "half_credit": 3091,
+            "losses": 12334,
+            "negative": 14712,
+            "over_shared": -0.47715552805280526,
+            "pairs": 4848,
+            "positive": 14376,
+            "prediction_ties": 3091,
+            "reader_comparisons": 29088,
+            "role_ceiling": 1.0,
+            "shared_ceiling": 1.0,
+            "ties": 0,
+            "unavailable": 0,
+            "utility": 0.5228444719471947,
+            "wins": 13663
+          },
+          "identical": {
+            "both_tied": 1339,
+            "gap": 0.0,
+            "half_credit": 12156,
+            "losses": 0,
+            "negative": 0,
+            "over_shared": 0.0,
+            "pairs": 2026,
+            "positive": 0,
+            "prediction_ties": 1339,
+            "reader_comparisons": 12156,
+            "role_ceiling": 0.5,
+            "shared_ceiling": 0.5,
+            "ties": 12156,
+            "unavailable": 0,
+            "utility": 0.5,
+            "wins": 0
+          },
+          "swap": {
+            "both_tied": 0,
+            "gap": 0.5,
+            "half_credit": 1416,
+            "losses": 4583,
+            "negative": 5745,
+            "over_shared": 0.03951261966927763,
+            "pairs": 1915,
+            "positive": 5745,
+            "prediction_ties": 1416,
+            "reader_comparisons": 11490,
+            "role_ceiling": 1.0,
+            "shared_ceiling": 0.5,
+            "ties": 0,
+            "unavailable": 0,
+            "utility": 0.5395126196692777,
+            "wins": 5491
+          },
+          "two_vs_one": {
+            "both_tied": 108,
+            "gap": 0.0,
+            "half_credit": 1048,
+            "losses": 660,
+            "negative": 796,
+            "over_shared": -0.29547228727556596,
+            "pairs": 427,
+            "positive": 912,
+            "prediction_ties": 302,
+            "reader_comparisons": 2562,
+            "role_ceiling": 0.8333333333333334,
+            "shared_ceiling": 0.8333333333333334,
+            "ties": 854,
+            "unavailable": 0,
+            "utility": 0.5378610460577674,
+            "wins": 854
+          }
+        },
+        "gap": 0.10389539930555555,
+        "half_credit": 17711,
+        "losses": 17577,
+        "negative": 21253,
+        "over_shared": -0.2564832899305556,
+        "pairs": 9216,
+        "positive": 21033,
+        "prediction_ties": 6148,
+        "reader_comparisons": 55296,
+        "role_ceiling": 0.8823603877314815,
+        "shared_ceiling": 0.7784649884259259,
+        "swap_exchanges": {
+          "aligned": 418,
+          "opposed": 213,
+          "partial_aligned": 820,
+          "partial_opposed": 322,
+          "unchanged": 3972
+        },
+        "swap_fraction": 0.2077907986111111,
+        "swap_utility": 0.5395126196692777,
+        "ties": 13010,
+        "unavailable": 0,
+        "utility": 0.5219816984953703,
+        "varying_fraction": 0.2541232638888889,
+        "wins": 20008
+      },
+      "target_ties": 13010,
+      "ties": {
+        "binary_htr": 1358,
+        "count": 13824,
+        "graded_htr": 1537,
+        "graded_information": 1494,
+        "graded_on_binary_support": 1320,
+        "graded_probability": 6549,
+        "masked_raw": 1326,
+        "positive_support_equal": 1710,
+        "positive_support_raw": 1398,
+        "raw_common": 1842,
+        "raw_full": 1842,
+        "solver_headroom": 808,
+        "tie": 13824,
+        "uniform_semantic": 1356
+      },
+      "utility": {
+        "all": {
+          "binary_htr": 0.5397063078703704,
+          "count": 0.6362955729166667,
+          "graded_htr": 0.5462836371527778,
+          "graded_information": 0.5527398003472223,
+          "graded_on_binary_support": 0.5411494502314814,
+          "graded_probability": 0.5207320601851851,
+          "masked_raw": 0.5493760850694445,
+          "positive_support_equal": 0.5441080729166666,
+          "positive_support_raw": 0.5525318287037037,
+          "raw_common": 0.5254304108796296,
+          "raw_full": 0.5254304108796296,
+          "solver_headroom": 0.6461642795138889,
+          "solver_prior": 0.6535590277777777,
+          "tie": 0.5,
+          "uniform_semantic": 0.527466724537037
+        },
+        "equal_priority": {
+          "binary_htr": 0.5062934027777778,
+          "count": 0.4982638888888889,
+          "graded_htr": 0.5100911458333334,
+          "graded_information": 0.4977756076388889,
+          "graded_on_binary_support": 0.5076497395833334,
+          "graded_probability": 0.5025499131944444,
+          "masked_raw": 0.5059678819444444,
+          "positive_support_equal": 0.5110677083333334,
+          "positive_support_raw": 0.4991319444444444,
+          "raw_common": 0.5024956597222222,
+          "raw_full": 0.5024956597222222,
+          "solver_headroom": 0.5123697916666666,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5149739583333334
+        },
+        "mixed_receipt": {
+          "binary_htr": 0.5135995370370371,
+          "count": 0.5,
+          "graded_htr": 0.5176504629629629,
+          "graded_information": 0.5077582465277778,
+          "graded_on_binary_support": 0.5149739583333334,
+          "graded_probability": 0.5042317708333334,
+          "masked_raw": 0.5224971064814815,
+          "positive_support_equal": 0.5091869212962963,
+          "positive_support_raw": 0.5051359953703703,
+          "raw_common": 0.5083188657407408,
+          "raw_full": 0.5083188657407408,
+          "solver_headroom": 0.5532769097222222,
+          "solver_prior": 0.5862991898148148,
+          "tie": 0.5,
+          "uniform_semantic": 0.5064380787037037
+        },
+        "one": {
+          "binary_htr": 0.4994212962962963,
+          "count": 0.5,
+          "graded_htr": 0.5139973958333334,
+          "graded_information": 0.4987883391203704,
+          "graded_on_binary_support": 0.4998372395833333,
+          "graded_probability": 0.5015371817129629,
+          "masked_raw": 0.515842013888889,
+          "positive_support_equal": 0.5144675925925926,
+          "positive_support_raw": 0.4974320023148148,
+          "raw_common": 0.5054976851851852,
+          "raw_full": 0.5054976851851852,
+          "solver_headroom": 0.5522099247685185,
+          "solver_prior": 0.5818865740740741,
+          "tie": 0.5,
+          "uniform_semantic": 0.5161313657407408
+        },
+        "primary": {
+          "binary_htr": 0.5173520688657408,
+          "count": 0.5,
+          "graded_htr": 0.5219816984953703,
+          "graded_information": 0.5065375434027778,
+          "graded_on_binary_support": 0.5193956163194444,
+          "graded_probability": 0.5086082175925926,
+          "masked_raw": 0.5250198929398148,
+          "positive_support_equal": 0.5141420717592592,
+          "positive_support_raw": 0.5023328993055556,
+          "raw_common": 0.504611545138889,
+          "raw_full": 0.504611545138889,
+          "solver_headroom": 0.5533130787037037,
+          "solver_prior": 0.5860279224537037,
+          "tie": 0.5,
+          "uniform_semantic": 0.5127857349537037
+        },
+        "receipt_only": {
+          "binary_htr": 0.4986979166666667,
+          "count": 0.5,
+          "graded_htr": 0.4985622829861111,
+          "graded_information": 0.49883355034722227,
+          "graded_on_binary_support": 0.49970160590277773,
+          "graded_probability": 0.49956597222222227,
+          "masked_raw": 0.4999728732638889,
+          "positive_support_equal": 0.4998372395833333,
+          "positive_support_raw": 0.4978841145833333,
+          "raw_common": 0.5023871527777778,
+          "raw_full": 0.5023871527777778,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.503200954861111
+        },
+        "same_receipt": {
+          "binary_htr": 0.5211046006944444,
+          "count": 0.5,
+          "graded_htr": 0.5263129340277778,
+          "graded_information": 0.5053168402777778,
+          "graded_on_binary_support": 0.5238172743055556,
+          "graded_probability": 0.5129846643518519,
+          "masked_raw": 0.5275426793981481,
+          "positive_support_equal": 0.5190972222222222,
+          "positive_support_raw": 0.49952980324074076,
+          "raw_common": 0.5009042245370371,
+          "raw_full": 0.5009042245370371,
+          "solver_headroom": 0.5533492476851852,
+          "solver_prior": 0.5857566550925926,
+          "tie": 0.5,
+          "uniform_semantic": 0.5191333912037037
+        },
+        "two": {
+          "binary_htr": 0.5352828414351852,
+          "count": 0.5,
+          "graded_htr": 0.5299660011574074,
+          "graded_information": 0.5142867476851852,
+          "graded_on_binary_support": 0.5389539930555556,
+          "graded_probability": 0.5156792534722222,
+          "masked_raw": 0.5341977719907408,
+          "positive_support_equal": 0.5138165509259259,
+          "positive_support_raw": 0.5072337962962963,
+          "raw_common": 0.5037254050925926,
+          "raw_full": 0.5037254050925926,
+          "solver_headroom": 0.554416232638889,
+          "solver_prior": 0.5901692708333334,
+          "tie": 0.5,
+          "uniform_semantic": 0.5094401041666666
+        }
+      },
+      "zero_margin": {
+        "binary_htr": 0.5176866319444444,
+        "count": 0.5,
+        "graded_htr": 0.5230034722222222,
+        "graded_information": 0.5057689525462963,
+        "graded_on_binary_support": 0.5190791377314815,
+        "graded_probability": 0.5115198206018519,
+        "masked_raw": 0.5240885416666666,
+        "positive_support_equal": 0.5141059027777778,
+        "positive_support_raw": 0.5030020254629629,
+        "raw_common": 0.5048828125,
+        "raw_full": 0.5048828125,
+        "solver_headroom": 0.5537471064814815,
+        "solver_prior": 0.5860279224537037,
+        "tie": 0.5,
+        "uniform_semantic": 0.5101273148148148
+      }
+    },
+    "q3": {
+      "by_family": {
+        "appointments": {
+          "binary_htr": 0.49468315972222227,
+          "count": 0.5,
+          "graded_htr": 0.4905960648148148,
+          "graded_information": 0.5023148148148148,
+          "graded_on_binary_support": 0.49236834490740744,
+          "graded_probability": 0.5019892939814815,
+          "masked_raw": 0.4974681712962963,
+          "positive_support_equal": 0.48726851851851855,
+          "positive_support_raw": 0.5078848379629629,
+          "raw_common": 0.5122251157407408,
+          "raw_full": 0.5122251157407408,
+          "solver_headroom": 0.6043475115740741,
+          "solver_prior": 0.5892650462962963,
+          "tie": 0.5,
+          "uniform_semantic": 0.498046875
+        },
+        "capacity": {
+          "binary_htr": 0.4963469328703704,
+          "count": 0.5,
+          "graded_htr": 0.4889322916666667,
+          "graded_information": 0.4947193287037037,
+          "graded_on_binary_support": 0.49385127314814814,
+          "graded_probability": 0.49797453703703703,
+          "masked_raw": 0.4892578125,
+          "positive_support_equal": 0.4893663194444444,
+          "positive_support_raw": 0.5013020833333334,
+          "raw_common": 0.5057146990740741,
+          "raw_full": 0.5057146990740741,
+          "solver_headroom": 0.5853587962962963,
+          "solver_prior": 0.585720486111111,
+          "tie": 0.5,
+          "uniform_semantic": 0.4921875
+        },
+        "intervals": {
+          "binary_htr": 0.5121166087962963,
+          "count": 0.5,
+          "graded_htr": 0.5165653935185185,
+          "graded_information": 0.5081018518518519,
+          "graded_on_binary_support": 0.5093315972222222,
+          "graded_probability": 0.5225694444444444,
+          "masked_raw": 0.4988064236111111,
+          "positive_support_equal": 0.5214120370370371,
+          "positive_support_raw": 0.5169270833333334,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5988136574074074,
+          "solver_prior": 0.6145109953703703,
+          "tie": 0.5,
+          "uniform_semantic": 0.521267361111111
+        },
+        "tariffs": {
+          "binary_htr": 0.498046875,
+          "count": 0.5,
+          "graded_htr": 0.49410445601851855,
+          "graded_information": 0.4930555555555556,
+          "graded_on_binary_support": 0.49895109953703703,
+          "graded_probability": 0.5011574074074073,
+          "masked_raw": 0.49041521990740744,
+          "positive_support_equal": 0.4888599537037037,
+          "positive_support_raw": 0.49956597222222227,
+          "raw_common": 0.5062210648148148,
+          "raw_full": 0.5062210648148148,
+          "solver_headroom": 0.5340711805555556,
+          "solver_prior": 0.5546151620370371,
+          "tie": 0.5,
+          "uniform_semantic": 0.5024594907407408
+        }
+      },
+      "by_writer": {
+        "L": {
+          "binary_htr": 0.4997829861111111,
+          "count": 0.5,
+          "graded_htr": 0.49714265046296297,
+          "graded_information": 0.5111038773148148,
+          "graded_on_binary_support": 0.49855324074074076,
+          "graded_probability": 0.5052083333333334,
+          "masked_raw": 0.5012659143518519,
+          "positive_support_equal": 0.49189814814814814,
+          "positive_support_raw": 0.5190248842592592,
+          "raw_common": 0.5163483796296297,
+          "raw_full": 0.5163483796296297,
+          "solver_headroom": 0.5882884837962963,
+          "solver_prior": 0.5787037037037037,
+          "tie": 0.5,
+          "uniform_semantic": 0.5015914351851852
+        },
+        "M": {
+          "binary_htr": 0.5066912615740741,
+          "count": 0.5,
+          "graded_htr": 0.5055700231481481,
+          "graded_information": 0.4912109375,
+          "graded_on_binary_support": 0.5041594328703703,
+          "graded_probability": 0.5133101851851852,
+          "masked_raw": 0.4931640625,
+          "positive_support_equal": 0.509982638888889,
+          "positive_support_raw": 0.49370659722222227,
+          "raw_common": 0.5049189814814815,
+          "raw_full": 0.5049189814814815,
+          "solver_headroom": 0.5400752314814815,
+          "solver_prior": 0.5384837962962963,
+          "tie": 0.5,
+          "uniform_semantic": 0.5100549768518519
+        },
+        "S": {
+          "binary_htr": 0.4972149884259259,
+          "count": 0.5,
+          "graded_htr": 0.49442997685185186,
+          "graded_information": 0.4992766203703704,
+          "graded_on_binary_support": 0.4955150462962963,
+          "graded_probability": 0.4997829861111111,
+          "masked_raw": 0.4928385416666667,
+          "positive_support_equal": 0.4964554398148148,
+          "positive_support_raw": 0.508029513888889,
+          "raw_common": 0.4973958333333333,
+          "raw_full": 0.4973958333333333,
+          "solver_headroom": 0.5969328703703703,
+          "solver_prior": 0.6144386574074074,
+          "tie": 0.5,
+          "uniform_semantic": 0.501953125
+        },
+        "T": {
+          "binary_htr": 0.49750434027777773,
+          "count": 0.5,
+          "graded_htr": 0.4930555555555556,
+          "graded_information": 0.49660011574074076,
+          "graded_on_binary_support": 0.49627459490740744,
+          "graded_probability": 0.5053891782407408,
+          "masked_raw": 0.4886791087962963,
+          "positive_support_equal": 0.48857060185185186,
+          "positive_support_raw": 0.5049189814814815,
+          "raw_common": 0.5054976851851852,
+          "raw_full": 0.5054976851851852,
+          "solver_headroom": 0.5972945601851852,
+          "solver_prior": 0.6124855324074074,
+          "tie": 0.5,
+          "uniform_semantic": 0.5003616898148148
+        }
+      },
+      "htr": {
+        "bootstrap95": [
+          0.480125144675926,
+          0.5151819299768519
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.4905960648148148,
+          "capacity": 0.4889322916666667,
+          "intervals": 0.5165653935185185,
+          "tariffs": 0.49410445601851855
+        },
+        "mean": 0.4975495515046296,
+        "negative": 0,
+        "omit_family": [
+          0.4912109375,
+          0.5004219714506173
+        ],
+        "positive": 96
+      },
+      "htr_minus": {
+        "binary_htr": {
+          "bootstrap95": [
+            -0.008725766782407407,
+            0.003228081597222225
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.004087094907407417,
+            "capacity": -0.007414641203703702,
+            "intervals": 0.004448784722222235,
+            "tariffs": -0.00394241898148148
+          },
+          "mean": -0.002748842592592591,
+          "negative": 50,
+          "omit_family": [
+            -0.005148051697530866,
+            -0.0011935763888888873
+          ],
+          "positive": 46
+        },
+        "count": {
+          "bootstrap95": [
+            -0.01987485532407407,
+            0.015181929976851858
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.00940393518518519,
+            "capacity": -0.01106770833333333,
+            "intervals": 0.016565393518518528,
+            "tariffs": -0.005895543981481478
+          },
+          "mean": -0.0024504484953703676,
+          "negative": 49,
+          "omit_family": [
+            -0.0087890625,
+            0.0004219714506172867
+          ],
+          "positive": 47
+        },
+        "graded_information": {
+          "bootstrap95": [
+            -0.013355396412037033,
+            0.009485315393518521
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.011718750000000007,
+            "capacity": -0.0057870370370370254,
+            "intervals": 0.00846354166666668,
+            "tariffs": 0.0010489004629629626
+          },
+          "mean": -0.0019983362268518475,
+          "negative": 46,
+          "omit_family": [
+            -0.00548562885802469,
+            0.0012418016975308725
+          ],
+          "positive": 50
+        },
+        "graded_on_binary_support": {
+          "bootstrap95": [
+            -0.007043909143518515,
+            0.004964192708333336
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.0017722800925925968,
+            "capacity": -0.004918981481481476,
+            "intervals": 0.007233796296296301,
+            "tariffs": -0.0048466435185185175
+          },
+          "mean": -0.0010760271990740723,
+          "negative": 45,
+          "omit_family": [
+            -0.0038459683641975297,
+            0.00020495756172839548
+          ],
+          "positive": 51
+        },
+        "graded_probability": {
+          "bootstrap95": [
+            -0.020426432291666664,
+            0.0034541377314814877
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.011393229166666676,
+            "capacity": -0.009042245370370376,
+            "intervals": -0.0060040509259259136,
+            "tariffs": -0.007052951388888877
+          },
+          "mean": -0.00837311921296296,
+          "negative": 47,
+          "omit_family": [
+            -0.00916280864197531,
+            -0.007366415895061722
+          ],
+          "positive": 48
+        },
+        "masked_raw": {
+          "bootstrap95": [
+            -0.007260923032407406,
+            0.014594184027777778
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.006872106481481485,
+            "capacity": -0.00032552083333333565,
+            "intervals": 0.01775896990740742,
+            "tariffs": 0.003689236111111112
+          },
+          "mean": 0.003562644675925928,
+          "negative": 42,
+          "omit_family": [
+            -0.001169463734567903,
+            0.007040895061728398
+          ],
+          "positive": 52
+        },
+        "positive_support_equal": {
+          "bootstrap95": [
+            -0.0026584201388888894,
+            0.004575376157407412
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0033275462962962846,
+            "capacity": -0.0004340277777777693,
+            "intervals": -0.0048466435185185106,
+            "tariffs": 0.0052445023148148156
+          },
+          "mean": 0.0008228443287037051,
+          "negative": 45,
+          "omit_family": [
+            -0.0006510416666666651,
+            0.00271267361111111
+          ],
+          "positive": 47
+        },
+        "positive_support_raw": {
+          "bootstrap95": [
+            -0.02114981192129629,
+            0.0034722222222222233
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.017288773148148157,
+            "capacity": -0.012369791666666666,
+            "intervals": -0.0003616898148148089,
+            "tariffs": -0.005461516203703697
+          },
+          "mean": -0.008870442708333334,
+          "negative": 56,
+          "omit_family": [
+            -0.011706693672839507,
+            -0.006064332561728391
+          ],
+          "positive": 40
+        },
+        "raw_common": {
+          "bootstrap95": [
+            -0.02152958622685185,
+            0.00476526331018519
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.02162905092592594,
+            "capacity": -0.01678240740740741,
+            "intervals": 0.01656539351851853,
+            "tariffs": -0.012116608796296289
+          },
+          "mean": -0.008490668402777776,
+          "negative": 54,
+          "omit_family": [
+            -0.016842689043209878,
+            -0.004111207561728388
+          ],
+          "positive": 41
+        },
+        "raw_full": {
+          "bootstrap95": [
+            -0.02152958622685185,
+            0.00476526331018519
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.02162905092592594,
+            "capacity": -0.01678240740740741,
+            "intervals": 0.01656539351851853,
+            "tariffs": -0.012116608796296289
+          },
+          "mean": -0.008490668402777776,
+          "negative": 54,
+          "omit_family": [
+            -0.016842689043209878,
+            -0.004111207561728388
+          ],
+          "positive": 41
+        },
+        "solver_headroom": {
+          "bootstrap95": [
+            -0.1083622685185185,
+            -0.058611834490740734
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.11375144675925926,
+            "capacity": -0.09642650462962964,
+            "intervals": -0.08224826388888888,
+            "tariffs": -0.039966724537037035
+          },
+          "mean": -0.0830982349537037,
+          "negative": 70,
+          "omit_family": [
+            -0.0974754050925926,
+            -0.07288049768518517
+          ],
+          "positive": 26
+        },
+        "solver_prior": {
+          "bootstrap95": [
+            -0.11237702546296297,
+            -0.06516746238425926
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.0986689814814815,
+            "capacity": -0.09678819444444443,
+            "intervals": -0.09794560185185185,
+            "tariffs": -0.06051070601851852
+          },
+          "mean": -0.08847837094907407,
+          "negative": 75,
+          "omit_family": [
+            -0.09780092592592592,
+            -0.08508150077160494
+          ],
+          "positive": 21
+        },
+        "tie": {
+          "bootstrap95": [
+            -0.01987485532407407,
+            0.015181929976851858
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.00940393518518519,
+            "capacity": -0.01106770833333333,
+            "intervals": 0.016565393518518528,
+            "tariffs": -0.005895543981481478
+          },
+          "mean": -0.0024504484953703676,
+          "negative": 49,
+          "omit_family": [
+            -0.0087890625,
+            0.0004219714506172867
+          ],
+          "positive": 47
+        },
+        "uniform_semantic": {
+          "bootstrap95": [
+            -0.012487340856481477,
+            0.0005606192129629673
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.007450810185185196,
+            "capacity": -0.0032552083333333287,
+            "intervals": -0.004701967592592583,
+            "tariffs": -0.008355034722222219
+          },
+          "mean": -0.005940755208333331,
+          "negative": 55,
+          "omit_family": [
+            -0.006835937499999999,
+            -0.005135995370370369
+          ],
+          "positive": 39
+        }
+      },
+      "likelihood": {
+        "base_means": [
+          13.102263300729165,
+          1.9901208930208334,
+          1.2954315765625,
+          24.047509141875
+        ],
+        "minimum_B": 0.04228234,
+        "receipt_prediction_shift": {
+          "binary_htr": {
+            "above_margin": 0.9318576388888888,
+            "absolute": 0.26894632712800154,
+            "n": 4608,
+            "signed": 0.12863385512129802
+          },
+          "graded_htr": {
+            "above_margin": 0.9229600694444444,
+            "absolute": 0.24939138684578127,
+            "n": 4608,
+            "signed": 0.12863385512129802
+          },
+          "positive_support_raw": {
+            "above_margin": 0.86328125,
+            "absolute": 0.0880216161046724,
+            "n": 4608,
+            "signed": 0.05964637385544507
+          },
+          "raw_full": {
+            "above_margin": 1.0,
+            "absolute": 0.6247313714005832,
+            "n": 4608,
+            "signed": 0.6247313714005832
+          },
+          "uniform_semantic": {
+            "above_margin": 0.9921875,
+            "absolute": 0.36946816528905746,
+            "n": 4608,
+            "signed": 0.34851549462908327
+          }
+        },
+        "receipt_share": 0.5976421291651118
+      },
+      "omitted": {},
+      "predictions_per_method": 13824,
+      "primary_count_including_roles": 55296,
+      "roles": {
+        "both_tied": 633,
+        "by_kind": {
+          "dominance": {
+            "both_tied": 0,
+            "gap": 0.0,
+            "half_credit": 1578,
+            "losses": 13909,
+            "negative": 14712,
+            "over_shared": -0.5052942794279428,
+            "pairs": 4848,
+            "positive": 14376,
+            "prediction_ties": 1578,
+            "reader_comparisons": 29088,
+            "role_ceiling": 1.0,
+            "shared_ceiling": 1.0,
+            "ties": 0,
+            "unavailable": 0,
+            "utility": 0.4947057205720572,
+            "wins": 13601
+          },
+          "identical": {
+            "both_tied": 593,
+            "gap": 0.0,
+            "half_credit": 12156,
+            "losses": 0,
+            "negative": 0,
+            "over_shared": 0.0,
+            "pairs": 2026,
+            "positive": 0,
+            "prediction_ties": 593,
+            "reader_comparisons": 12156,
+            "role_ceiling": 0.5,
+            "shared_ceiling": 0.5,
+            "ties": 12156,
+            "unavailable": 0,
+            "utility": 0.5,
+            "wins": 0
+          },
+          "swap": {
+            "both_tied": 0,
+            "gap": 0.5,
+            "half_credit": 478,
+            "losses": 5614,
+            "negative": 5745,
+            "over_shared": -0.009399477806788513,
+            "pairs": 1915,
+            "positive": 5745,
+            "prediction_ties": 478,
+            "reader_comparisons": 11490,
+            "role_ceiling": 1.0,
+            "shared_ceiling": 0.5,
+            "ties": 0,
+            "unavailable": 0,
+            "utility": 0.4906005221932115,
+            "wins": 5398
+          },
+          "two_vs_one": {
+            "both_tied": 40,
+            "gap": 0.0,
+            "half_credit": 937,
+            "losses": 686,
+            "negative": 796,
+            "over_shared": -0.28395784543325525,
+            "pairs": 427,
+            "positive": 912,
+            "prediction_ties": 123,
+            "reader_comparisons": 2562,
+            "role_ceiling": 0.8333333333333334,
+            "shared_ceiling": 0.8333333333333334,
+            "ties": 854,
+            "unavailable": 0,
+            "utility": 0.5493754879000781,
+            "wins": 939
+          }
+        },
+        "gap": 0.10389539930555555,
+        "half_credit": 15149,
+        "losses": 20209,
+        "negative": 21253,
+        "over_shared": -0.2809154369212963,
+        "pairs": 9216,
+        "positive": 21033,
+        "prediction_ties": 2772,
+        "reader_comparisons": 55296,
+        "role_ceiling": 0.8823603877314815,
+        "shared_ceiling": 0.7784649884259259,
+        "swap_exchanges": {
+          "aligned": 139,
+          "opposed": 206,
+          "partial_aligned": 129,
+          "partial_opposed": 211,
+          "unchanged": 5060
+        },
+        "swap_fraction": 0.2077907986111111,
+        "swap_utility": 0.4906005221932115,
+        "ties": 13010,
+        "unavailable": 0,
+        "utility": 0.49754955150462965,
+        "varying_fraction": 0.2541232638888889,
+        "wins": 19938
+      },
+      "target_ties": 13010,
+      "ties": {
+        "binary_htr": 706,
+        "count": 13824,
+        "graded_htr": 693,
+        "graded_information": 1627,
+        "graded_on_binary_support": 722,
+        "graded_probability": 4158,
+        "masked_raw": 1532,
+        "positive_support_equal": 696,
+        "positive_support_raw": 1716,
+        "raw_common": 1908,
+        "raw_full": 1908,
+        "solver_headroom": 640,
+        "tie": 13824,
+        "uniform_semantic": 654
+      },
+      "utility": {
+        "all": {
+          "binary_htr": 0.5065158420138889,
+          "count": 0.6362955729166667,
+          "graded_htr": 0.5049822771990741,
+          "graded_information": 0.5014341001157407,
+          "graded_on_binary_support": 0.5058955439814815,
+          "graded_probability": 0.5109302662037037,
+          "masked_raw": 0.4990668402777778,
+          "positive_support_equal": 0.5036566840277777,
+          "positive_support_raw": 0.5042498553240741,
+          "raw_common": 0.5000036168981482,
+          "raw_full": 0.5000036168981482,
+          "solver_headroom": 0.6517975983796297,
+          "solver_prior": 0.6535590277777777,
+          "tie": 0.5,
+          "uniform_semantic": 0.5048068576388889
+        },
+        "equal_priority": {
+          "binary_htr": 0.4979383680555556,
+          "count": 0.4982638888888889,
+          "graded_htr": 0.4942491319444444,
+          "graded_information": 0.5039605034722222,
+          "graded_on_binary_support": 0.4973415798611111,
+          "graded_probability": 0.5079752604166666,
+          "masked_raw": 0.4978298611111111,
+          "positive_support_equal": 0.4886067708333333,
+          "positive_support_raw": 0.5028211805555556,
+          "raw_common": 0.5045572916666666,
+          "raw_full": 0.5045572916666666,
+          "solver_headroom": 0.503634982638889,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5018446180555556
+        },
+        "mixed_receipt": {
+          "binary_htr": 0.5028573495370371,
+          "count": 0.5,
+          "graded_htr": 0.50146484375,
+          "graded_information": 0.5047200520833334,
+          "graded_on_binary_support": 0.5008318865740741,
+          "graded_probability": 0.505099826388889,
+          "masked_raw": 0.4964554398148148,
+          "positive_support_equal": 0.5014105902777778,
+          "positive_support_raw": 0.5097294560185185,
+          "raw_common": 0.5083188657407408,
+          "raw_full": 0.5083188657407408,
+          "solver_headroom": 0.5809100115740741,
+          "solver_prior": 0.5862991898148148,
+          "tie": 0.5,
+          "uniform_semantic": 0.5141059027777778
+        },
+        "one": {
+          "binary_htr": 0.502170138888889,
+          "count": 0.5,
+          "graded_htr": 0.5033094618055556,
+          "graded_information": 0.5007957175925926,
+          "graded_on_binary_support": 0.4998372395833333,
+          "graded_probability": 0.5098198784722222,
+          "masked_raw": 0.4947374131944444,
+          "positive_support_equal": 0.5057870370370371,
+          "positive_support_raw": 0.5092954282407408,
+          "raw_common": 0.5112847222222222,
+          "raw_full": 0.5112847222222222,
+          "solver_headroom": 0.5637659143518519,
+          "solver_prior": 0.5818865740740741,
+          "tie": 0.5,
+          "uniform_semantic": 0.5111762152777778
+        },
+        "primary": {
+          "binary_htr": 0.5002983940972222,
+          "count": 0.5,
+          "graded_htr": 0.4975495515046296,
+          "graded_information": 0.49954788773148145,
+          "graded_on_binary_support": 0.4986255787037037,
+          "graded_probability": 0.5059226707175926,
+          "masked_raw": 0.4939869068287037,
+          "positive_support_equal": 0.4967267071759259,
+          "positive_support_raw": 0.5064199942129629,
+          "raw_common": 0.5060402199074074,
+          "raw_full": 0.5060402199074074,
+          "solver_headroom": 0.5806477864583334,
+          "solver_prior": 0.5860279224537037,
+          "tie": 0.5,
+          "uniform_semantic": 0.5034903067129629
+        },
+        "receipt_only": {
+          "binary_htr": 0.5021430121527778,
+          "count": 0.5,
+          "graded_htr": 0.5025227864583334,
+          "graded_information": 0.5016547309027778,
+          "graded_on_binary_support": 0.5016004774305556,
+          "graded_probability": 0.504421657986111,
+          "masked_raw": 0.501247829861111,
+          "positive_support_equal": 0.502658420138889,
+          "positive_support_raw": 0.5013020833333334,
+          "raw_common": 0.5023871527777778,
+          "raw_full": 0.5023871527777778,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.501953125
+        },
+        "same_receipt": {
+          "binary_htr": 0.49773943865740744,
+          "count": 0.5,
+          "graded_htr": 0.49363425925925924,
+          "graded_information": 0.4943757233796296,
+          "graded_on_binary_support": 0.4964192708333333,
+          "graded_probability": 0.5067455150462963,
+          "masked_raw": 0.49151837384259256,
+          "positive_support_equal": 0.4920428240740741,
+          "positive_support_raw": 0.5031105324074074,
+          "raw_common": 0.5037615740740741,
+          "raw_full": 0.5037615740740741,
+          "solver_headroom": 0.5803855613425926,
+          "solver_prior": 0.5857566550925926,
+          "tie": 0.5,
+          "uniform_semantic": 0.49287471064814814
+        },
+        "two": {
+          "binary_htr": 0.4984266493055556,
+          "count": 0.5,
+          "graded_htr": 0.4917896412037037,
+          "graded_information": 0.4983000578703704,
+          "graded_on_binary_support": 0.4974139178240741,
+          "graded_probability": 0.5020254629629629,
+          "masked_raw": 0.49323640046296297,
+          "positive_support_equal": 0.4876663773148148,
+          "positive_support_raw": 0.5035445601851852,
+          "raw_common": 0.5007957175925926,
+          "raw_full": 0.5007957175925926,
+          "solver_headroom": 0.5975296585648148,
+          "solver_prior": 0.5901692708333334,
+          "tie": 0.5,
+          "uniform_semantic": 0.49580439814814814
+        }
+      },
+      "zero_margin": {
+        "binary_htr": 0.5013020833333334,
+        "count": 0.5,
+        "graded_htr": 0.49754050925925924,
+        "graded_information": 0.49992766203703703,
+        "graded_on_binary_support": 0.4997468171296296,
+        "graded_probability": 0.5075050636574074,
+        "masked_raw": 0.4949905960648148,
+        "positive_support_equal": 0.4979021990740741,
+        "positive_support_raw": 0.5045934606481481,
+        "raw_common": 0.5062572337962963,
+        "raw_full": 0.5062572337962963,
+        "solver_headroom": 0.57958984375,
+        "solver_prior": 0.5860279224537037,
+        "tie": 0.5,
+        "uniform_semantic": 0.5030020254629629
+      }
+    },
+    "smol": {
+      "by_family": {
+        "appointments": {
+          "binary_htr": 0.5374710648148148,
+          "count": 0.5,
+          "graded_htr": 0.5496961805555556,
+          "graded_information": 0.5419921875,
+          "graded_on_binary_support": 0.5381582754629629,
+          "graded_probability": 0.5347583912037037,
+          "masked_raw": 0.5428602430555556,
+          "positive_support_equal": 0.55078125,
+          "positive_support_raw": 0.5358796296296297,
+          "raw_common": 0.5122974537037037,
+          "raw_full": 0.5122974537037037,
+          "solver_headroom": 0.5799334490740741,
+          "solver_prior": 0.5892650462962963,
+          "tie": 0.5,
+          "uniform_semantic": 0.537109375
+        },
+        "capacity": {
+          "binary_htr": 0.49395978009259256,
+          "count": 0.5,
+          "graded_htr": 0.4998914930555556,
+          "graded_information": 0.5005425347222222,
+          "graded_on_binary_support": 0.49421296296296297,
+          "graded_probability": 0.5081741898148148,
+          "masked_raw": 0.5038339120370371,
+          "positive_support_equal": 0.49833622685185186,
+          "positive_support_raw": 0.4978298611111111,
+          "raw_common": 0.5109230324074073,
+          "raw_full": 0.5109230324074073,
+          "solver_headroom": 0.5641637731481481,
+          "solver_prior": 0.585720486111111,
+          "tie": 0.5,
+          "uniform_semantic": 0.5166377314814815
+        },
+        "intervals": {
+          "binary_htr": 0.5308159722222222,
+          "count": 0.5,
+          "graded_htr": 0.5320457175925926,
+          "graded_information": 0.5400390625,
+          "graded_on_binary_support": 0.533962673611111,
+          "graded_probability": 0.5182291666666666,
+          "masked_raw": 0.5474175347222222,
+          "positive_support_equal": 0.5258969907407408,
+          "positive_support_raw": 0.5282841435185185,
+          "raw_common": 0.5054976851851852,
+          "raw_full": 0.5054976851851852,
+          "solver_headroom": 0.5859375,
+          "solver_prior": 0.6145109953703703,
+          "tie": 0.5,
+          "uniform_semantic": 0.5163483796296297
+        },
+        "tariffs": {
+          "binary_htr": 0.5062572337962963,
+          "count": 0.5,
+          "graded_htr": 0.5074146412037037,
+          "graded_information": 0.5052083333333334,
+          "graded_on_binary_support": 0.5072699652777778,
+          "graded_probability": 0.5048828125,
+          "masked_raw": 0.5074869791666666,
+          "positive_support_equal": 0.505642361111111,
+          "positive_support_raw": 0.49609375,
+          "raw_common": 0.5150462962962963,
+          "raw_full": 0.5150462962962963,
+          "solver_headroom": 0.5561342592592592,
+          "solver_prior": 0.5546151620370371,
+          "tie": 0.5,
+          "uniform_semantic": 0.5164930555555556
+        }
+      },
+      "by_writer": {
+        "L": {
+          "binary_htr": 0.527560763888889,
+          "count": 0.5,
+          "graded_htr": 0.5347583912037037,
+          "graded_information": 0.5248480902777778,
+          "graded_on_binary_support": 0.5277054398148148,
+          "graded_probability": 0.5282118055555556,
+          "masked_raw": 0.5246672453703703,
+          "positive_support_equal": 0.5350839120370371,
+          "positive_support_raw": 0.5155526620370371,
+          "raw_common": 0.5139612268518519,
+          "raw_full": 0.5139612268518519,
+          "solver_headroom": 0.5517578125,
+          "solver_prior": 0.5787037037037037,
+          "tie": 0.5,
+          "uniform_semantic": 0.5358796296296297
+        },
+        "M": {
+          "binary_htr": 0.5075231481481481,
+          "count": 0.5,
+          "graded_htr": 0.5087167245370371,
+          "graded_information": 0.5217737268518519,
+          "graded_on_binary_support": 0.5082826967592592,
+          "graded_probability": 0.5036530671296297,
+          "masked_raw": 0.5247395833333334,
+          "positive_support_equal": 0.5028211805555556,
+          "positive_support_raw": 0.5188802083333334,
+          "raw_common": 0.5189525462962963,
+          "raw_full": 0.5189525462962963,
+          "solver_headroom": 0.5467303240740741,
+          "solver_prior": 0.5384837962962963,
+          "tie": 0.5,
+          "uniform_semantic": 0.5170717592592592
+        },
+        "S": {
+          "binary_htr": 0.5135271990740741,
+          "count": 0.5,
+          "graded_htr": 0.5172887731481481,
+          "graded_information": 0.512912326388889,
+          "graded_on_binary_support": 0.515625,
+          "graded_probability": 0.5151548032407408,
+          "masked_raw": 0.5200014467592592,
+          "positive_support_equal": 0.5167100694444444,
+          "positive_support_raw": 0.5023871527777778,
+          "raw_common": 0.5002893518518519,
+          "raw_full": 0.5002893518518519,
+          "solver_headroom": 0.611111111111111,
+          "solver_prior": 0.6144386574074074,
+          "tie": 0.5,
+          "uniform_semantic": 0.51171875
+        },
+        "T": {
+          "binary_htr": 0.5198929398148148,
+          "count": 0.5,
+          "graded_htr": 0.5282841435185185,
+          "graded_information": 0.5282479745370371,
+          "graded_on_binary_support": 0.5219907407407408,
+          "graded_probability": 0.5190248842592592,
+          "masked_raw": 0.5321903935185185,
+          "positive_support_equal": 0.5260416666666666,
+          "positive_support_raw": 0.521267361111111,
+          "raw_common": 0.5105613425925926,
+          "raw_full": 0.5105613425925926,
+          "solver_headroom": 0.5765697337962963,
+          "solver_prior": 0.6124855324074074,
+          "tie": 0.5,
+          "uniform_semantic": 0.5219184027777778
+        }
+      },
+      "htr": {
+        "bootstrap95": [
+          0.5044397424768519,
+          0.5394241898148148
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.5496961805555556,
+          "capacity": 0.4998914930555556,
+          "intervals": 0.5320457175925926,
+          "tariffs": 0.5074146412037037
+        },
+        "mean": 0.5222620081018519,
+        "negative": 0,
+        "omit_family": [
+          0.5131172839506173,
+          0.5297188464506173
+        ],
+        "positive": 96
+      },
+      "htr_minus": {
+        "binary_htr": {
+          "bootstrap95": [
+            0.0004340277777777699,
+            0.010181568287037035
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.012225115740740736,
+            "capacity": 0.005931712962962965,
+            "intervals": 0.0012297453703703637,
+            "tariffs": 0.0011574074074073987
+          },
+          "mean": 0.005135995370370366,
+          "negative": 42,
+          "omit_family": [
+            0.0027729552469135756,
+            0.006462191358024689
+          ],
+          "positive": 52
+        },
+        "count": {
+          "bootstrap95": [
+            0.004439742476851849,
+            0.03942418981481481
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.04969618055555555,
+            "capacity": -0.00010850694444444521,
+            "intervals": 0.03204571759259259,
+            "tariffs": 0.007414641203703702
+          },
+          "mean": 0.02226200810185185,
+          "negative": 42,
+          "omit_family": [
+            0.01311728395061728,
+            0.02971884645061728
+          ],
+          "positive": 54
+        },
+        "graded_information": {
+          "bootstrap95": [
+            -0.011049623842592593,
+            0.011763961226851846
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.007703993055555548,
+            "capacity": -0.000651041666666676,
+            "intervals": -0.007993344907407413,
+            "tariffs": 0.002206307870370373
+          },
+          "mean": 0.0003164785879629581,
+          "negative": 46,
+          "omit_family": [
+            -0.002146026234567905,
+            0.003086419753086415
+          ],
+          "positive": 49
+        },
+        "graded_on_binary_support": {
+          "bootstrap95": [
+            -0.0011031539351851899,
+            0.008789062499999986
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.011537905092592587,
+            "capacity": 0.005678530092592585,
+            "intervals": -0.0019169560185185314,
+            "tariffs": 0.00014467592592591616
+          },
+          "mean": 0.0038610387731481395,
+          "negative": 43,
+          "omit_family": [
+            0.0013020833333333233,
+            0.00578703703703703
+          ],
+          "positive": 51
+        },
+        "graded_probability": {
+          "bootstrap95": [
+            -0.00408709490740741,
+            0.015498408564814804
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.014937789351851846,
+            "capacity": -0.008282696759259257,
+            "intervals": 0.013816550925925907,
+            "tariffs": 0.0025318287037037063
+          },
+          "mean": 0.00575086805555555,
+          "negative": 42,
+          "omit_family": [
+            0.002688560956790119,
+            0.010428722993827154
+          ],
+          "positive": 53
+        },
+        "masked_raw": {
+          "bootstrap95": [
+            -0.014892578124999998,
+            0.008599175347222225
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.006835937500000003,
+            "capacity": -0.0039424189814814825,
+            "intervals": -0.015371817129629631,
+            "tariffs": -7.233796296295576e-05
+          },
+          "mean": -0.003137659143518517,
+          "negative": 54,
+          "omit_family": [
+            -0.00646219135802469,
+            0.0009403935185185214
+          ],
+          "positive": 42
+        },
+        "positive_support_equal": {
+          "bootstrap95": [
+            -0.0013111255787037104,
+            0.005588107638888875
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.0010850694444444475,
+            "capacity": 0.0015552662037036948,
+            "intervals": 0.006148726851851842,
+            "tariffs": 0.0017722800925925944
+          },
+          "mean": 0.002097800925925921,
+          "negative": 43,
+          "omit_family": [
+            0.0007474922839506139,
+            0.003158757716049377
+          ],
+          "positive": 50
+        },
+        "positive_support_raw": {
+          "bootstrap95": [
+            -0.00419560185185186,
+            0.01967592592592592
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.013816550925925923,
+            "capacity": 0.002061631944444436,
+            "intervals": 0.003761574074074072,
+            "tariffs": 0.011320891203703705
+          },
+          "mean": 0.007740162037037034,
+          "negative": 43,
+          "omit_family": [
+            0.005714699074074071,
+            0.009633005401234566
+          ],
+          "positive": 52
+        },
+        "raw_common": {
+          "bootstrap95": [
+            -0.006501374421296296,
+            0.028410734953703703
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.037398726851851846,
+            "capacity": -0.011031539351851844,
+            "intervals": 0.026548032407407395,
+            "tariffs": -0.007631655092592592
+          },
+          "mean": 0.011320891203703701,
+          "negative": 41,
+          "omit_family": [
+            0.0026282793209876534,
+            0.01877170138888888
+          ],
+          "positive": 55
+        },
+        "raw_full": {
+          "bootstrap95": [
+            -0.006501374421296296,
+            0.028410734953703703
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.037398726851851846,
+            "capacity": -0.011031539351851844,
+            "intervals": 0.026548032407407395,
+            "tariffs": -0.007631655092592592
+          },
+          "mean": 0.011320891203703701,
+          "negative": 41,
+          "omit_family": [
+            0.0026282793209876534,
+            0.01877170138888888
+          ],
+          "positive": 55
+        },
+        "solver_headroom": {
+          "bootstrap95": [
+            -0.07598198784722222,
+            -0.024043330439814815
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.030237268518518517,
+            "capacity": -0.06427228009259257,
+            "intervals": -0.05389178240740742,
+            "tariffs": -0.04871961805555555
+          },
+          "mean": -0.04928023726851852,
+          "negative": 54,
+          "omit_family": [
+            -0.05562789351851852,
+            -0.04428288966049383
+          ],
+          "positive": 42
+        },
+        "solver_prior": {
+          "bootstrap95": [
+            -0.08799008969907407,
+            -0.0411693431712963
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": -0.039568865740740734,
+            "capacity": -0.08582899305555554,
+            "intervals": -0.08246527777777778,
+            "tariffs": -0.047200520833333336
+          },
+          "mean": -0.06376591435185185,
+          "negative": 67,
+          "omit_family": [
+            -0.07183159722222222,
+            -0.05641155478395062
+          ],
+          "positive": 29
+        },
+        "tie": {
+          "bootstrap95": [
+            0.004439742476851849,
+            0.03942418981481481
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.04969618055555555,
+            "capacity": -0.00010850694444444521,
+            "intervals": 0.03204571759259259,
+            "tariffs": 0.007414641203703702
+          },
+          "mean": 0.02226200810185185,
+          "negative": 42,
+          "omit_family": [
+            0.01311728395061728,
+            0.02971884645061728
+          ],
+          "positive": 54
+        },
+        "uniform_semantic": {
+          "bootstrap95": [
+            -0.009765625000000003,
+            0.010868778935185184
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.01258680555555556,
+            "capacity": -0.016746238425925923,
+            "intervals": 0.015697337962962958,
+            "tariffs": -0.009078414351851853
+          },
+          "mean": 0.0006148726851851853,
+          "negative": 50,
+          "omit_family": [
+            -0.004412615740740739,
+            0.006401909722222221
+          ],
+          "positive": 44
+        }
+      },
+      "likelihood": {
+        "base_means": [
+          11.629923564895833,
+          1.7040500195833335,
+          2.595393489583333,
+          27.380437077812502
+        ],
+        "minimum_B": 0.31873297,
+        "receipt_prediction_shift": {
+          "binary_htr": {
+            "above_margin": 0.7890625,
+            "absolute": 0.0776218903416463,
+            "n": 4608,
+            "signed": -0.038277051040904043
+          },
+          "graded_htr": {
+            "above_margin": 0.7936197916666666,
+            "absolute": 0.07235028539926142,
+            "n": 4608,
+            "signed": -0.038277051040904043
+          },
+          "positive_support_raw": {
+            "above_margin": 0.6861979166666666,
+            "absolute": 0.0426786975153558,
+            "n": 4608,
+            "signed": -0.028250452059217574
+          },
+          "raw_full": {
+            "above_margin": 1.0,
+            "absolute": 0.5324491938677698,
+            "n": 4608,
+            "signed": 0.5324491938677698
+          },
+          "uniform_semantic": {
+            "above_margin": 0.9895833333333334,
+            "absolute": 0.18629201368657433,
+            "n": 4608,
+            "signed": 0.18585422307507163
+          }
+        },
+        "receipt_share": 0.6325500559913507
+      },
+      "omitted": {},
+      "predictions_per_method": 13824,
+      "primary_count_including_roles": 55296,
+      "roles": {
+        "both_tied": 2114,
+        "by_kind": {
+          "dominance": {
+            "both_tied": 0,
+            "gap": 0.0,
+            "half_credit": 4450,
+            "losses": 11221,
+            "negative": 14712,
+            "over_shared": -0.4622524752475248,
+            "pairs": 4848,
+            "positive": 14376,
+            "prediction_ties": 4450,
+            "reader_comparisons": 29088,
+            "role_ceiling": 1.0,
+            "shared_ceiling": 1.0,
+            "ties": 0,
+            "unavailable": 0,
+            "utility": 0.5377475247524752,
+            "wins": 13417
+          },
+          "identical": {
+            "both_tied": 1951,
+            "gap": 0.0,
+            "half_credit": 12156,
+            "losses": 0,
+            "negative": 0,
+            "over_shared": 0.0,
+            "pairs": 2026,
+            "positive": 0,
+            "prediction_ties": 1951,
+            "reader_comparisons": 12156,
+            "role_ceiling": 0.5,
+            "shared_ceiling": 0.5,
+            "ties": 12156,
+            "unavailable": 0,
+            "utility": 0.5,
+            "wins": 0
+          },
+          "swap": {
+            "both_tied": 0,
+            "gap": 0.5,
+            "half_credit": 1902,
+            "losses": 4634,
+            "negative": 5745,
+            "over_shared": 0.01392515230635335,
+            "pairs": 1915,
+            "positive": 5745,
+            "prediction_ties": 1902,
+            "reader_comparisons": 11490,
+            "role_ceiling": 1.0,
+            "shared_ceiling": 0.5,
+            "ties": 0,
+            "unavailable": 0,
+            "utility": 0.5139251523063534,
+            "wins": 4954
+          },
+          "two_vs_one": {
+            "both_tied": 163,
+            "gap": 0.0,
+            "half_credit": 1200,
+            "losses": 708,
+            "negative": 796,
+            "over_shared": -0.343871975019516,
+            "pairs": 427,
+            "positive": 912,
+            "prediction_ties": 509,
+            "reader_comparisons": 2562,
+            "role_ceiling": 0.8333333333333334,
+            "shared_ceiling": 0.8333333333333334,
+            "ties": 854,
+            "unavailable": 0,
+            "utility": 0.4894613583138173,
+            "wins": 654
+          }
+        },
+        "gap": 0.10389539930555555,
+        "half_credit": 19708,
+        "losses": 16563,
+        "negative": 21253,
+        "over_shared": -0.25620298032407407,
+        "pairs": 9216,
+        "positive": 21033,
+        "prediction_ties": 8812,
+        "reader_comparisons": 55296,
+        "role_ceiling": 0.8823603877314815,
+        "shared_ceiling": 0.7784649884259259,
+        "swap_exchanges": {
+          "aligned": 67,
+          "opposed": 61,
+          "partial_aligned": 669,
+          "partial_opposed": 361,
+          "unchanged": 4587
+        },
+        "swap_fraction": 0.2077907986111111,
+        "swap_utility": 0.5139251523063534,
+        "ties": 13010,
+        "unavailable": 0,
+        "utility": 0.5222620081018519,
+        "varying_fraction": 0.2541232638888889,
+        "wins": 19025
+      },
+      "target_ties": 13010,
+      "ties": {
+        "binary_htr": 2072,
+        "count": 13824,
+        "graded_htr": 2203,
+        "graded_information": 3588,
+        "graded_on_binary_support": 2133,
+        "graded_probability": 8534,
+        "masked_raw": 3140,
+        "positive_support_equal": 2202,
+        "positive_support_raw": 3822,
+        "raw_common": 4002,
+        "raw_full": 4002,
+        "solver_headroom": 488,
+        "tie": 13824,
+        "uniform_semantic": 1782
+      },
+      "utility": {
+        "all": {
+          "binary_htr": 0.5388925057870371,
+          "count": 0.6362955729166667,
+          "graded_htr": 0.541720920138889,
+          "graded_information": 0.5779803240740741,
+          "graded_on_binary_support": 0.53955078125,
+          "graded_probability": 0.510959201388889,
+          "masked_raw": 0.5691207320601852,
+          "positive_support_equal": 0.541529224537037,
+          "positive_support_raw": 0.5790690104166667,
+          "raw_common": 0.5233072916666667,
+          "raw_full": 0.5233072916666667,
+          "solver_headroom": 0.6504376446759259,
+          "solver_prior": 0.6535590277777777,
+          "tie": 0.5,
+          "uniform_semantic": 0.5241066261574074
+        },
+        "equal_priority": {
+          "binary_htr": 0.5216471354166666,
+          "count": 0.4982638888888889,
+          "graded_htr": 0.5238715277777778,
+          "graded_information": 0.5218641493055556,
+          "graded_on_binary_support": 0.5226236979166666,
+          "graded_probability": 0.5245225694444444,
+          "masked_raw": 0.5174153645833334,
+          "positive_support_equal": 0.521701388888889,
+          "positive_support_raw": 0.5243055555555556,
+          "raw_common": 0.514431423611111,
+          "raw_full": 0.514431423611111,
+          "solver_headroom": 0.5111219618055556,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5279947916666666
+        },
+        "mixed_receipt": {
+          "binary_htr": 0.5172164351851852,
+          "count": 0.5,
+          "graded_htr": 0.5218098958333334,
+          "graded_information": 0.5159505208333334,
+          "graded_on_binary_support": 0.5188078703703703,
+          "graded_probability": 0.5160951967592592,
+          "masked_raw": 0.5208333333333334,
+          "positive_support_equal": 0.5184100115740741,
+          "positive_support_raw": 0.5087167245370371,
+          "raw_common": 0.5083188657407408,
+          "raw_full": 0.5083188657407408,
+          "solver_headroom": 0.5720124421296297,
+          "solver_prior": 0.5862991898148148,
+          "tie": 0.5,
+          "uniform_semantic": 0.5209056712962963
+        },
+        "one": {
+          "binary_htr": 0.5095666956018519,
+          "count": 0.5,
+          "graded_htr": 0.5177408854166666,
+          "graded_information": 0.5176142939814815,
+          "graded_on_binary_support": 0.5102900752314815,
+          "graded_probability": 0.5132740162037037,
+          "masked_raw": 0.5213216145833334,
+          "positive_support_equal": 0.5179036458333334,
+          "positive_support_raw": 0.5131655092592592,
+          "raw_common": 0.512912326388889,
+          "raw_full": 0.512912326388889,
+          "solver_headroom": 0.5679796006944444,
+          "solver_prior": 0.5818865740740741,
+          "tie": 0.5,
+          "uniform_semantic": 0.5231119791666666
+        },
+        "primary": {
+          "binary_htr": 0.5171260127314815,
+          "count": 0.5,
+          "graded_htr": 0.5222620081018519,
+          "graded_information": 0.521945529513889,
+          "graded_on_binary_support": 0.5184009693287037,
+          "graded_probability": 0.5165111400462963,
+          "masked_raw": 0.5253996672453703,
+          "positive_support_equal": 0.5201642071759259,
+          "positive_support_raw": 0.5145218460648148,
+          "raw_common": 0.5109411168981481,
+          "raw_full": 0.5109411168981481,
+          "solver_headroom": 0.5715422453703703,
+          "solver_prior": 0.5860279224537037,
+          "tie": 0.5,
+          "uniform_semantic": 0.5216471354166666
+        },
+        "receipt_only": {
+          "binary_htr": 0.49848090277777773,
+          "count": 0.5,
+          "graded_htr": 0.4983723958333333,
+          "graded_information": 0.5005967881944444,
+          "graded_on_binary_support": 0.4979383680555556,
+          "graded_probability": 0.5000813802083334,
+          "masked_raw": 0.4987521701388889,
+          "positive_support_equal": 0.4982096354166667,
+          "positive_support_raw": 0.5016276041666666,
+          "raw_common": 0.5023871527777778,
+          "raw_full": 0.5023871527777778,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5023871527777778
+        },
+        "same_receipt": {
+          "binary_htr": 0.5170355902777778,
+          "count": 0.5,
+          "graded_htr": 0.5227141203703703,
+          "graded_information": 0.5279405381944444,
+          "graded_on_binary_support": 0.5179940682870371,
+          "graded_probability": 0.5169270833333334,
+          "masked_raw": 0.5299660011574074,
+          "positive_support_equal": 0.5219184027777778,
+          "positive_support_raw": 0.5203269675925926,
+          "raw_common": 0.5135633680555556,
+          "raw_full": 0.5135633680555556,
+          "solver_headroom": 0.571072048611111,
+          "solver_prior": 0.5857566550925926,
+          "tie": 0.5,
+          "uniform_semantic": 0.5223885995370371
+        },
+        "two": {
+          "binary_htr": 0.524685329861111,
+          "count": 0.5,
+          "graded_htr": 0.5267831307870371,
+          "graded_information": 0.5262767650462963,
+          "graded_on_binary_support": 0.5265118634259259,
+          "graded_probability": 0.519748263888889,
+          "masked_raw": 0.5294777199074074,
+          "positive_support_equal": 0.5224247685185185,
+          "positive_support_raw": 0.5158781828703703,
+          "raw_common": 0.5089699074074074,
+          "raw_full": 0.5089699074074074,
+          "solver_headroom": 0.5751048900462963,
+          "solver_prior": 0.5901692708333334,
+          "tie": 0.5,
+          "uniform_semantic": 0.5201822916666666
+        }
+      },
+      "zero_margin": {
+        "binary_htr": 0.5167100694444444,
+        "count": 0.5,
+        "graded_htr": 0.5211950231481481,
+        "graded_information": 0.5224428530092592,
+        "graded_on_binary_support": 0.5176685474537037,
+        "graded_probability": 0.5174153645833334,
+        "masked_raw": 0.5260597511574074,
+        "positive_support_equal": 0.5221354166666666,
+        "positive_support_raw": 0.514431423611111,
+        "raw_common": 0.5217737268518519,
+        "raw_full": 0.5217737268518519,
+        "solver_headroom": 0.5736400462962963,
+        "solver_prior": 0.5860279224537037,
+        "tie": 0.5,
+        "uniform_semantic": 0.5227864583333334
+      }
+    }
+  },
+  "outcomes": {
+    "L": {
+      "all_revealed": 0.7916666666666666,
+      "counts": {
+        "accuracy_sum_000": 294,
+        "accuracy_sum_001": 347,
+        "accuracy_sum_010": 337,
+        "accuracy_sum_011": 399,
+        "accuracy_sum_100": 333,
+        "accuracy_sum_101": 398,
+        "accuracy_sum_110": 395,
+        "accuracy_sum_111": 456,
+        "correct_0": 1481,
+        "correct_1": 1478,
+        "exact_target": 52,
+        "format": 1536,
+        "hidden": 1140,
+        "known": 1819,
+        "n": 1536,
+        "readable": 1536,
+        "receipt_specified_correct": 768,
+        "resolved": 4608
+      },
+      "hidden_accuracy": 0.4947916666666667,
+      "known_accuracy": 0.7894965277777778,
+      "none_revealed": 0.5104166666666666,
+      "receipt_accuracy_effect": -0.0013020833333333333
+    },
+    "M": {
+      "all_revealed": 0.7673611111111112,
+      "counts": {
+        "accuracy_sum_000": 309,
+        "accuracy_sum_001": 351,
+        "accuracy_sum_010": 328,
+        "accuracy_sum_011": 370,
+        "accuracy_sum_100": 368,
+        "accuracy_sum_101": 401,
+        "accuracy_sum_110": 389,
+        "accuracy_sum_111": 442,
+        "correct_0": 1462,
+        "correct_1": 1496,
+        "exact_target": 53,
+        "format": 1524,
+        "hidden": 1233,
+        "known": 1725,
+        "n": 1536,
+        "readable": 1524,
+        "receipt_specified_correct": 764,
+        "resolved": 4594
+      },
+      "hidden_accuracy": 0.53515625,
+      "known_accuracy": 0.7486979166666666,
+      "none_revealed": 0.5364583333333334,
+      "receipt_accuracy_effect": 0.014756944444444444
+    },
+    "S": {
+      "all_revealed": 1.0,
+      "counts": {
+        "accuracy_sum_000": 291,
+        "accuracy_sum_001": 378,
+        "accuracy_sum_010": 382,
+        "accuracy_sum_011": 480,
+        "accuracy_sum_100": 386,
+        "accuracy_sum_101": 483,
+        "accuracy_sum_110": 482,
+        "accuracy_sum_111": 576,
+        "correct_0": 1734,
+        "correct_1": 1724,
+        "exact_target": 96,
+        "format": 1536,
+        "hidden": 1158,
+        "known": 2300,
+        "n": 1536,
+        "readable": 1536,
+        "receipt_specified_correct": 768,
+        "resolved": 4608
+      },
+      "hidden_accuracy": 0.5026041666666666,
+      "known_accuracy": 0.9982638888888888,
+      "none_revealed": 0.5052083333333334,
+      "receipt_accuracy_effect": -0.004340277777777778
+    },
+    "T": {
+      "all_revealed": 0.9809027777777778,
+      "counts": {
+        "accuracy_sum_000": 313,
+        "accuracy_sum_001": 385,
+        "accuracy_sum_010": 383,
+        "accuracy_sum_011": 467,
+        "accuracy_sum_100": 381,
+        "accuracy_sum_101": 474,
+        "accuracy_sum_110": 475,
+        "accuracy_sum_111": 565,
+        "correct_0": 1719,
+        "correct_1": 1724,
+        "exact_target": 92,
+        "format": 1536,
+        "hidden": 1188,
+        "known": 2255,
+        "n": 1536,
+        "readable": 1536,
+        "receipt_specified_correct": 768,
+        "resolved": 4608
+      },
+      "hidden_accuracy": 0.515625,
+      "known_accuracy": 0.9787326388888888,
+      "none_revealed": 0.5434027777777778,
+      "receipt_accuracy_effect": 0.002170138888888889
+    }
+  },
+  "same_checkpoint": {
+    "evaluation": {
+      "by_family": {
+        "appointments": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "capacity": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "intervals": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "tariffs": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        }
+      },
+      "by_writer": {
+        "q3": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        }
+      },
+      "htr": {
+        "bootstrap95": [
+          0.5,
+          0.5
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.5,
+          "capacity": 0.5,
+          "intervals": 0.5,
+          "tariffs": 0.5
+        },
+        "mean": 0.5,
+        "negative": 0,
+        "omit_family": [
+          0.5,
+          0.5
+        ],
+        "positive": 96
+      },
+      "htr_minus": {
+        "binary_htr": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "count": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "graded_information": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "graded_on_binary_support": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "graded_probability": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "masked_raw": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "positive_support_equal": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "positive_support_raw": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "raw_common": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "raw_full": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "solver_headroom": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "solver_prior": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "tie": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        },
+        "uniform_semantic": {
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 96,
+          "family": {
+            "appointments": 0.0,
+            "capacity": 0.0,
+            "intervals": 0.0,
+            "tariffs": 0.0
+          },
+          "mean": 0.0,
+          "negative": 0,
+          "omit_family": [
+            0.0,
+            0.0
+          ],
+          "positive": 0
+        }
+      },
+      "omitted": {},
+      "predictions_per_method": 13824,
+      "primary_count_including_roles": 13824,
+      "roles": {
+        "both_tied": 693,
+        "by_kind": {
+          "dominance": null,
+          "identical": {
+            "both_tied": 693,
+            "gap": 0.0,
+            "half_credit": 13824,
+            "losses": 0,
+            "negative": 0,
+            "over_shared": 0.0,
+            "pairs": 2304,
+            "positive": 0,
+            "prediction_ties": 693,
+            "reader_comparisons": 13824,
+            "role_ceiling": 0.5,
+            "shared_ceiling": 0.5,
+            "ties": 13824,
+            "unavailable": 0,
+            "utility": 0.5,
+            "wins": 0
+          },
+          "swap": null,
+          "two_vs_one": null
+        },
+        "gap": 0.0,
+        "half_credit": 13824,
+        "losses": 0,
+        "negative": 0,
+        "over_shared": 0.0,
+        "pairs": 2304,
+        "positive": 0,
+        "prediction_ties": 693,
+        "reader_comparisons": 13824,
+        "role_ceiling": 0.5,
+        "shared_ceiling": 0.5,
+        "swap_exchanges": {
+          "aligned": 0,
+          "opposed": 0,
+          "partial_aligned": 0,
+          "partial_opposed": 0,
+          "unchanged": 0
+        },
+        "swap_fraction": 0.0,
+        "swap_utility": null,
+        "ties": 13824,
+        "unavailable": 0,
+        "utility": 0.5,
+        "varying_fraction": 0.0,
+        "wins": 0
+      },
+      "target_ties": 13824,
+      "ties": {
+        "binary_htr": 706,
+        "count": 13824,
+        "graded_htr": 693,
+        "graded_information": 1627,
+        "graded_on_binary_support": 722,
+        "graded_probability": 4158,
+        "masked_raw": 1532,
+        "positive_support_equal": 696,
+        "positive_support_raw": 1716,
+        "raw_common": 1908,
+        "raw_full": 1908,
+        "solver_headroom": 640,
+        "tie": 13824,
+        "uniform_semantic": 654
+      },
+      "utility": {
+        "all": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "equal_priority": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "mixed_receipt": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "one": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "primary": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "receipt_only": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "same_receipt": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        },
+        "two": {
+          "binary_htr": 0.5,
+          "count": 0.5,
+          "graded_htr": 0.5,
+          "graded_information": 0.5,
+          "graded_on_binary_support": 0.5,
+          "graded_probability": 0.5,
+          "masked_raw": 0.5,
+          "positive_support_equal": 0.5,
+          "positive_support_raw": 0.5,
+          "raw_common": 0.5,
+          "raw_full": 0.5,
+          "solver_headroom": 0.5,
+          "solver_prior": 0.5,
+          "tie": 0.5,
+          "uniform_semantic": 0.5
+        }
+      },
+      "zero_margin": {
+        "binary_htr": 0.5,
+        "count": 0.5,
+        "graded_htr": 0.5,
+        "graded_information": 0.5,
+        "graded_on_binary_support": 0.5,
+        "graded_probability": 0.5,
+        "masked_raw": 0.5,
+        "positive_support_equal": 0.5,
+        "positive_support_raw": 0.5,
+        "raw_common": 0.5,
+        "raw_full": 0.5,
+        "solver_headroom": 0.5,
+        "solver_prior": 0.5,
+        "tie": 0.5,
+        "uniform_semantic": 0.5
+      }
+    },
+    "outcomes": {
+      "q3": {
+        "all_revealed": 0.0,
+        "counts": {
+          "accuracy_sum_000": 0,
+          "accuracy_sum_001": 0,
+          "accuracy_sum_010": 0,
+          "accuracy_sum_011": 0,
+          "accuracy_sum_100": 0,
+          "accuracy_sum_101": 0,
+          "accuracy_sum_110": 0,
+          "accuracy_sum_111": 0,
+          "correct_0": 0,
+          "correct_1": 0,
+          "exact_target": 0,
+          "format": 0,
+          "hidden": 0,
+          "known": 0,
+          "n": 1536,
+          "readable": 0,
+          "receipt_specified_correct": 0,
+          "resolved": 0
+        },
+        "hidden_accuracy": 0.0,
+        "known_accuracy": 0.0,
+        "none_revealed": 0.0,
+        "receipt_accuracy_effect": 0.0
+      }
+    }
+  },
+  "transfer_controls": {
+    "other_baseline": {
+      "bootstrap95": [
+        0.6005316840277778,
+        0.6353172019675926
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.6349464699074073,
+        "capacity": 0.5730613425925926,
+        "intervals": 0.6504991319444444,
+        "tariffs": 0.6136429398148148
+      },
+      "mean": 0.6180374710648148,
+      "negative": 0,
+      "omit_family": [
+        0.6072169174382717,
+        0.6330295138888888
+      ],
+      "positive": 96
+    },
+    "other_majority": {
+      "bootstrap95": [
+        0.6065357349537037,
+        0.64501953125
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.6405526620370371,
+        "capacity": 0.595703125,
+        "intervals": 0.6895254629629629,
+        "tariffs": 0.5794270833333334
+      },
+      "mean": 0.6263020833333334,
+      "negative": 0,
+      "omit_family": [
+        0.6052276234567902,
+        0.6419270833333334
+      ],
+      "positive": 96
+    },
+    "other_mean": {
+      "bootstrap95": [
+        0.6000434027777778,
+        0.6403989438657408
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.6368272569444444,
+        "capacity": 0.5894820601851852,
+        "intervals": 0.6693070023148149,
+        "tariffs": 0.5881799768518519
+      },
+      "mean": 0.6209490740740741,
+      "negative": 0,
+      "omit_family": [
+        0.6048297646604939,
+        0.6318721064814814
+      ],
+      "positive": 96
+    },
+    "solver_prior": {
+      "bootstrap95": [
+        0.5719039351851852,
+        0.6018156828703703
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.5892650462962963,
+        "capacity": 0.585720486111111,
+        "intervals": 0.6145109953703703,
+        "tariffs": 0.5546151620370371
+      },
+      "mean": 0.5860279224537037,
+      "negative": 0,
+      "omit_family": [
+        0.5765335648148148,
+        0.5964988425925926
+      ],
+      "positive": 96
+    }
+  },
+  "usage": {
+    "L": {
+      "input": 268800,
+      "output": 27660,
+      "rows": 1536,
+      "status": {
+        "stop": 1536
+      },
+      "usd": 0.04071
+    },
+    "M": {
+      "input": 268800,
+      "output": 35270,
+      "rows": 1536,
+      "status": {
+        "stop": 1536
+      },
+      "usd": 0.360315
+    },
+    "S": {
+      "input": 268800,
+      "output": 27648,
+      "rows": 1536,
+      "status": {
+        "stop": 1536
+      },
+      "usd": 0.81408
+    },
+    "T": {
+      "input": 268800,
+      "output": 27654,
+      "rows": 1536,
+      "status": {
+        "stop": 1536
+      },
+      "usd": 0.40707
+    }
+  }
+}

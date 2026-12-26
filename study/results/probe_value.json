@@ -1,0 +1,1393 @@
+{
+  "arms_per_method": {
+    "endpoints": [
+      "0000",
+      "1110"
+    ],
+    "endpoints_matched": [
+      "0000",
+      "0001",
+      "1110",
+      "1111"
+    ],
+    "full": [
+      "0010",
+      "0011",
+      "0100",
+      "0101",
+      "0110",
+      "0111",
+      "1000",
+      "1001",
+      "1010",
+      "1011",
+      "1100",
+      "1101"
+    ],
+    "hidden": [
+      "0000"
+    ],
+    "hidden_matched": [
+      "0000",
+      "0001"
+    ],
+    "other_receipt": [
+      "0010",
+      "0011",
+      "0100",
+      "0101",
+      "0110",
+      "0111",
+      "1000",
+      "1001",
+      "1010",
+      "1011",
+      "1100",
+      "1101"
+    ],
+    "solver_prior": []
+  },
+  "by_family": {
+    "appointments": {
+      "cases": 24,
+      "comparisons": 13824,
+      "mixed_receipt": {
+        "unweighted": {
+          "endpoints": 0.6517650462962963,
+          "endpoints_matched": 0.6600115740740741,
+          "full": 0.7032696759259259,
+          "hidden": 0.6385995370370371,
+          "hidden_matched": 0.6422164351851852,
+          "other_receipt": 0.6866319444444445,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6977719907407408,
+          "endpoints_matched": 0.7071759259259259,
+          "full": 0.7699652777777778,
+          "hidden": 0.6854745370370371,
+          "hidden_matched": 0.6916956018518517,
+          "other_receipt": 0.7520254629629629,
+          "solver_prior": 0.587673611111111
+        }
+      },
+      "same_receipt": {
+        "unweighted": {
+          "endpoints": 0.6520543981481481,
+          "endpoints_matched": 0.6650752314814815,
+          "full": 0.7018229166666666,
+          "hidden": 0.6403356481481481,
+          "hidden_matched": 0.6482928240740741,
+          "other_receipt": 0.6892361111111112,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6977719907407408,
+          "endpoints_matched": 0.7123842592592592,
+          "full": 0.7682291666666666,
+          "hidden": 0.6869212962962963,
+          "hidden_matched": 0.6969039351851851,
+          "other_receipt": 0.7543402777777778,
+          "solver_prior": 0.5856481481481481
+        }
+      },
+      "target_ties": 3590,
+      "unweighted": {
+        "endpoints": 0.6519097222222222,
+        "endpoints_matched": 0.6625434027777778,
+        "full": 0.7025462962962963,
+        "hidden": 0.6394675925925926,
+        "hidden_matched": 0.6452546296296297,
+        "other_receipt": 0.6879340277777778,
+        "solver_prior": 0.5
+      },
+      "unweighted_ties": {
+        "endpoints": 6720,
+        "endpoints_matched": 6492,
+        "full": 5802,
+        "hidden": 6624,
+        "hidden_matched": 6564,
+        "other_receipt": 5802,
+        "solver_prior": 13824
+      },
+      "weighted": {
+        "endpoints": 0.6977719907407408,
+        "endpoints_matched": 0.7097800925925926,
+        "full": 0.7690972222222222,
+        "hidden": 0.6861979166666666,
+        "hidden_matched": 0.6942997685185185,
+        "other_receipt": 0.7531828703703703,
+        "solver_prior": 0.5866608796296297
+      },
+      "weighted_ties": {
+        "endpoints": 3984,
+        "endpoints_matched": 3810,
+        "full": 3452,
+        "hidden": 3552,
+        "hidden_matched": 3464,
+        "other_receipt": 3452,
+        "solver_prior": 0
+      },
+      "writers": 4
+    },
+    "capacity": {
+      "cases": 24,
+      "comparisons": 13824,
+      "mixed_receipt": {
+        "unweighted": {
+          "endpoints": 0.5766782407407408,
+          "endpoints_matched": 0.5594618055555556,
+          "full": 0.6276041666666666,
+          "hidden": 0.5675636574074074,
+          "hidden_matched": 0.55078125,
+          "other_receipt": 0.607204861111111,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6102430555555556,
+          "endpoints_matched": 0.5882523148148148,
+          "full": 0.6743344907407408,
+          "hidden": 0.6028645833333334,
+          "hidden_matched": 0.5827546296296297,
+          "other_receipt": 0.6471354166666666,
+          "solver_prior": 0.5782696759259259
+        }
+      },
+      "same_receipt": {
+        "unweighted": {
+          "endpoints": 0.575954861111111,
+          "endpoints_matched": 0.5704571759259259,
+          "full": 0.6296296296296297,
+          "hidden": 0.564236111111111,
+          "hidden_matched": 0.556857638888889,
+          "other_receipt": 0.6067708333333334,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6090856481481481,
+          "endpoints_matched": 0.6019965277777778,
+          "full": 0.6734664351851851,
+          "hidden": 0.5988136574074073,
+          "hidden_matched": 0.5892650462962963,
+          "other_receipt": 0.6449652777777778,
+          "solver_prior": 0.5732060185185185
+        }
+      },
+      "target_ties": 3196,
+      "unweighted": {
+        "endpoints": 0.5763165509259259,
+        "endpoints_matched": 0.5649594907407408,
+        "full": 0.6286168981481481,
+        "hidden": 0.5658998842592592,
+        "hidden_matched": 0.5538194444444444,
+        "other_receipt": 0.6069878472222222,
+        "solver_prior": 0.5
+      },
+      "unweighted_ties": {
+        "endpoints": 6480,
+        "endpoints_matched": 6228,
+        "full": 5958,
+        "hidden": 6432,
+        "hidden_matched": 6348,
+        "other_receipt": 5958,
+        "solver_prior": 13824
+      },
+      "weighted": {
+        "endpoints": 0.6096643518518519,
+        "endpoints_matched": 0.5951244212962963,
+        "full": 0.6739004629629629,
+        "hidden": 0.6008391203703703,
+        "hidden_matched": 0.5860098379629629,
+        "other_receipt": 0.6460503472222222,
+        "solver_prior": 0.5757378472222222
+      },
+      "weighted_ties": {
+        "endpoints": 3552,
+        "endpoints_matched": 3182,
+        "full": 3332,
+        "hidden": 3312,
+        "hidden_matched": 3020,
+        "other_receipt": 3332,
+        "solver_prior": 0
+      },
+      "writers": 4
+    },
+    "intervals": {
+      "cases": 24,
+      "comparisons": 13824,
+      "mixed_receipt": {
+        "unweighted": {
+          "endpoints": 0.6077835648148148,
+          "endpoints_matched": 0.6140046296296297,
+          "full": 0.6574074074074074,
+          "hidden": 0.6025752314814815,
+          "hidden_matched": 0.6079282407407408,
+          "other_receipt": 0.6372974537037037,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.66015625,
+          "endpoints_matched": 0.6704282407407408,
+          "full": 0.7442129629629629,
+          "hidden": 0.6550925925925926,
+          "hidden_matched": 0.6639178240740741,
+          "other_receipt": 0.7191840277777778,
+          "solver_prior": 0.6168981481481481
+        }
+      },
+      "same_receipt": {
+        "unweighted": {
+          "endpoints": 0.6069155092592592,
+          "endpoints_matched": 0.6155960648148148,
+          "full": 0.6503182870370371,
+          "hidden": 0.6019965277777778,
+          "hidden_matched": 0.6106770833333334,
+          "other_receipt": 0.642795138888889,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6600115740740741,
+          "endpoints_matched": 0.6717303240740741,
+          "full": 0.7368344907407408,
+          "hidden": 0.6550925925925926,
+          "hidden_matched": 0.6672453703703703,
+          "other_receipt": 0.7267071759259259,
+          "solver_prior": 0.6187789351851852
+        }
+      },
+      "target_ties": 3452,
+      "unweighted": {
+        "endpoints": 0.6073495370370371,
+        "endpoints_matched": 0.6148003472222222,
+        "full": 0.6538628472222222,
+        "hidden": 0.6022858796296297,
+        "hidden_matched": 0.6093026620370371,
+        "other_receipt": 0.6400462962962963,
+        "solver_prior": 0.5
+      },
+      "unweighted_ties": {
+        "endpoints": 6768,
+        "endpoints_matched": 6564,
+        "full": 6618,
+        "hidden": 6816,
+        "hidden_matched": 6606,
+        "other_receipt": 6618,
+        "solver_prior": 13824
+      },
+      "weighted": {
+        "endpoints": 0.6600839120370371,
+        "endpoints_matched": 0.6710792824074074,
+        "full": 0.7405237268518517,
+        "hidden": 0.6550925925925926,
+        "hidden_matched": 0.6655815972222222,
+        "other_receipt": 0.7229456018518517,
+        "solver_prior": 0.6178385416666666
+      },
+      "weighted_ties": {
+        "endpoints": 3984,
+        "endpoints_matched": 3710,
+        "full": 3416,
+        "hidden": 3840,
+        "hidden_matched": 3652,
+        "other_receipt": 3416,
+        "solver_prior": 0
+      },
+      "writers": 4
+    },
+    "tariffs": {
+      "cases": 24,
+      "comparisons": 13824,
+      "mixed_receipt": {
+        "unweighted": {
+          "endpoints": 0.5963541666666666,
+          "endpoints_matched": 0.5749421296296297,
+          "full": 0.6151620370370371,
+          "hidden": 0.5831886574074074,
+          "hidden_matched": 0.5698784722222222,
+          "other_receipt": 0.5970775462962963,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6142939814814815,
+          "endpoints_matched": 0.5983796296296297,
+          "full": 0.6603009259259259,
+          "hidden": 0.6012731481481481,
+          "hidden_matched": 0.5911458333333334,
+          "other_receipt": 0.6365740740740741,
+          "solver_prior": 0.5506365740740741
+        }
+      },
+      "same_receipt": {
+        "unweighted": {
+          "endpoints": 0.5940393518518519,
+          "endpoints_matched": 0.5815972222222222,
+          "full": 0.6105324074074074,
+          "hidden": 0.5840567129629629,
+          "hidden_matched": 0.5727719907407408,
+          "other_receipt": 0.5957754629629629,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6128472222222222,
+          "endpoints_matched": 0.6056134259259259,
+          "full": 0.6513310185185185,
+          "hidden": 0.6038773148148148,
+          "hidden_matched": 0.5947627314814815,
+          "other_receipt": 0.6354166666666666,
+          "solver_prior": 0.5499131944444444
+        }
+      },
+      "target_ties": 2678,
+      "unweighted": {
+        "endpoints": 0.5951967592592592,
+        "endpoints_matched": 0.5782696759259259,
+        "full": 0.6128472222222222,
+        "hidden": 0.5836226851851852,
+        "hidden_matched": 0.5713252314814815,
+        "other_receipt": 0.5964265046296297,
+        "solver_prior": 0.5
+      },
+      "unweighted_ties": {
+        "endpoints": 5904,
+        "endpoints_matched": 5946,
+        "full": 5268,
+        "hidden": 7200,
+        "hidden_matched": 7200,
+        "other_receipt": 5268,
+        "solver_prior": 13824
+      },
+      "weighted": {
+        "endpoints": 0.6135706018518519,
+        "endpoints_matched": 0.6019965277777778,
+        "full": 0.6558159722222222,
+        "hidden": 0.6025752314814815,
+        "hidden_matched": 0.5929542824074074,
+        "other_receipt": 0.6359953703703703,
+        "solver_prior": 0.5502748842592592
+      },
+      "weighted_ties": {
+        "endpoints": 4128,
+        "endpoints_matched": 3654,
+        "full": 2810,
+        "hidden": 4560,
+        "hidden_matched": 4224,
+        "other_receipt": 2810,
+        "solver_prior": 0
+      },
+      "writers": 4
+    }
+  },
+  "by_writer": {
+    "L": {
+      "cases": 96,
+      "comparisons": 13824,
+      "mixed_receipt": {
+        "unweighted": {
+          "endpoints": 0.6485821759259259,
+          "endpoints_matched": 0.6429398148148148,
+          "full": 0.6527777777777778,
+          "hidden": 0.631076388888889,
+          "hidden_matched": 0.6182002314814815,
+          "other_receipt": 0.6503182870370371,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6967592592592592,
+          "endpoints_matched": 0.6892361111111112,
+          "full": 0.7076099537037037,
+          "hidden": 0.6783854166666666,
+          "hidden_matched": 0.6665219907407408,
+          "other_receipt": 0.6971932870370371,
+          "solver_prior": 0.5727719907407407
+        }
+      },
+      "same_receipt": {
+        "unweighted": {
+          "endpoints": 0.6478587962962963,
+          "endpoints_matched": 0.6468460648148148,
+          "full": 0.6543692129629629,
+          "hidden": 0.6297743055555556,
+          "hidden_matched": 0.6200810185185185,
+          "other_receipt": 0.646701388888889,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6957465277777778,
+          "endpoints_matched": 0.6963252314814815,
+          "full": 0.703125,
+          "hidden": 0.6786747685185185,
+          "hidden_matched": 0.6699942129629629,
+          "other_receipt": 0.6937210648148149,
+          "solver_prior": 0.5690104166666666
+        }
+      },
+      "target_ties": 2648,
+      "unweighted": {
+        "endpoints": 0.648220486111111,
+        "endpoints_matched": 0.6448929398148148,
+        "full": 0.6535734953703703,
+        "hidden": 0.6304253472222222,
+        "hidden_matched": 0.619140625,
+        "other_receipt": 0.6485098379629629,
+        "solver_prior": 0.5
+      },
+      "unweighted_ties": {
+        "endpoints": 5904,
+        "endpoints_matched": 6048,
+        "full": 5418,
+        "hidden": 6816,
+        "hidden_matched": 6882,
+        "other_receipt": 5418,
+        "solver_prior": 13824
+      },
+      "weighted": {
+        "endpoints": 0.6962528935185185,
+        "endpoints_matched": 0.6927806712962963,
+        "full": 0.7053674768518517,
+        "hidden": 0.6785300925925926,
+        "hidden_matched": 0.6682581018518517,
+        "other_receipt": 0.6954571759259259,
+        "solver_prior": 0.5708912037037037
+      },
+      "weighted_ties": {
+        "endpoints": 3408,
+        "endpoints_matched": 3204,
+        "full": 2664,
+        "hidden": 3888,
+        "hidden_matched": 3548,
+        "other_receipt": 2664,
+        "solver_prior": 0
+      },
+      "writers": 1
+    },
+    "M": {
+      "cases": 96,
+      "comparisons": 13824,
+      "mixed_receipt": {
+        "unweighted": {
+          "endpoints": 0.5467303240740741,
+          "endpoints_matched": 0.5345775462962963,
+          "full": 0.6015625,
+          "hidden": 0.5285011574074073,
+          "hidden_matched": 0.5250289351851852,
+          "other_receipt": 0.5800057870370371,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.5546875,
+          "endpoints_matched": 0.5439814814814815,
+          "full": 0.6196469907407408,
+          "hidden": 0.5377604166666666,
+          "hidden_matched": 0.5348668981481481,
+          "other_receipt": 0.5983796296296297,
+          "solver_prior": 0.5380497685185185
+        }
+      },
+      "same_receipt": {
+        "unweighted": {
+          "endpoints": 0.5425347222222222,
+          "endpoints_matched": 0.5426793981481481,
+          "full": 0.5940393518518519,
+          "hidden": 0.5276331018518519,
+          "hidden_matched": 0.5285011574074073,
+          "other_receipt": 0.5823206018518519,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.5523726851851852,
+          "endpoints_matched": 0.556857638888889,
+          "full": 0.6109664351851852,
+          "hidden": 0.5379050925925926,
+          "hidden_matched": 0.5413773148148148,
+          "other_receipt": 0.5999710648148148,
+          "solver_prior": 0.5386284722222222
+        }
+      },
+      "target_ties": 3548,
+      "unweighted": {
+        "endpoints": 0.5446325231481481,
+        "endpoints_matched": 0.5386284722222222,
+        "full": 0.5978009259259259,
+        "hidden": 0.5280671296296297,
+        "hidden_matched": 0.5267650462962963,
+        "other_receipt": 0.5811631944444444,
+        "solver_prior": 0.5
+      },
+      "unweighted_ties": {
+        "endpoints": 6720,
+        "endpoints_matched": 6234,
+        "full": 5376,
+        "hidden": 6720,
+        "hidden_matched": 6570,
+        "other_receipt": 5376,
+        "solver_prior": 13824
+      },
+      "weighted": {
+        "endpoints": 0.5535300925925926,
+        "endpoints_matched": 0.5504195601851852,
+        "full": 0.6153067129629629,
+        "hidden": 0.5378327546296297,
+        "hidden_matched": 0.5381221064814815,
+        "other_receipt": 0.5991753472222222,
+        "solver_prior": 0.5383391203703703
+      },
+      "weighted_ties": {
+        "endpoints": 4944,
+        "endpoints_matched": 4156,
+        "full": 3548,
+        "hidden": 4032,
+        "hidden_matched": 3656,
+        "other_receipt": 3548,
+        "solver_prior": 0
+      },
+      "writers": 1
+    },
+    "S": {
+      "cases": 96,
+      "comparisons": 13824,
+      "mixed_receipt": {
+        "unweighted": {
+          "endpoints": 0.568142361111111,
+          "endpoints_matched": 0.5697337962962963,
+          "full": 0.6668113425925926,
+          "hidden": 0.568142361111111,
+          "hidden_matched": 0.5697337962962963,
+          "other_receipt": 0.6218171296296297,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6015625,
+          "endpoints_matched": 0.603732638888889,
+          "full": 0.7553530092592592,
+          "hidden": 0.6015625,
+          "hidden_matched": 0.603732638888889,
+          "other_receipt": 0.7021122685185185,
+          "solver_prior": 0.6160300925925926
+        }
+      },
+      "same_receipt": {
+        "unweighted": {
+          "endpoints": 0.5678530092592592,
+          "endpoints_matched": 0.5750868055555556,
+          "full": 0.6603009259259259,
+          "hidden": 0.5678530092592592,
+          "hidden_matched": 0.5750868055555556,
+          "other_receipt": 0.625,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.6008391203703703,
+          "endpoints_matched": 0.607204861111111,
+          "full": 0.7520254629629629,
+          "hidden": 0.6008391203703703,
+          "hidden_matched": 0.607204861111111,
+          "other_receipt": 0.7064525462962963,
+          "solver_prior": 0.615017361111111
+        }
+      },
+      "target_ties": 3480,
+      "unweighted": {
+        "endpoints": 0.5679976851851852,
+        "endpoints_matched": 0.5724103009259259,
+        "full": 0.6635561342592592,
+        "hidden": 0.5679976851851852,
+        "hidden_matched": 0.5724103009259259,
+        "other_receipt": 0.6234085648148148,
+        "solver_prior": 0.5
+      },
+      "unweighted_ties": {
+        "endpoints": 6720,
+        "endpoints_matched": 6360,
+        "full": 6444,
+        "hidden": 6720,
+        "hidden_matched": 6360,
+        "other_receipt": 6444,
+        "solver_prior": 13824
+      },
+      "weighted": {
+        "endpoints": 0.6012008101851852,
+        "endpoints_matched": 0.60546875,
+        "full": 0.7536892361111112,
+        "hidden": 0.6012008101851852,
+        "hidden_matched": 0.60546875,
+        "other_receipt": 0.7042824074074074,
+        "solver_prior": 0.6155237268518519
+      },
+      "weighted_ties": {
+        "endpoints": 3360,
+        "endpoints_matched": 3172,
+        "full": 3480,
+        "hidden": 3360,
+        "hidden_matched": 3172,
+        "other_receipt": 3480,
+        "solver_prior": 0
+      },
+      "writers": 1
+    },
+    "T": {
+      "cases": 96,
+      "comparisons": 13824,
+      "mixed_receipt": {
+        "unweighted": {
+          "endpoints": 0.6691261574074074,
+          "endpoints_matched": 0.6611689814814815,
+          "full": 0.6822916666666666,
+          "hidden": 0.6642071759259259,
+          "hidden_matched": 0.6578414351851852,
+          "other_receipt": 0.6760706018518517,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.7294560185185185,
+          "endpoints_matched": 0.7272858796296297,
+          "full": 0.7662037037037037,
+          "hidden": 0.7269965277777778,
+          "hidden_matched": 0.7243923611111112,
+          "other_receipt": 0.7572337962962963,
+          "solver_prior": 0.6066261574074074
+        }
+      },
+      "same_receipt": {
+        "unweighted": {
+          "endpoints": 0.6707175925925926,
+          "endpoints_matched": 0.6681134259259259,
+          "full": 0.68359375,
+          "hidden": 0.6653645833333334,
+          "hidden_matched": 0.6649305555555556,
+          "other_receipt": 0.6805555555555555,
+          "solver_prior": 0.5
+        },
+        "weighted": {
+          "endpoints": 0.7307581018518517,
+          "endpoints_matched": 0.7313368055555555,
+          "full": 0.7637442129629629,
+          "hidden": 0.7272858796296297,
+          "hidden_matched": 0.7296006944444445,
+          "other_receipt": 0.7612847222222222,
+          "solver_prior": 0.6048900462962963
+        }
+      },
+      "target_ties": 3240,
+      "unweighted": {
+        "endpoints": 0.669921875,
+        "endpoints_matched": 0.6646412037037037,
+        "full": 0.6829427083333334,
+        "hidden": 0.6647858796296297,
+        "hidden_matched": 0.6613859953703703,
+        "other_receipt": 0.6783130787037037,
+        "solver_prior": 0.5
+      },
+      "unweighted_ties": {
+        "endpoints": 6528,
+        "endpoints_matched": 6588,
+        "full": 6408,
+        "hidden": 6816,
+        "hidden_matched": 6906,
+        "other_receipt": 6408,
+        "solver_prior": 13824
+      },
+      "weighted": {
+        "endpoints": 0.7301070601851851,
+        "endpoints_matched": 0.7293113425925926,
+        "full": 0.7649739583333334,
+        "hidden": 0.7271412037037037,
+        "hidden_matched": 0.7269965277777778,
+        "other_receipt": 0.7592592592592592,
+        "solver_prior": 0.6057581018518519
+      },
+      "weighted_ties": {
+        "endpoints": 3936,
+        "endpoints_matched": 3824,
+        "full": 3318,
+        "hidden": 3984,
+        "hidden_matched": 3984,
+        "other_receipt": 3318,
+        "solver_prior": 0
+      },
+      "writers": 1
+    }
+  },
+  "calls_per_case_writer": {
+    "endpoints": 2,
+    "endpoints_matched": 4,
+    "full": 12,
+    "hidden": 1,
+    "hidden_matched": 2,
+    "other_receipt": 12,
+    "solver_prior": 0
+  },
+  "overall": {
+    "cases": 96,
+    "comparisons": 55296,
+    "mixed_receipt": {
+      "unweighted": {
+        "endpoints": 0.6081452546296297,
+        "endpoints_matched": 0.6021050347222222,
+        "full": 0.6508608217592592,
+        "hidden": 0.5979817708333334,
+        "hidden_matched": 0.5927010995370371,
+        "other_receipt": 0.632052951388889,
+        "solver_prior": 0.5
+      },
+      "weighted": {
+        "endpoints": 0.6456163194444444,
+        "endpoints_matched": 0.6410590277777778,
+        "full": 0.7122034143518517,
+        "hidden": 0.6361762152777778,
+        "hidden_matched": 0.6323784722222222,
+        "other_receipt": 0.6887297453703703,
+        "solver_prior": 0.5833695023148148
+      }
+    },
+    "same_receipt": {
+      "unweighted": {
+        "endpoints": 0.6072410300925926,
+        "endpoints_matched": 0.608181423611111,
+        "full": 0.6480758101851852,
+        "hidden": 0.59765625,
+        "hidden_matched": 0.5971498842592592,
+        "other_receipt": 0.6336443865740741,
+        "solver_prior": 0.5
+      },
+      "weighted": {
+        "endpoints": 0.6449291087962963,
+        "endpoints_matched": 0.6479311342592592,
+        "full": 0.7074652777777778,
+        "hidden": 0.6361762152777778,
+        "hidden_matched": 0.6370442708333334,
+        "other_receipt": 0.6903573495370371,
+        "solver_prior": 0.5818865740740741
+      }
+    },
+    "target_ties": 12916,
+    "unweighted": {
+      "endpoints": 0.607693142361111,
+      "endpoints_matched": 0.6051432291666666,
+      "full": 0.6494683159722222,
+      "hidden": 0.5978190104166666,
+      "hidden_matched": 0.5949254918981481,
+      "other_receipt": 0.6328486689814815,
+      "solver_prior": 0.5
+    },
+    "unweighted_ties": {
+      "endpoints": 25872,
+      "endpoints_matched": 25230,
+      "full": 23646,
+      "hidden": 27072,
+      "hidden_matched": 26718,
+      "other_receipt": 23646,
+      "solver_prior": 55296
+    },
+    "weighted": {
+      "endpoints": 0.6452727141203703,
+      "endpoints_matched": 0.6444950810185185,
+      "full": 0.7098343460648149,
+      "hidden": 0.6361762152777778,
+      "hidden_matched": 0.6347113715277778,
+      "other_receipt": 0.6895435474537037,
+      "solver_prior": 0.5826280381944444
+    },
+    "weighted_ties": {
+      "endpoints": 15648,
+      "endpoints_matched": 14356,
+      "full": 13010,
+      "hidden": 15264,
+      "hidden_matched": 14360,
+      "other_receipt": 13010,
+      "solver_prior": 0
+    },
+    "writers": 4
+  },
+  "probe_changes": {
+    "unweighted": {
+      "endpoints_matched_minus_endpoints": {
+        "bootstrap95": [
+          -0.009584780092592587,
+          0.004575376157407408
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.010633680555555558,
+          "capacity": -0.011357060185185182,
+          "intervals": 0.007450810185185188,
+          "tariffs": -0.016927083333333332
+        },
+        "mean": -0.0025499131944444428,
+        "negative": 45,
+        "omit_family": [
+          -0.006944444444444442,
+          0.002242476851851854
+        ],
+        "positive": 45
+      },
+      "endpoints_matched_minus_hidden_matched": {
+        "bootstrap95": [
+          0.004611545138888888,
+          0.015986689814814815
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.01728877314814815,
+          "capacity": 0.011140046296296295,
+          "intervals": 0.005497685185185186,
+          "tariffs": 0.006944444444444443
+        },
+        "mean": 0.01021773726851852,
+        "negative": 19,
+        "omit_family": [
+          0.007860725308641976,
+          0.011791087962962962
+        ],
+        "positive": 41
+      },
+      "endpoints_minus_hidden": {
+        "bootstrap95": [
+          0.0037254050925925922,
+          0.016221788194444444
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.012442129629629628,
+          "capacity": 0.01041666666666667,
+          "intervals": 0.005063657407407409,
+          "tariffs": 0.011574074074074072
+        },
+        "mean": 0.009874131944444446,
+        "negative": 11,
+        "omit_family": [
+          0.009018132716049383,
+          0.011477623456790122
+        ],
+        "positive": 37
+      },
+      "full_minus_other_receipt": {
+        "bootstrap95": [
+          0.009006076388888888,
+          0.02394386574074074
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.01461226851851852,
+          "capacity": 0.021629050925925927,
+          "intervals": 0.013816550925925925,
+          "tariffs": 0.016420717592592594
+        },
+        "mean": 0.01661964699074074,
+        "negative": 25,
+        "omit_family": [
+          0.014949845679012344,
+          0.01755401234567901
+        ],
+        "positive": 65
+      },
+      "hidden_matched_minus_hidden": {
+        "bootstrap95": [
+          -0.009024160879629626,
+          0.0034179687500000035
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.005787037037037036,
+          "capacity": -0.01208043981481481,
+          "intervals": 0.00701678240740741,
+          "tariffs": -0.012297453703703705
+        },
+        "mean": -0.002893518518518516,
+        "negative": 45,
+        "omit_family": [
+          -0.006196952160493826,
+          0.00024112654320987916
+        ],
+        "positive": 38
+      }
+    },
+    "weighted": {
+      "endpoints_matched_minus_endpoints": {
+        "bootstrap95": [
+          -0.008083767361111114,
+          0.006582754629629629
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.012008101851851855,
+          "capacity": -0.014539930555555558,
+          "intervals": 0.010995370370370369,
+          "tariffs": -0.011574074074074077
+        },
+        "mean": -0.0007776331018518526,
+        "negative": 46,
+        "omit_family": [
+          -0.005039544753086421,
+          0.003809799382716049
+        ],
+        "positive": 41
+      },
+      "endpoints_matched_minus_hidden_matched": {
+        "bootstrap95": [
+          0.004069010416666665,
+          0.015878182870370367
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.015480324074074075,
+          "capacity": 0.009114583333333334,
+          "intervals": 0.005497685185185186,
+          "tariffs": 0.00904224537037037
+        },
+        "mean": 0.009783709490740741,
+        "negative": 21,
+        "omit_family": [
+          0.007884837962962963,
+          0.011212384259259259
+        ],
+        "positive": 40
+      },
+      "endpoints_minus_hidden": {
+        "bootstrap95": [
+          0.003020109953703705,
+          0.015389901620370372
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.011574074074074072,
+          "capacity": 0.008825231481481486,
+          "intervals": 0.004991319444444445,
+          "tariffs": 0.01099537037037037
+        },
+        "mean": 0.009096498842592593,
+        "negative": 11,
+        "omit_family": [
+          0.008270640432098767,
+          0.010464891975308643
+        ],
+        "positive": 39
+      },
+      "full_minus_other_receipt": {
+        "bootstrap95": [
+          0.011971932870370369,
+          0.02864583333333333
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.015914351851851853,
+          "capacity": 0.027850115740740738,
+          "intervals": 0.017578125000000003,
+          "tariffs": 0.019820601851851857
+        },
+        "mean": 0.020290798611111112,
+        "negative": 27,
+        "omit_family": [
+          0.017771026234567902,
+          0.021749614197530867
+        ],
+        "positive": 64
+      },
+      "hidden_matched_minus_hidden": {
+        "bootstrap95": [
+          -0.008427372685185185,
+          0.005642361111111112
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.008101851851851853,
+          "capacity": -0.014829282407407406,
+          "intervals": 0.01048900462962963,
+          "tariffs": -0.009620949074074077
+        },
+        "mean": -0.0014648437500000002,
+        "negative": 43,
+        "omit_family": [
+          -0.00544945987654321,
+          0.002989969135802468
+        ],
+        "positive": 37
+      }
+    }
+  },
+  "unweighted_minus_solver": {
+    "endpoints": {
+      "bootstrap95": [
+        0.09422019675925926,
+        0.1209129050925926
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.15190972222222224,
+        "capacity": 0.07631655092592593,
+        "intervals": 0.10734953703703703,
+        "tariffs": 0.09519675925925926
+      },
+      "mean": 0.1076931423611111,
+      "negative": 8,
+      "omit_family": [
+        0.0929542824074074,
+        0.11815200617283951
+      ],
+      "positive": 86
+    },
+    "endpoints_matched": {
+      "bootstrap95": [
+        0.09252025462962964,
+        0.11644603587962964
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.16254340277777776,
+        "capacity": 0.06495949074074074,
+        "intervals": 0.11480034722222222,
+        "tariffs": 0.07826967592592592
+      },
+      "mean": 0.10514322916666667,
+      "negative": 6,
+      "omit_family": [
+        0.08600983796296297,
+        0.1185378086419753
+      ],
+      "positive": 89
+    },
+    "full": {
+      "bootstrap95": [
+        0.1356517650462963,
+        0.16243489583333334
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.2025462962962963,
+        "capacity": 0.12861689814814817,
+        "intervals": 0.15386284722222224,
+        "tariffs": 0.11284722222222222
+      },
+      "mean": 0.14946831597222224,
+      "negative": 0,
+      "omit_family": [
+        0.13177565586419754,
+        0.1616753472222222
+      ],
+      "positive": 95
+    },
+    "hidden": {
+      "bootstrap95": [
+        0.08452690972222222,
+        0.1105324074074074
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.1394675925925926,
+        "capacity": 0.06589988425925926,
+        "intervals": 0.10228587962962964,
+        "tariffs": 0.08362268518518519
+      },
+      "mean": 0.09781901041666667,
+      "negative": 7,
+      "omit_family": [
+        0.08393614969135803,
+        0.10845871913580246
+      ],
+      "positive": 87
+    },
+    "hidden_matched": {
+      "bootstrap95": [
+        0.08239293981481481,
+        0.10671657986111112
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.14525462962962962,
+        "capacity": 0.05381944444444445,
+        "intervals": 0.10930266203703703,
+        "tariffs": 0.07132523148148148
+      },
+      "mean": 0.09492549189814815,
+      "negative": 8,
+      "omit_family": [
+        0.07814911265432099,
+        0.10862750771604938
+      ],
+      "positive": 87
+    },
+    "other_receipt": {
+      "bootstrap95": [
+        0.1179832175925926,
+        0.14711733217592593
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.1879340277777778,
+        "capacity": 0.10698784722222222,
+        "intervals": 0.1400462962962963,
+        "tariffs": 0.09642650462962964
+      },
+      "mean": 0.13284866898148148,
+      "negative": 3,
+      "omit_family": [
+        0.11448688271604938,
+        0.14498939043209877
+      ],
+      "positive": 93
+    }
+  },
+  "weighted_minus_solver": {
+    "endpoints": {
+      "bootstrap95": [
+        0.04396339699074075,
+        0.0801685474537037
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.1111111111111111,
+        "capacity": 0.033926504629629636,
+        "intervals": 0.04224537037037038,
+        "tariffs": 0.0632957175925926
+      },
+      "mean": 0.06264467592592593,
+      "negative": 22,
+      "omit_family": [
+        0.0464891975308642,
+        0.07221739969135803
+      ],
+      "positive": 74
+    },
+    "endpoints_matched": {
+      "bootstrap95": [
+        0.04472294560185185,
+        0.07778139467592593
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.12311921296296297,
+        "capacity": 0.01938657407407408,
+        "intervals": 0.053240740740740734,
+        "tariffs": 0.05172164351851852
+      },
+      "mean": 0.06186704282407408,
+      "negative": 22,
+      "omit_family": [
+        0.041449652777777776,
+        0.07602719907407407
+      ],
+      "positive": 73
+    },
+    "full": {
+      "bootstrap95": [
+        0.11219618055555557,
+        0.14125795717592593
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.1824363425925926,
+        "capacity": 0.09816261574074076,
+        "intervals": 0.12268518518518519,
+        "tariffs": 0.10554108796296297
+      },
+      "mean": 0.12720630787037038,
+      "negative": 5,
+      "omit_family": [
+        0.10879629629629631,
+        0.13688753858024694
+      ],
+      "positive": 91
+    },
+    "hidden": {
+      "bootstrap95": [
+        0.035716869212962965,
+        0.06998697916666667
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.09953703703703703,
+        "capacity": 0.02510127314814815,
+        "intervals": 0.03725405092592592,
+        "tariffs": 0.05230034722222223
+      },
+      "mean": 0.053548177083333336,
+      "negative": 22,
+      "omit_family": [
+        0.038218557098765434,
+        0.06303047839506173
+      ],
+      "positive": 73
+    },
+    "hidden_matched": {
+      "bootstrap95": [
+        0.034993489583333336,
+        0.06792534722222222
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.1076388888888889,
+        "capacity": 0.010271990740740746,
+        "intervals": 0.04774305555555555,
+        "tariffs": 0.04267939814814815
+      },
+      "mean": 0.052083333333333336,
+      "negative": 21,
+      "omit_family": [
+        0.03356481481481482,
+        0.0660204475308642
+      ],
+      "positive": 74
+    },
+    "other_receipt": {
+      "bootstrap95": [
+        0.09074797453703703,
+        0.12235966435185186
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.16652199074074073,
+        "capacity": 0.07031250000000001,
+        "intervals": 0.10510706018518519,
+        "tariffs": 0.0857204861111111
+      },
+      "mean": 0.10691550925925926,
+      "negative": 14,
+      "omit_family": [
+        0.08704668209876544,
+        0.11911651234567902
+      ],
+      "positive": 82
+    }
+  },
+  "weighted_minus_unweighted": {
+    "endpoints": {
+      "bootstrap95": [
+        0.028356481481481483,
+        0.04810474537037037
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.04586226851851852,
+        "capacity": 0.03334780092592592,
+        "intervals": 0.052734375,
+        "tariffs": 0.01837384259259259
+      },
+      "mean": 0.03757957175925926,
+      "negative": 1,
+      "omit_family": [
+        0.03252797067901234,
+        0.04398148148148148
+      ],
+      "positive": 67
+    },
+    "endpoints_matched": {
+      "bootstrap95": [
+        0.030020254629629626,
+        0.04953342013888889
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.04723668981481482,
+        "capacity": 0.030164930555555552,
+        "intervals": 0.05627893518518518,
+        "tariffs": 0.02372685185185185
+      },
+      "mean": 0.03935185185185185,
+      "negative": 2,
+      "omit_family": [
+        0.033709490740740734,
+        0.04456018518518518
+      ],
+      "positive": 79
+    },
+    "full": {
+      "bootstrap95": [
+        0.048647280092592594,
+        0.07367621527777778
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.06655092592592593,
+        "capacity": 0.045283564814814804,
+        "intervals": 0.08666087962962964,
+        "tariffs": 0.04296875
+      },
+      "mean": 0.06036603009259259,
+      "negative": 1,
+      "omit_family": [
+        0.05160108024691358,
+        0.06616512345679011
+      ],
+      "positive": 90
+    },
+    "hidden": {
+      "bootstrap95": [
+        0.028971354166666668,
+        0.04870153356481482
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.04673032407407407,
+        "capacity": 0.03493923611111111,
+        "intervals": 0.052806712962962965,
+        "tariffs": 0.018952546296296297
+      },
+      "mean": 0.03835720486111111,
+      "negative": 2,
+      "omit_family": [
+        0.033540702160493825,
+        0.04482542438271605
+      ],
+      "positive": 65
+    },
+    "hidden_matched": {
+      "bootstrap95": [
+        0.030201099537037035,
+        0.0503833912037037
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.04904513888888889,
+        "capacity": 0.03219039351851851,
+        "intervals": 0.05627893518518518,
+        "tariffs": 0.02162905092592592
+      },
+      "mean": 0.03978587962962963,
+      "negative": 4,
+      "omit_family": [
+        0.03428819444444445,
+        0.04583815586419753
+      ],
+      "positive": 75
+    },
+    "other_receipt": {
+      "bootstrap95": [
+        0.04515697337962963,
+        0.06967954282407407
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.06524884259259259,
+        "capacity": 0.0390625,
+        "intervals": 0.08289930555555555,
+        "tariffs": 0.039568865740740734
+      },
+      "mean": 0.05669487847222222,
+      "negative": 7,
+      "omit_family": [
+        0.04796006944444445,
+        0.06257233796296297
+      ],
+      "positive": 86
+    },
+    "solver_prior": {
+      "bootstrap95": [
+        0.06881148726851852,
+        0.09758391203703703
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.08666087962962964,
+        "capacity": 0.07573784722222222,
+        "intervals": 0.11783854166666667,
+        "tariffs": 0.05027488425925925
+      },
+      "mean": 0.08262803819444443,
+      "negative": 8,
+      "omit_family": [
+        0.07089120370370369,
+        0.09341242283950617
+      ],
+      "positive": 86
+    }
+  }
+}

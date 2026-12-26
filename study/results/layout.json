@@ -1,0 +1,399 @@
+{
+  "archive": {
+    "action_histories_checked": [
+      29184,
+      29184
+    ],
+    "alternate_logit_row_audit": {
+      "checked": 29184,
+      "mismatched": 0
+    },
+    "batches": [
+      24,
+      48
+    ],
+    "by_decision_token": [
+      {
+        "identical": 416,
+        "max_absolute": 3.6793666,
+        "mean_absolute": 0.49512514212890624,
+        "median_absolute": 0.31781013500000044,
+        "n": 1536,
+        "pearson": 0.9632373485792795,
+        "signed_change": 0.08636568785807293
+      },
+      {
+        "identical": 416,
+        "max_absolute": 3.3847145199999997,
+        "mean_absolute": 0.3184979448828125,
+        "median_absolute": 0.18472526499999997,
+        "n": 1536,
+        "pearson": 0.96871773607552,
+        "signed_change": -0.00662958287760417
+      },
+      {
+        "identical": 416,
+        "max_absolute": 1.1887892900000003,
+        "mean_absolute": 0.10647043545572916,
+        "median_absolute": 0.04538714000000019,
+        "n": 1536,
+        "pearson": 0.9843968220493693,
+        "signed_change": 0.0004575892968749992
+      }
+    ],
+    "by_unit": [
+      {
+        "identical": 416,
+        "max_absolute": 4.393251080000001,
+        "mean_absolute": 0.5980706212695313,
+        "median_absolute": 0.3980177800000009,
+        "n": 1536,
+        "pearson": 0.9420102534494607,
+        "signed_change": 0.12272735319661462
+      },
+      {
+        "identical": 416,
+        "max_absolute": 3.3873739800000005,
+        "mean_absolute": 0.3185536895442708,
+        "median_absolute": 0.18468890000000004,
+        "n": 1536,
+        "pearson": 0.9686983651014576,
+        "signed_change": -0.006639087265625
+      },
+      {
+        "identical": 416,
+        "max_absolute": 1.8804221,
+        "mean_absolute": 0.13965856912760416,
+        "median_absolute": 0.06175076000000004,
+        "n": 1536,
+        "pearson": 0.9740159720095735,
+        "signed_change": -0.018183638984375
+      },
+      {
+        "identical": 408,
+        "max_absolute": 3.52531896,
+        "mean_absolute": 0.3751396504817709,
+        "median_absolute": 0.13231487000000003,
+        "n": 1536,
+        "pearson": 0.9985650735996832,
+        "signed_change": -0.04143139989583332
+      }
+    ],
+    "checkpoint_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+    "execution_sha256": [
+      "1ad9f46c3b7c9f1df06a58444621d8a0cd387049a6672363589e40f89d9a1c30",
+      "027beb1b28fdb2aeae560352a47e8d4947e8e6e9f7ab4fdcd6ec56bb302d25ef"
+    ],
+    "nodes": [
+      71427,
+      70936
+    ],
+    "per_path_nats": {
+      "identical": 408,
+      "max_absolute": 6.446910639999999,
+      "mean_absolute": 0.928276735891927,
+      "median_absolute": 0.6390177749999992,
+      "n": 1536,
+      "pearson": 0.9946577736441352,
+      "signed_change": 0.05647322705078114
+    },
+    "per_token_nats": {
+      "identical": 7896,
+      "max_absolute": 4.39539459,
+      "mean_absolute": 0.09762721862424616,
+      "median_absolute": 0.00012555999999999998,
+      "n": 29184,
+      "pearson": 0.993838790213447,
+      "signed_change": 0.002972275107935856
+    },
+    "per_unit_nats": {
+      "identical": 1656,
+      "max_absolute": 4.393251080000001,
+      "mean_absolute": 0.3578556326057943,
+      "median_absolute": 0.14265954499999967,
+      "n": 6144,
+      "pearson": 0.9972432807869666,
+      "signed_change": 0.014118306762695326
+    },
+    "source_sha256": "72f0528f0a04b5db2c4368a44be66375b4d3cd3adc60d2050affa404f3fdf5d3",
+    "threads": 8
+  },
+  "directions": {
+    "binary_htr": {
+      "one_tie": 878,
+      "reversed": 1152,
+      "total": 13824,
+      "unchanged": 11794
+    },
+    "graded_htr": {
+      "one_tie": 820,
+      "reversed": 1147,
+      "total": 13824,
+      "unchanged": 11857
+    },
+    "graded_information": {
+      "one_tie": 1774,
+      "reversed": 901,
+      "total": 13824,
+      "unchanged": 11149
+    },
+    "positive_support_raw": {
+      "one_tie": 1740,
+      "reversed": 870,
+      "total": 13824,
+      "unchanged": 11214
+    },
+    "raw_full": {
+      "one_tie": 1494,
+      "reversed": 168,
+      "total": 13824,
+      "unchanged": 12162
+    },
+    "solver_prior": {
+      "one_tie": 0,
+      "reversed": 0,
+      "total": 13824,
+      "unchanged": 13824
+    }
+  },
+  "first": {
+    "binary_htr": 0.5002983940972222,
+    "graded_htr": 0.4975495515046296,
+    "graded_information": 0.49954788773148145,
+    "positive_support_raw": 0.5064199942129629,
+    "raw_full": 0.5060402199074074,
+    "solver_prior": 0.5860279224537037
+  },
+  "repacked": {
+    "binary_htr": 0.5037977430555556,
+    "graded_htr": 0.5037796585648148,
+    "graded_information": 0.4952709056712963,
+    "positive_support_raw": 0.5024775752314815,
+    "raw_full": 0.5046296296296297,
+    "solver_prior": 0.5860279224537037
+  },
+  "repacked_htr_minus": {
+    "binary_htr": {
+      "bootstrap95": [
+        -0.005913628472222214,
+        0.005859375000000006
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": -0.0013382523148148043,
+        "capacity": -0.001157407407407408,
+        "intervals": 0.00846354166666668,
+        "tariffs": -0.006040219907407417
+      },
+      "mean": -1.8084490740737206e-05,
+      "negative": 49,
+      "omit_family": [
+        -0.0028452932098765433,
+        0.0019892939814814894
+      ],
+      "positive": 47
+    },
+    "graded_information": {
+      "bootstrap95": [
+        -0.0032280815972222272,
+        0.02044451678240741
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.0006510416666666736,
+        "capacity": 0.005425347222222214,
+        "intervals": 0.020688657407407413,
+        "tariffs": 0.007269965277777767
+      },
+      "mean": 0.008508752893518517,
+      "negative": 44,
+      "omit_family": [
+        0.0044487847222222186,
+        0.011127989969135797
+      ],
+      "positive": 52
+    },
+    "positive_support_raw": {
+      "bootstrap95": [
+        -0.01085069444444444,
+        0.013563368055555554
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": -0.004267939814814802,
+        "capacity": -0.0010489004629629674,
+        "intervals": 0.010995370370370383,
+        "tariffs": -0.0004701967592592703
+      },
+      "mean": 0.0013020833333333356,
+      "negative": 50,
+      "omit_family": [
+        -0.001929012345679013,
+        0.0031587577160493816
+      ],
+      "positive": 46
+    },
+    "raw_full": {
+      "bootstrap95": [
+        -0.014060691550925928,
+        0.012369791666666673
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": -0.013454861111111086,
+        "capacity": -0.012767650462962972,
+        "intervals": 0.02358217592592593,
+        "tariffs": -0.0007595486111111235
+      },
+      "mean": -0.000849971064814813,
+      "negative": 55,
+      "omit_family": [
+        -0.008994020061728395,
+        0.003351658950617278
+      ],
+      "positive": 40
+    },
+    "solver_prior": {
+      "bootstrap95": [
+        -0.10517939814814815,
+        -0.060139973958333336
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": -0.09678819444444443,
+        "capacity": -0.09089265046296297,
+        "intervals": -0.09194155092592592,
+        "tariffs": -0.04937065972222223
+      },
+      "mean": -0.08224826388888888,
+      "negative": 74,
+      "omit_family": [
+        -0.09320746527777778,
+        -0.07740162037037038
+      ],
+      "positive": 22
+    }
+  },
+  "repacked_minus_first": {
+    "binary_htr": {
+      "bootstrap95": [
+        -0.0019440827546296294,
+        0.009141710069444446
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": -0.0008680555555555641,
+        "capacity": -0.0003616898148148205,
+        "intervals": 0.0019892939814814756,
+        "tariffs": 0.013237847222222224
+      },
+      "mean": 0.0034993489583333287,
+      "negative": 37,
+      "omit_family": [
+        0.0002531828703703637,
+        0.00495515046296296
+      ],
+      "positive": 32
+    },
+    "graded_htr": {
+      "bootstrap95": [
+        0.0006781684027777762,
+        0.012188946759259259
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.0018807870370370489,
+        "capacity": 0.005895543981481473,
+        "intervals": 0.0060040509259259205,
+        "tariffs": 0.011140046296296287
+      },
+      "mean": 0.006230107060185182,
+      "negative": 32,
+      "omit_family": [
+        0.004593460648148148,
+        0.007679880401234561
+      ],
+      "positive": 36
+    },
+    "graded_information": {
+      "bootstrap95": [
+        -0.011203342013888883,
+        0.00254087094907408
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": -0.010489004629629631,
+        "capacity": -0.005316840277777767,
+        "intervals": -0.006221064814814811,
+        "tariffs": 0.0049189814814814825
+      },
+      "mean": -0.004276982060185182,
+      "negative": 37,
+      "omit_family": [
+        -0.007342303240740737,
+        -0.0022063078703703654
+      ],
+      "positive": 32
+    },
+    "positive_support_raw": {
+      "bootstrap95": [
+        -0.010724103009259267,
+        0.0028573495370370285
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": -0.011140046296296308,
+        "capacity": -0.005425347222222226,
+        "intervals": -0.00535300925925927,
+        "tariffs": 0.00614872685185186
+      },
+      "mean": -0.003942418981481486,
+      "negative": 38,
+      "omit_family": [
+        -0.007306134259259268,
+        -0.0015432098765432122
+      ],
+      "positive": 27
+    },
+    "raw_full": {
+      "bootstrap95": [
+        -0.005642361111111119,
+        0.0027850115740740687
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": -0.006293402777777804,
+        "capacity": 0.0018807870370370374,
+        "intervals": -0.001012731481481478,
+        "tariffs": -0.00021701388888887888
+      },
+      "mean": -0.0014105902777777808,
+      "negative": 38,
+      "omit_family": [
+        -0.0025077160493827202,
+        0.0002170138888888935
+      ],
+      "positive": 31
+    },
+    "solver_prior": {
+      "bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.0,
+        "capacity": 0.0,
+        "intervals": 0.0,
+        "tariffs": 0.0
+      },
+      "mean": 0.0,
+      "negative": 0,
+      "omit_family": [
+        0.0,
+        0.0
+      ],
+      "positive": 0
+    }
+  }
+}

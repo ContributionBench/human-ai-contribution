@@ -1,0 +1,147 @@
+{
+  "design": "Synthetic binary policies only",
+  "active_law_A_U_Y": {
+    "000": "21/128",
+    "001": "3/128",
+    "010": "3/128",
+    "011": "5/128",
+    "100": "15/128",
+    "101": "9/128",
+    "110": "9/128",
+    "111": "63/128"
+  },
+  "active_rate": "5/8",
+  "worlds_by_reference_proposal_rate": {
+    "0": {
+      "reference_rate": "3/8",
+      "total": "1/4",
+      "terminal_rule": "-1/8",
+      "endorsement_rule": "0",
+      "proposal_rule_including_later_response": "3/8",
+      "necessity_bounds_given_active_success": [
+        "2/5",
+        "1"
+      ]
+    },
+    "1/2": {
+      "reference_rate": "5/8",
+      "total": "0",
+      "terminal_rule": "-1/8",
+      "endorsement_rule": "0",
+      "proposal_rule_including_later_response": "1/8",
+      "necessity_bounds_given_active_success": [
+        "0",
+        "3/5"
+      ]
+    },
+    "1": {
+      "reference_rate": "7/8",
+      "total": "-1/4",
+      "terminal_rule": "-1/8",
+      "endorsement_rule": "0",
+      "proposal_rule_including_later_response": "-1/8",
+      "necessity_bounds_given_active_success": [
+        "0",
+        "1/5"
+      ]
+    }
+  },
+  "sensitivity": {
+    "proposal_unknown": {
+      "total_bounds": [
+        "-1/4",
+        "1/4"
+      ],
+      "lower_witness": [
+        1,
+        "1/4",
+        "3/4",
+        "1/4",
+        "3/4",
+        "1/2",
+        "1"
+      ],
+      "upper_witness": [
+        0,
+        "1/4",
+        "3/4",
+        "1/4",
+        "3/4",
+        "1/2",
+        "1"
+      ]
+    },
+    "proposal_and_endorsement_unknown": {
+      "total_bounds": [
+        "-3/8",
+        "3/8"
+      ],
+      "lower_witness": [
+        1,
+        0,
+        1,
+        "1/4",
+        "3/4",
+        "1/2",
+        "1"
+      ],
+      "upper_witness": [
+        0,
+        0,
+        1,
+        "1/4",
+        "3/4",
+        "1/2",
+        "1"
+      ]
+    },
+    "all_reference_kernels_unknown": {
+      "total_bounds": [
+        "-3/8",
+        "5/8"
+      ],
+      "lower_witness": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "upper_witness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "proposal_in_1_8_to_3_8": {
+      "total_bounds": [
+        "1/16",
+        "3/16"
+      ],
+      "lower_witness": [
+        "3/8",
+        "1/4",
+        "3/4",
+        "1/4",
+        "3/4",
+        "1/2",
+        "1"
+      ],
+      "upper_witness": [
+        "1/8",
+        "1/4",
+        "3/4",
+        "1/4",
+        "3/4",
+        "1/2",
+        "1"
+      ]
+    }
+  }
+}

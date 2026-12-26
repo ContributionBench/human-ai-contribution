@@ -1,0 +1,60 @@
+{
+  "archive_sha256": "8be32932a6f267d6c90903894e982dcafe4497a0073588fc15c3ba51ff12156f",
+  "models": {
+    "q25": {
+      "anchors": 96,
+      "checkpoint_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "engine": "0.3.38",
+      "fixed_sha256": "5b9bca10cecd2359edf6a1652c2a1cb9737a47d86d66e5547fa2068fdf05bb78",
+      "mean_unit_nats": [
+        28.135802995000002,
+        3.6829028674999997,
+        2.98181166,
+        51.08259269208333
+      ],
+      "nodes": 677,
+      "numpy": "2.3.5",
+      "positions": 1824,
+      "prefix_sha256": "84e0ba5327455606ce0d60a35ecf905c8efdd52f493529ce9d2b068d44e38773",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "threads": 1
+    },
+    "q3": {
+      "anchors": 96,
+      "checkpoint_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+      "engine": "0.3.38",
+      "fixed_sha256": "1ad9f46c3b7c9f1df06a58444621d8a0cd387049a6672363589e40f89d9a1c30",
+      "mean_unit_nats": [
+        40.441770690000006,
+        1.9480619024999999,
+        2.4969036174999997,
+        48.550555069375
+      ],
+      "nodes": 681,
+      "numpy": "2.3.5",
+      "positions": 1824,
+      "prefix_sha256": "422679356522fe3125048c90cb8a3fc3c36033d365781caedd2e02644de1ce1e",
+      "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+      "threads": 1
+    },
+    "smol": {
+      "anchors": 96,
+      "checkpoint_sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+      "engine": "0.3.38",
+      "fixed_sha256": "bfb20df4c0d6e95d0ba78ea953f554ce6e4cf00e5f4f089da1f629138f73c612",
+      "mean_unit_nats": [
+        26.71755543,
+        2.493212415,
+        2.35600830375,
+        49.631136367083336
+      ],
+      "nodes": 693,
+      "numpy": "2.3.5",
+      "positions": 2208,
+      "prefix_sha256": "84e0ba5327455606ce0d60a35ecf905c8efdd52f493529ce9d2b068d44e38773",
+      "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+      "threads": 1
+    }
+  },
+  "source_sha256": "72f0528f0a04b5db2c4368a44be66375b4d3cd3adc60d2050affa404f3fdf5d3"
+}

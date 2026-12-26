@@ -1,0 +1,1653 @@
+{
+  "constrained_greedy": {
+    "comparisons": 13824,
+    "decisions": 4608,
+    "exact_ties_reached": 0,
+    "fraction_correct": 0.5132378472222222,
+    "htr_minus_raw": {
+      "bootstrap95": [
+        -0.00477430555555556,
+        0.022280092592592587
+      ],
+      "clusters": 96,
+      "family": {
+        "appointments": 0.025752314814814808,
+        "capacity": 0.015190972222222222,
+        "intervals": -0.002748842592592599,
+        "tariffs": -0.0031828703703703706
+      },
+      "mean": 0.008752893518518514,
+      "negative": 20,
+      "omit_family": [
+        0.0030864197530864174,
+        0.012731481481481476
+      ],
+      "positive": 28
+    },
+    "primary": {
+      "binary_htr": 0.5109953703703703,
+      "count": 0.5,
+      "graded_htr": 0.5133101851851852,
+      "graded_information": 0.5079933449074074,
+      "graded_on_binary_support": 0.5122251157407408,
+      "graded_probability": 0.5169270833333334,
+      "masked_raw": 0.5082465277777778,
+      "positive_support_equal": 0.5084635416666666,
+      "positive_support_raw": 0.5078125,
+      "raw_common": 0.5045572916666666,
+      "raw_full": 0.5045572916666666,
+      "solver_headroom": 0.5005425347222222,
+      "solver_prior": 0.500217013888889,
+      "tie": 0.5,
+      "uniform_semantic": 0.5065104166666666
+    },
+    "ties": 10434,
+    "zero_margin": {
+      "binary_htr": 0.5115740740740741,
+      "count": 0.5,
+      "graded_htr": 0.5137442129629629,
+      "graded_information": 0.5094039351851852,
+      "graded_on_binary_support": 0.5130931712962963,
+      "graded_probability": 0.5207609953703703,
+      "masked_raw": 0.5079571759259259,
+      "positive_support_equal": 0.5121527777777778,
+      "positive_support_raw": 0.5086805555555556,
+      "raw_common": 0.5043402777777778,
+      "raw_full": 0.5043402777777778,
+      "solver_headroom": 0.5005787037037037,
+      "solver_prior": 0.500217013888889,
+      "tie": 0.5,
+      "uniform_semantic": 0.506076388888889
+    }
+  },
+  "diagnostics": {
+    "allowed_mass": {
+      "mean": 0.6161472767679778,
+      "min": 7.787056985524133e-06
+    },
+    "archive": {
+      "forks": 10752,
+      "max_abs_logp_drift": 3.6736507300000003,
+      "mean_abs_logp_drift": 0.4300074267643229,
+      "observed_log_probs": 21504,
+      "rows": 1536,
+      "true_path_comparisons": 4608
+    },
+    "greedy_action_agreement": {
+      "equal": 0,
+      "resolved": 0,
+      "scheduled": 4608
+    },
+    "mean_abs_choice_token_minus_truth_prefix": [
+      0.4894532415140614,
+      0.3185830055959965,
+      0.057122456602770356
+    ],
+    "mean_abs_truth_prefix_minus_marginal": [
+      3.495592035592197e-17,
+      0.20965804110119313,
+      0.14317042103617408
+    ],
+    "omitted": {
+      "binary_htr": 0,
+      "choice_token": 0,
+      "choice_token_htr": 0,
+      "fork_greedy": 0,
+      "graded_htr": 0,
+      "graded_information": 0,
+      "graded_probability": 0,
+      "marginal": 0,
+      "marginal_htr": 0,
+      "positive_support_equal": 0,
+      "positive_support_raw": 0,
+      "raw_full": 0,
+      "solver_headroom": 0,
+      "solver_prior": 0,
+      "truth_prefix": 0,
+      "truth_prefix_htr": 0
+    },
+    "predictions_per_method": 13824,
+    "ties": {
+      "binary_htr": 706,
+      "choice_token": 4357,
+      "choice_token_htr": 679,
+      "fork_greedy": 10434,
+      "graded_htr": 693,
+      "graded_information": 1627,
+      "graded_probability": 4158,
+      "marginal": 3545,
+      "marginal_htr": 721,
+      "positive_support_equal": 696,
+      "positive_support_raw": 1716,
+      "raw_full": 1908,
+      "solver_headroom": 640,
+      "solver_prior": 0,
+      "truth_prefix": 3841,
+      "truth_prefix_htr": 711
+    },
+    "zero_ties": {
+      "binary_htr": 0,
+      "choice_token": 0,
+      "choice_token_htr": 0,
+      "fork_greedy": 10434,
+      "graded_htr": 0,
+      "graded_information": 0,
+      "graded_probability": 0,
+      "marginal": 0,
+      "marginal_htr": 0,
+      "positive_support_equal": 0,
+      "positive_support_raw": 0,
+      "raw_full": 0,
+      "solver_headroom": 0,
+      "solver_prior": 0,
+      "truth_prefix": 0,
+      "truth_prefix_htr": 0
+    }
+  },
+  "draws": {
+    "by_writer": {
+      "independent": {
+        "binary_htr": 0.5085513085890195,
+        "choice_token": 0.5126836356283261,
+        "choice_token_htr": 0.5100426109434374,
+        "fork_greedy": 0.528871825859274,
+        "graded_htr": 0.5079149043982897,
+        "graded_information": 0.5040336851325239,
+        "graded_probability": 0.509975228065201,
+        "marginal": 0.567483381159808,
+        "marginal_htr": 0.5594297076244538,
+        "positive_support_equal": 0.5057724818634816,
+        "positive_support_raw": 0.5030526644778445,
+        "raw_full": 0.5021396512986073,
+        "solver_headroom": 0.5035274970811262,
+        "solver_prior": 0.5005442084067141,
+        "truth_prefix": 0.5303149536410601,
+        "truth_prefix_htr": 0.5205418157001401
+      }
+    },
+    "comparisons": 13824,
+    "htr_minus": {
+      "binary_htr": {
+        "bootstrap95": [
+          -0.0026423345541924433,
+          0.0013518871617455176
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0037742780468736866,
+          "capacity": -0.0023562544592540167,
+          "intervals": -0.004572381109605984,
+          "tariffs": 0.0006087407590670302
+        },
+        "mean": -0.000636404190729821,
+        "negative": 46,
+        "omit_family": [
+          -0.0021066316032643233,
+          0.0006755881155622335
+        ],
+        "positive": 50
+      },
+      "choice_token": {
+        "bootstrap95": [
+          -0.009794456896544861,
+          0.000439051906485607
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0014715470845846554,
+          "capacity": -0.008729086569212209,
+          "intervals": -0.0036201983663781503,
+          "tariffs": -0.008197187069139527
+        },
+        "mean": -0.004768731230036308,
+        "negative": 63,
+        "omit_family": [
+          -0.0068488240015766285,
+          -0.0034486127836443406
+        ],
+        "positive": 33
+      },
+      "choice_token_htr": {
+        "bootstrap95": [
+          -0.006323108858017494,
+          0.0021647819783697318
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0016718366232319783,
+          "capacity": -0.009038046290208643,
+          "intervals": -0.0042079387617328335,
+          "tariffs": 0.003063322248118769
+        },
+        "mean": -0.0021277065451476822,
+        "negative": 56,
+        "omit_family": [
+          -0.003858049476236499,
+          0.00017574003653930462
+        ],
+        "positive": 40
+      },
+      "fork_greedy": {
+        "bootstrap95": [
+          -0.03009051785344063,
+          -0.012336344594250476
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.028355075881088165,
+          "capacity": -0.004190824056348842,
+          "intervals": -0.007590716759592826,
+          "tariffs": -0.043691069146907006
+        },
+        "mean": -0.02095692146098421,
+        "negative": 63,
+        "omit_family": [
+          -0.026545620595862667,
+          -0.013378872232343278
+        ],
+        "positive": 33
+      },
+      "graded_information": {
+        "bootstrap95": [
+          -0.0004490906366925041,
+          0.008368258629398563
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.011736843031223194,
+          "capacity": 0.0035102066747413757,
+          "intervals": -0.0012918877784416083,
+          "tariffs": 0.001569715135540023
+        },
+        "mean": 0.003881219265765746,
+        "negative": 40,
+        "omit_family": [
+          0.0012626780106132635,
+          0.005605588280501531
+        ],
+        "positive": 56
+      },
+      "graded_probability": {
+        "bootstrap95": [
+          -0.006505352154029337,
+          0.0024497142128075337
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.005882870893930486,
+          "capacity": -0.003137551275340785,
+          "intervals": -0.003115560075282471,
+          "tariffs": -0.007871054210952598
+        },
+        "mean": -0.002060323666911342,
+        "negative": 60,
+        "omit_family": [
+          -0.004708055187191951,
+          -0.0001234134855642567
+        ],
+        "positive": 36
+      },
+      "marginal": {
+        "bootstrap95": [
+          -0.06853239613987923,
+          -0.05130137391320405
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.06684118678444215,
+          "capacity": -0.04197036199749974,
+          "intervals": -0.0611783964328565,
+          "tariffs": -0.0682839618312746
+        },
+        "mean": -0.059568476761518246,
+        "negative": 96,
+        "omit_family": [
+          -0.06543451501619107,
+          -0.05666331507159946
+        ],
+        "positive": 0
+      },
+      "marginal_htr": {
+        "bootstrap95": [
+          -0.06107650269765157,
+          -0.04280449854208923
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.0514829514006179,
+          "capacity": -0.032594473648251306,
+          "intervals": -0.05687828941149101,
+          "tariffs": -0.06510349844429586
+        },
+        "mean": -0.05151480322616402,
+        "negative": 85,
+        "omit_family": [
+          -0.05782157975213493,
+          -0.04698523815345341
+        ],
+        "positive": 11
+      },
+      "positive_support_equal": {
+        "bootstrap95": [
+          0.0004891814763420144,
+          0.0038262276175512967
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.003876053477100065,
+          "capacity": -0.0007095674218280552,
+          "intervals": 0.0019522796873378014,
+          "tariffs": 0.0034509243966227587
+        },
+        "mean": 0.0021424225348081424,
+        "negative": 35,
+        "omit_family": [
+          0.0015645455540441683,
+          0.0030930858536868753
+        ],
+        "positive": 59
+      },
+      "positive_support_raw": {
+        "bootstrap95": [
+          -0.00014805160256302642,
+          0.009977971290297845
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.013482716550248991,
+          "capacity": 0.004816456741970514,
+          "intervals": -0.0016529351750512733,
+          "tariffs": 0.0028027215646125544
+        },
+        "mean": 0.004862239920445197,
+        "negative": 39,
+        "omit_family": [
+          0.0019887477105105986,
+          0.0070339649522773535
+        ],
+        "positive": 57
+      },
+      "raw_full": {
+        "bootstrap95": [
+          -0.0007892300739478948,
+          0.012186227529733388
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.01735413265931349,
+          "capacity": 0.00717882343264713,
+          "intervals": -0.0005568427193710044,
+          "tariffs": -0.00087510097385995
+        },
+        "mean": 0.005775253099682416,
+        "negative": 42,
+        "omit_family": [
+          0.0019156265798053918,
+          0.007992037790863207
+        ],
+        "positive": 54
+      },
+      "solver_headroom": {
+        "bootstrap95": [
+          -0.0041103321466388655,
+          0.01266666973899284
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.018648724933607013,
+          "capacity": 0.0036499028338243277,
+          "intervals": -0.006083880274962793,
+          "tariffs": 0.0013348817761851862
+        },
+        "mean": 0.004387407317163434,
+        "negative": 41,
+        "omit_family": [
+          -0.000366365221651093,
+          0.007877836514538843
+        ],
+        "positive": 55
+      },
+      "solver_prior": {
+        "bootstrap95": [
+          -0.0008178710743586854,
+          0.015098284424173112
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.025586860411198342,
+          "capacity": 0.006982301532876073,
+          "intervals": 0.0002994621977120739,
+          "tariffs": -0.0033858401754840173
+        },
+        "mean": 0.007370695991575618,
+        "negative": 43,
+        "omit_family": [
+          0.00129864118503471,
+          0.010956208047262163
+        ],
+        "positive": 53
+      },
+      "truth_prefix": {
+        "bootstrap95": [
+          -0.029746137225859514,
+          -0.015671828172989365
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.020604407646620814,
+          "capacity": -0.021697058726593398,
+          "intervals": -0.01709719038491406,
+          "tariffs": -0.030201540212953164
+        },
+        "mean": -0.02240004924277036,
+        "negative": 75,
+        "omit_family": [
+          -0.02416766886205579,
+          -0.019799552252709424
+        ],
+        "positive": 21
+      },
+      "truth_prefix_htr": {
+        "bootstrap95": [
+          -0.0197155131706758,
+          -0.006157995785832743
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.015195749759982204,
+          "capacity": -0.014654138335211682,
+          "intervals": -0.012575665016746397,
+          "tariffs": -0.008082092095461626
+        },
+        "mean": -0.012626911301850478,
+        "negative": 63,
+        "omit_family": [
+          -0.014141851037313429,
+          -0.011770631815806568
+        ],
+        "positive": 33
+      }
+    },
+    "oracle": 0.5725356539995755,
+    "primary": {
+      "binary_htr": 0.5085513085890195,
+      "choice_token": 0.5126836356283261,
+      "choice_token_htr": 0.5100426109434374,
+      "fork_greedy": 0.528871825859274,
+      "graded_htr": 0.5079149043982897,
+      "graded_information": 0.5040336851325239,
+      "graded_probability": 0.509975228065201,
+      "marginal": 0.567483381159808,
+      "marginal_htr": 0.5594297076244538,
+      "positive_support_equal": 0.5057724818634816,
+      "positive_support_raw": 0.5030526644778445,
+      "raw_full": 0.5021396512986073,
+      "solver_headroom": 0.5035274970811262,
+      "solver_prior": 0.5005442084067141,
+      "truth_prefix": 0.5303149536410601,
+      "truth_prefix_htr": 0.5205418157001401
+    },
+    "target_tie_fraction": 0.4384241185054217,
+    "zero_margin": {
+      "binary_htr": 0.5088122004853345,
+      "choice_token": 0.5135284792056485,
+      "choice_token_htr": 0.5099376661689613,
+      "fork_greedy": 0.528871825859274,
+      "graded_htr": 0.5079494495109315,
+      "graded_information": 0.5042260307732008,
+      "graded_probability": 0.5111386673421935,
+      "marginal": 0.5711250517817602,
+      "marginal_htr": 0.5593918377231687,
+      "positive_support_equal": 0.5068645480778208,
+      "positive_support_raw": 0.5032249325590387,
+      "raw_full": 0.5023115421513441,
+      "solver_headroom": 0.5033704046751019,
+      "solver_prior": 0.5005442084067141,
+      "truth_prefix": 0.531228356811559,
+      "truth_prefix_htr": 0.520634022229782
+    }
+  },
+  "expected": {
+    "by_writer": {
+      "mean": {
+        "binary_htr": 0.5377604166666666,
+        "choice_token": 0.5592809606481481,
+        "choice_token_htr": 0.5446686921296297,
+        "fork_greedy": 0.6048900462962963,
+        "graded_htr": 0.5331669560185185,
+        "graded_information": 0.5101634837962963,
+        "graded_probability": 0.5452112268518519,
+        "marginal": 0.8717809606481483,
+        "marginal_htr": 0.8549262152777778,
+        "positive_support_equal": 0.5231481481481481,
+        "positive_support_raw": 0.5048466435185185,
+        "raw_full": 0.5046296296296297,
+        "solver_headroom": 0.5227864583333334,
+        "solver_prior": 0.5031105324074074,
+        "truth_prefix": 0.6661241319444444,
+        "truth_prefix_htr": 0.6162109375
+      }
+    },
+    "comparisons": 13824,
+    "htr_minus": {
+      "binary_htr": {
+        "bootstrap95": [
+          -0.016203703703703696,
+          0.006618923611111119
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.016493055555555556,
+          "capacity": -0.016203703703703703,
+          "intervals": -0.021556712962962948,
+          "tariffs": 0.0028935185185185197
+        },
+        "mean": -0.004593460648148143,
+        "negative": 47,
+        "omit_family": [
+          -0.011622299382716044,
+          0.001060956790123457
+        ],
+        "positive": 47
+      },
+      "choice_token": {
+        "bootstrap95": [
+          -0.0498046875,
+          -0.002821180555555551
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.0011574074074074056,
+          "capacity": -0.06394675925925926,
+          "intervals": -0.009548611111111112,
+          "tariffs": -0.029803240740740727
+        },
+        "mean": -0.026114004629629626,
+        "negative": 57,
+        "omit_family": [
+          -0.03443287037037037,
+          -0.013503086419753082
+        ],
+        "positive": 39
+      },
+      "choice_token_htr": {
+        "bootstrap95": [
+          -0.03074363425925926,
+          0.008861400462962967
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 2.3129646346357427e-18,
+          "capacity": -0.05859375000000001,
+          "intervals": -0.010850694444444439,
+          "tariffs": 0.02343750000000001
+        },
+        "mean": -0.01150173611111111,
+        "negative": 54,
+        "omit_family": [
+          -0.023148148148148147,
+          0.004195601851851857
+        ],
+        "positive": 41
+      },
+      "fork_greedy": {
+        "bootstrap95": [
+          -0.11125578703703703,
+          -0.03247974537037037
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.08796296296296297,
+          "capacity": -0.03877314814814815,
+          "intervals": -0.007089120370370366,
+          "tariffs": -0.15306712962962962
+        },
+        "mean": -0.07172309027777778,
+        "negative": 59,
+        "omit_family": [
+          -0.09326774691358025,
+          -0.04460841049382716
+        ],
+        "positive": 36
+      },
+      "graded_information": {
+        "bootstrap95": [
+          0.003761574074074075,
+          0.04322193287037038
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.056134259259259245,
+          "capacity": 0.000578703703703704,
+          "intervals": 0.0070891203703703845,
+          "tariffs": 0.028211805555555563
+        },
+        "mean": 0.023003472222222224,
+        "negative": 38,
+        "omit_family": [
+          0.011959876543209883,
+          0.0304783950617284
+        ],
+        "positive": 56
+      },
+      "graded_probability": {
+        "bootstrap95": [
+          -0.03417968749999999,
+          0.00893373842592593
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.019386574074074073,
+          "capacity": -0.02285879629629629,
+          "intervals": -0.016493055555555552,
+          "tariffs": -0.028211805555555542
+        },
+        "mean": -0.012044270833333329,
+        "negative": 61,
+        "omit_family": [
+          -0.02252121913580246,
+          -0.00665509259259259
+        ],
+        "positive": 35
+      },
+      "marginal": {
+        "bootstrap95": [
+          -0.3756510416666667,
+          -0.3029152199074074
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.32320601851851855,
+          "capacity": -0.31741898148148145,
+          "intervals": -0.3546006944444445,
+          "tariffs": -0.3592303240740741
+        },
+        "mean": -0.3386140046296296,
+        "negative": 96,
+        "omit_family": [
+          -0.345679012345679,
+          -0.33174189814814814
+        ],
+        "positive": 0
+      },
+      "marginal_htr": {
+        "bootstrap95": [
+          -0.36613859953703703,
+          -0.2799479166666667
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.24117476851851852,
+          "capacity": -0.30425347222222227,
+          "intervals": -0.3499710648148148,
+          "tariffs": -0.39163773148148145
+        },
+        "mean": -0.32175925925925924,
+        "negative": 92,
+        "omit_family": [
+          -0.3486207561728395,
+          -0.2984664351851852
+        ],
+        "positive": 4
+      },
+      "positive_support_equal": {
+        "bootstrap95": [
+          0.0013382523148148095,
+          0.018627025462962958
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.014467592592592596,
+          "capacity": -0.0054976851851852,
+          "intervals": 0.01605902777777778,
+          "tariffs": 0.015046296296296295
+        },
+        "mean": 0.010018807870370369,
+        "negative": 38,
+        "omit_family": [
+          0.008005401234567897,
+          0.015190972222222222
+        ],
+        "positive": 54
+      },
+      "positive_support_raw": {
+        "bootstrap95": [
+          0.005678530092592597,
+          0.05208333333333332
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.06452546296296298,
+          "capacity": 0.006365740740740739,
+          "intervals": 0.004774305555555555,
+          "tariffs": 0.03761574074074074
+        },
+        "mean": 0.0283203125,
+        "negative": 40,
+        "omit_family": [
+          0.01625192901234568,
+          0.03616898148148148
+        ],
+        "positive": 54
+      },
+      "raw_full": {
+        "bootstrap95": [
+          -0.0009765624999999948,
+          0.05848524305555555
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.07349537037037039,
+          "capacity": 0.013599537037037035,
+          "intervals": 0.014901620370370364,
+          "tariffs": 0.012152777777777778
+        },
+        "mean": 0.02853732638888889,
+        "negative": 43,
+        "omit_family": [
+          0.013551311728395058,
+          0.033998842592592594
+        ],
+        "positive": 52
+      },
+      "solver_headroom": {
+        "bootstrap95": [
+          -0.028139467592592587,
+          0.04810474537037037
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.07349537037037038,
+          "capacity": -0.021701388888888885,
+          "intervals": -0.014901620370370369,
+          "tariffs": 0.00462962962962962
+        },
+        "mean": 0.010380497685185185,
+        "negative": 41,
+        "omit_family": [
+          -0.010657793209876544,
+          0.02107445987654321
+        ],
+        "positive": 55
+      },
+      "solver_prior": {
+        "bootstrap95": [
+          -0.0076316550925926005,
+          0.0663700810185185
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.10358796296296297,
+          "capacity": -0.009837962962962972,
+          "intervals": 0.021556712962962965,
+          "tariffs": 0.004918981481481476
+        },
+        "mean": 0.030056423611111105,
+        "negative": 44,
+        "omit_family": [
+          0.005545910493827156,
+          0.043354552469135804
+        ],
+        "positive": 52
+      },
+      "truth_prefix": {
+        "bootstrap95": [
+          -0.16746238425925927,
+          -0.10033275462962964
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.1066261574074074,
+          "capacity": -0.15928819444444445,
+          "intervals": -0.09534143518518517,
+          "tariffs": -0.17057291666666666
+        },
+        "mean": -0.1329571759259259,
+        "negative": 74,
+        "omit_family": [
+          -0.1454957561728395,
+          -0.12041859567901235
+        ],
+        "positive": 22
+      },
+      "truth_prefix_htr": {
+        "bootstrap95": [
+          -0.11704282407407407,
+          -0.050708912037037035
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.07523148148148148,
+          "capacity": -0.12268518518518519,
+          "intervals": -0.06785300925925926,
+          "tariffs": -0.06640625
+        },
+        "mean": -0.08304398148148148,
+        "negative": 62,
+        "omit_family": [
+          -0.08858989197530864,
+          -0.06983024691358025
+        ],
+        "positive": 34
+      }
+    },
+    "oracle": 1.0,
+    "primary": {
+      "binary_htr": 0.5377604166666666,
+      "choice_token": 0.5592809606481481,
+      "choice_token_htr": 0.5446686921296297,
+      "fork_greedy": 0.6048900462962963,
+      "graded_htr": 0.5331669560185185,
+      "graded_information": 0.5101634837962963,
+      "graded_probability": 0.5452112268518519,
+      "marginal": 0.8717809606481483,
+      "marginal_htr": 0.8549262152777778,
+      "positive_support_equal": 0.5231481481481481,
+      "positive_support_raw": 0.5048466435185185,
+      "raw_full": 0.5046296296296297,
+      "solver_headroom": 0.5227864583333334,
+      "solver_prior": 0.5031105324074074,
+      "truth_prefix": 0.6661241319444444,
+      "truth_prefix_htr": 0.6162109375
+    },
+    "target_tie_fraction": 0.0,
+    "zero_margin": {
+      "binary_htr": 0.5389901620370371,
+      "choice_token": 0.5614149305555556,
+      "choice_token_htr": 0.5439814814814815,
+      "fork_greedy": 0.6048900462962963,
+      "graded_htr": 0.5345775462962963,
+      "graded_information": 0.5118634259259259,
+      "graded_probability": 0.5498408564814815,
+      "marginal": 1.0,
+      "marginal_htr": 0.857421875,
+      "positive_support_equal": 0.5277054398148148,
+      "positive_support_raw": 0.5038339120370371,
+      "raw_full": 0.5074508101851852,
+      "solver_headroom": 0.5233651620370371,
+      "solver_prior": 0.5031105324074074,
+      "truth_prefix": 0.6881510416666666,
+      "truth_prefix_htr": 0.6181278935185185
+    }
+  },
+  "hosted": {
+    "by_writer": {
+      "L": {
+        "binary_htr": 0.4997829861111111,
+        "choice_token": 0.519314236111111,
+        "choice_token_htr": 0.510959201388889,
+        "fork_greedy": 0.5073061342592592,
+        "graded_htr": 0.49714265046296297,
+        "graded_information": 0.5111038773148148,
+        "graded_probability": 0.5052083333333334,
+        "marginal": 0.5182291666666666,
+        "marginal_htr": 0.5374348958333334,
+        "positive_support_equal": 0.49189814814814814,
+        "positive_support_raw": 0.5190248842592592,
+        "raw_full": 0.5163483796296297,
+        "solver_headroom": 0.5882884837962963,
+        "solver_prior": 0.5787037037037037,
+        "truth_prefix": 0.5065104166666666,
+        "truth_prefix_htr": 0.5170355902777778
+      },
+      "M": {
+        "binary_htr": 0.5066912615740741,
+        "choice_token": 0.5191695601851852,
+        "choice_token_htr": 0.5022786458333334,
+        "fork_greedy": 0.5091145833333334,
+        "graded_htr": 0.5055700231481481,
+        "graded_information": 0.4912109375,
+        "graded_probability": 0.5133101851851852,
+        "marginal": 0.49725115740740744,
+        "marginal_htr": 0.49703414351851855,
+        "positive_support_equal": 0.509982638888889,
+        "positive_support_raw": 0.49370659722222227,
+        "raw_full": 0.5049189814814815,
+        "solver_headroom": 0.5400752314814815,
+        "solver_prior": 0.5384837962962963,
+        "truth_prefix": 0.5086082175925926,
+        "truth_prefix_htr": 0.5088252314814815
+      },
+      "S": {
+        "binary_htr": 0.4972149884259259,
+        "choice_token": 0.5054976851851852,
+        "choice_token_htr": 0.49019820601851855,
+        "fork_greedy": 0.48828125,
+        "graded_htr": 0.49442997685185186,
+        "graded_information": 0.4992766203703704,
+        "graded_probability": 0.4997829861111111,
+        "marginal": 0.4742838541666667,
+        "marginal_htr": 0.4769603587962963,
+        "positive_support_equal": 0.4964554398148148,
+        "positive_support_raw": 0.508029513888889,
+        "raw_full": 0.4973958333333333,
+        "solver_headroom": 0.5969328703703703,
+        "solver_prior": 0.6144386574074074,
+        "truth_prefix": 0.4836516203703704,
+        "truth_prefix_htr": 0.4953342013888889
+      },
+      "T": {
+        "binary_htr": 0.49750434027777773,
+        "choice_token": 0.5158781828703703,
+        "choice_token_htr": 0.49855324074074076,
+        "fork_greedy": 0.4943576388888889,
+        "graded_htr": 0.4930555555555556,
+        "graded_information": 0.49660011574074076,
+        "graded_probability": 0.5053891782407408,
+        "marginal": 0.49139178240740744,
+        "marginal_htr": 0.5039785879629629,
+        "positive_support_equal": 0.48857060185185186,
+        "positive_support_raw": 0.5049189814814815,
+        "raw_full": 0.5054976851851852,
+        "solver_headroom": 0.5972945601851852,
+        "solver_prior": 0.6124855324074074,
+        "truth_prefix": 0.4947193287037037,
+        "truth_prefix_htr": 0.5147207754629629
+      }
+    },
+    "comparisons": 55296,
+    "htr_minus": {
+      "binary_htr": {
+        "bootstrap95": [
+          -0.008725766782407407,
+          0.003228081597222225
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.004087094907407417,
+          "capacity": -0.007414641203703702,
+          "intervals": 0.004448784722222235,
+          "tariffs": -0.00394241898148148
+        },
+        "mean": -0.002748842592592591,
+        "negative": 50,
+        "omit_family": [
+          -0.005148051697530866,
+          -0.0011935763888888873
+        ],
+        "positive": 46
+      },
+      "choice_token": {
+        "bootstrap95": [
+          -0.03157552083333332,
+          -0.00342701099537037
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.017975983796296304,
+          "capacity": -0.01898871527777778,
+          "intervals": -0.01591435185185183,
+          "tariffs": -0.01678240740740741
+        },
+        "mean": -0.017415364583333332,
+        "negative": 57,
+        "omit_family": [
+          -0.017915702160493832,
+          -0.016890914351851846
+        ],
+        "positive": 39
+      },
+      "choice_token_htr": {
+        "bootstrap95": [
+          -0.013129340277777771,
+          0.007288049768518522
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.006582754629629641,
+          "capacity": -0.002097800925925923,
+          "intervals": 0.0011574074074074195,
+          "tariffs": -0.004267939814814802
+        },
+        "mean": -0.0029477719907407365,
+        "negative": 48,
+        "omit_family": [
+          -0.0043161651234567885,
+          -0.001736111111111102
+        ],
+        "positive": 48
+      },
+      "fork_greedy": {
+        "bootstrap95": [
+          -0.019748263888888885,
+          0.01585105613425926
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.008752893518518509,
+          "capacity": -0.021122685185185185,
+          "intervals": 0.016927083333333346,
+          "tariffs": -0.01341869212962963
+        },
+        "mean": -0.00221535011574074,
+        "negative": 49,
+        "omit_family": [
+          -0.008596161265432103,
+          0.004087094907407408
+        ],
+        "positive": 47
+      },
+      "graded_information": {
+        "bootstrap95": [
+          -0.013355396412037033,
+          0.009485315393518521
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.011718750000000007,
+          "capacity": -0.0057870370370370254,
+          "intervals": 0.00846354166666668,
+          "tariffs": 0.0010489004629629626
+        },
+        "mean": -0.0019983362268518475,
+        "negative": 46,
+        "omit_family": [
+          -0.00548562885802469,
+          0.0012418016975308725
+        ],
+        "positive": 50
+      },
+      "graded_probability": {
+        "bootstrap95": [
+          -0.020426432291666664,
+          0.0034541377314814877
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.011393229166666676,
+          "capacity": -0.009042245370370376,
+          "intervals": -0.0060040509259259136,
+          "tariffs": -0.007052951388888877
+        },
+        "mean": -0.00837311921296296,
+        "negative": 47,
+        "omit_family": [
+          -0.00916280864197531,
+          -0.007366415895061722
+        ],
+        "positive": 48
+      },
+      "marginal": {
+        "bootstrap95": [
+          -0.017333984374999997,
+          0.02190936053240741
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.011537905092592582,
+          "capacity": -0.03266059027777778,
+          "intervals": 0.04452401620370372,
+          "tariffs": -0.014359085648148138
+        },
+        "mean": 0.002260561342592596,
+        "negative": 44,
+        "omit_family": [
+          -0.011827256944444446,
+          0.01390094521604939
+        ],
+        "positive": 52
+      },
+      "marginal_htr": {
+        "bootstrap95": [
+          -0.025824652777777773,
+          0.013165509259259264
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.0035807291666666713,
+          "capacity": -0.03164785879629629,
+          "intervals": 0.0304904513888889,
+          "tariffs": -0.02047164351851851
+        },
+        "mean": -0.006302445023148143,
+        "negative": 47,
+        "omit_family": [
+          -0.01856674382716049,
+          0.002146026234567906
+        ],
+        "positive": 49
+      },
+      "positive_support_equal": {
+        "bootstrap95": [
+          -0.0026584201388888894,
+          0.004575376157407412
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0033275462962962846,
+          "capacity": -0.0004340277777777693,
+          "intervals": -0.0048466435185185106,
+          "tariffs": 0.0052445023148148156
+        },
+        "mean": 0.0008228443287037051,
+        "negative": 45,
+        "omit_family": [
+          -0.0006510416666666651,
+          0.00271267361111111
+        ],
+        "positive": 47
+      },
+      "positive_support_raw": {
+        "bootstrap95": [
+          -0.02114981192129629,
+          0.0034722222222222233
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.017288773148148157,
+          "capacity": -0.012369791666666666,
+          "intervals": -0.0003616898148148089,
+          "tariffs": -0.005461516203703697
+        },
+        "mean": -0.008870442708333334,
+        "negative": 56,
+        "omit_family": [
+          -0.011706693672839507,
+          -0.006064332561728391
+        ],
+        "positive": 40
+      },
+      "raw_full": {
+        "bootstrap95": [
+          -0.02152958622685185,
+          0.00476526331018519
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.02162905092592594,
+          "capacity": -0.01678240740740741,
+          "intervals": 0.01656539351851853,
+          "tariffs": -0.012116608796296289
+        },
+        "mean": -0.008490668402777776,
+        "negative": 54,
+        "omit_family": [
+          -0.016842689043209878,
+          -0.004111207561728388
+        ],
+        "positive": 41
+      },
+      "solver_headroom": {
+        "bootstrap95": [
+          -0.1083622685185185,
+          -0.058611834490740734
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.11375144675925926,
+          "capacity": -0.09642650462962964,
+          "intervals": -0.08224826388888888,
+          "tariffs": -0.039966724537037035
+        },
+        "mean": -0.0830982349537037,
+        "negative": 70,
+        "omit_family": [
+          -0.0974754050925926,
+          -0.07288049768518517
+        ],
+        "positive": 26
+      },
+      "solver_prior": {
+        "bootstrap95": [
+          -0.11237702546296297,
+          -0.06516746238425926
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.0986689814814815,
+          "capacity": -0.09678819444444443,
+          "intervals": -0.09794560185185185,
+          "tariffs": -0.06051070601851852
+        },
+        "mean": -0.08847837094907407,
+        "negative": 75,
+        "omit_family": [
+          -0.09780092592592592,
+          -0.08508150077160494
+        ],
+        "positive": 21
+      },
+      "truth_prefix": {
+        "bootstrap95": [
+          -0.021276403356481486,
+          0.019042968749999997
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.0014829282407407506,
+          "capacity": -0.020797164351851857,
+          "intervals": 0.027307581018518528,
+          "tariffs": -0.00831886574074074
+        },
+        "mean": -0.0008228443287037051,
+        "negative": 45,
+        "omit_family": [
+          -0.010199652777777783,
+          0.005835262345679012
+        ],
+        "positive": 50
+      },
+      "truth_prefix_htr": {
+        "bootstrap95": [
+          -0.030237268518518507,
+          0.00652850115740741
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": -0.00209780092592593,
+          "capacity": -0.027994791666666668,
+          "intervals": 0.00415943287037038,
+          "tariffs": -0.019784432870370374
+        },
+        "mean": -0.011429398148148149,
+        "negative": 52,
+        "omit_family": [
+          -0.016625675154320993,
+          -0.0059076003086419755
+        ],
+        "positive": 43
+      }
+    },
+    "oracle": 0.8823603877314815,
+    "primary": {
+      "binary_htr": 0.5002983940972222,
+      "choice_token": 0.5149649160879629,
+      "choice_token_htr": 0.5004973234953703,
+      "fork_greedy": 0.4997649016203704,
+      "graded_htr": 0.4975495515046296,
+      "graded_information": 0.49954788773148145,
+      "graded_probability": 0.5059226707175926,
+      "marginal": 0.49528899016203703,
+      "marginal_htr": 0.5038519965277778,
+      "positive_support_equal": 0.4967267071759259,
+      "positive_support_raw": 0.5064199942129629,
+      "raw_full": 0.5060402199074074,
+      "solver_headroom": 0.5806477864583334,
+      "solver_prior": 0.5860279224537037,
+      "truth_prefix": 0.4983723958333333,
+      "truth_prefix_htr": 0.5089789496527778
+    },
+    "target_tie_fraction": 0.235279224537037,
+    "zero_margin": {
+      "binary_htr": 0.5013020833333334,
+      "choice_token": 0.5153175636574074,
+      "choice_token_htr": 0.4991861979166667,
+      "fork_greedy": 0.4997649016203704,
+      "graded_htr": 0.49754050925925924,
+      "graded_information": 0.49992766203703703,
+      "graded_probability": 0.5075050636574074,
+      "marginal": 0.4962565104166667,
+      "marginal_htr": 0.5044668692129629,
+      "positive_support_equal": 0.4979021990740741,
+      "positive_support_raw": 0.5045934606481481,
+      "raw_full": 0.5062572337962963,
+      "solver_headroom": 0.57958984375,
+      "solver_prior": 0.5860279224537037,
+      "truth_prefix": 0.4986979166666667,
+      "truth_prefix_htr": 0.5087890625
+    }
+  },
+  "local": {
+    "by_writer": {
+      "q3": {
+        "binary_htr": 0.5,
+        "choice_token": 0.5,
+        "choice_token_htr": 0.5,
+        "fork_greedy": 0.5,
+        "graded_htr": 0.5,
+        "graded_information": 0.5,
+        "graded_probability": 0.5,
+        "marginal": 0.5,
+        "marginal_htr": 0.5,
+        "positive_support_equal": 0.5,
+        "positive_support_raw": 0.5,
+        "raw_full": 0.5,
+        "solver_headroom": 0.5,
+        "solver_prior": 0.5,
+        "truth_prefix": 0.5,
+        "truth_prefix_htr": 0.5
+      }
+    },
+    "comparisons": 13824,
+    "htr_minus": {
+      "binary_htr": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "choice_token": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "choice_token_htr": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "fork_greedy": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "graded_information": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "graded_probability": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "marginal": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "marginal_htr": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "positive_support_equal": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "positive_support_raw": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "raw_full": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "solver_headroom": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "solver_prior": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "truth_prefix": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      },
+      "truth_prefix_htr": {
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "clusters": 96,
+        "family": {
+          "appointments": 0.0,
+          "capacity": 0.0,
+          "intervals": 0.0,
+          "tariffs": 0.0
+        },
+        "mean": 0.0,
+        "negative": 0,
+        "omit_family": [
+          0.0,
+          0.0
+        ],
+        "positive": 0
+      }
+    },
+    "oracle": 0.5,
+    "primary": {
+      "binary_htr": 0.5,
+      "choice_token": 0.5,
+      "choice_token_htr": 0.5,
+      "fork_greedy": 0.5,
+      "graded_htr": 0.5,
+      "graded_information": 0.5,
+      "graded_probability": 0.5,
+      "marginal": 0.5,
+      "marginal_htr": 0.5,
+      "positive_support_equal": 0.5,
+      "positive_support_raw": 0.5,
+      "raw_full": 0.5,
+      "solver_headroom": 0.5,
+      "solver_prior": 0.5,
+      "truth_prefix": 0.5,
+      "truth_prefix_htr": 0.5
+    },
+    "target_tie_fraction": 1.0,
+    "zero_margin": {
+      "binary_htr": 0.5,
+      "choice_token": 0.5,
+      "choice_token_htr": 0.5,
+      "fork_greedy": 0.5,
+      "graded_htr": 0.5,
+      "graded_information": 0.5,
+      "graded_probability": 0.5,
+      "marginal": 0.5,
+      "marginal_htr": 0.5,
+      "positive_support_equal": 0.5,
+      "positive_support_raw": 0.5,
+      "raw_full": 0.5,
+      "solver_headroom": 0.5,
+      "solver_prior": 0.5,
+      "truth_prefix": 0.5,
+      "truth_prefix_htr": 0.5
+    }
+  }
+}
