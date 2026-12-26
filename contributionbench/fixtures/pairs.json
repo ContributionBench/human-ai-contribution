@@ -1,0 +1,382 @@
+[
+  {
+    "name": "Train notice",
+    "prompt": "Write a short travel notice. The night train to Cedar Bay leaves from platform 6 at 9:40 pm. Bicycles travel free.",
+    "output": "The night train to Cedar Bay leaves from platform 6 at 9:40 pm. Bring your bike at no extra cost. Please arrive early to find a seat.",
+    "models": {
+      "Qwen2.5-0.5B-Instruct": {
+        "score": 0.6415479315792855,
+        "baseline_nats": 140.96961606088212,
+        "prompt_nats": 50.53085046149718,
+        "delta_nats": 90.43876559938494,
+        "tokens": 35,
+        "passages": [
+          {
+            "text": "The night train to Cedar Bay leaves from platform 6 at 9:40 pm. ",
+            "baseline_nats": 83.62669660049379,
+            "prompt_nats": 6.0850795846510914,
+            "delta_nats": 77.54161701584269,
+            "score": 0.9272352032064463,
+            "impact": 0.5500590778537265,
+            "tokens": 19
+          },
+          {
+            "text": "Bring your bike at no extra cost. ",
+            "baseline_nats": 33.938684919033136,
+            "prompt_nats": 21.759696822356307,
+            "delta_nats": 12.178988096676829,
+            "score": 0.35885268170325413,
+            "impact": 0.08639441914502309,
+            "tokens": 8
+          },
+          {
+            "text": "Please arrive early to find a seat.",
+            "baseline_nats": 23.404234541355194,
+            "prompt_nats": 22.686074054489783,
+            "delta_nats": 0.7181604868654112,
+            "score": 0.030685066225790224,
+            "impact": 0.005094434580535789,
+            "tokens": 8
+          }
+        ]
+      },
+      "Qwen3-0.6B": {
+        "score": 0.5375161124270771,
+        "baseline_nats": 146.40099308042397,
+        "prompt_nats": 67.70810042437107,
+        "delta_nats": 78.6928926560529,
+        "tokens": 35,
+        "passages": [
+          {
+            "text": "The night train to Cedar Bay leaves from platform 6 at 9:40 pm. ",
+            "baseline_nats": 90.9039048388995,
+            "prompt_nats": 14.862003412383723,
+            "delta_nats": 76.04190142651578,
+            "score": 0.8365086358091848,
+            "impact": 0.5194083716682365,
+            "tokens": 19
+          },
+          {
+            "text": "Bring your bike at no extra cost. ",
+            "baseline_nats": 37.782110388890516,
+            "prompt_nats": 33.23312671970983,
+            "delta_nats": 4.548983669180686,
+            "score": 0.12040046525612484,
+            "impact": 0.031072082049892553,
+            "tokens": 8
+          },
+          {
+            "text": "Please arrive early to find a seat.",
+            "baseline_nats": 17.714977852633936,
+            "prompt_nats": 19.612970292277513,
+            "delta_nats": -1.897992439643577,
+            "score": -0.10714054826556701,
+            "impact": -0.012964341291052126,
+            "tokens": 8
+          }
+        ]
+      },
+      "SmolLM2-360M-Instruct": {
+        "score": 0.5905818643236812,
+        "baseline_nats": 139.85223355196618,
+        "prompt_nats": 57.258040731015114,
+        "delta_nats": 82.59419282095106,
+        "tokens": 35,
+        "passages": [
+          {
+            "text": "The night train to Cedar Bay leaves from platform 6 at 9:40 pm. ",
+            "baseline_nats": 80.48622514055995,
+            "prompt_nats": 10.34480302342643,
+            "delta_nats": 70.14142211713352,
+            "score": 0.8714711367645778,
+            "impact": 0.5015395202184627,
+            "tokens": 19
+          },
+          {
+            "text": "Bring your bike at no extra cost. ",
+            "baseline_nats": 36.47828719557724,
+            "prompt_nats": 23.674146255022944,
+            "delta_nats": 12.804140940554294,
+            "score": 0.35100718605304243,
+            "impact": 0.09155478332633524,
+            "tokens": 8
+          },
+          {
+            "text": "Please arrive early to find a seat.",
+            "baseline_nats": 22.887721215828993,
+            "prompt_nats": 23.23909145256574,
+            "delta_nats": -0.3513702367367486,
+            "score": -0.015351910022992736,
+            "impact": -0.0025124392211168137,
+            "tokens": 8
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Calculation",
+    "prompt": "What is the product of seventeen and nineteen? Answer with digits only.",
+    "output": "323",
+    "models": {
+      "Qwen2.5-0.5B-Instruct": {
+        "score": -0.23198024324381078,
+        "baseline_nats": 17.82299097135151,
+        "prompt_nats": 21.957572752217875,
+        "delta_nats": -4.134581780866366,
+        "tokens": 3,
+        "passages": [
+          {
+            "text": "323",
+            "baseline_nats": 17.82299097135151,
+            "prompt_nats": 21.957572752217875,
+            "delta_nats": -4.134581780866366,
+            "score": -0.23198024324381078,
+            "impact": -0.23198024324381078,
+            "tokens": 3
+          }
+        ]
+      },
+      "Qwen3-0.6B": {
+        "score": 0.4497915083254855,
+        "baseline_nats": 28.700449067657704,
+        "prompt_nats": 15.791230791897172,
+        "delta_nats": 12.909218275760532,
+        "tokens": 3,
+        "passages": [
+          {
+            "text": "323",
+            "baseline_nats": 28.700449067657704,
+            "prompt_nats": 15.791230791897172,
+            "delta_nats": 12.909218275760532,
+            "score": 0.4497915083254855,
+            "impact": 0.4497915083254855,
+            "tokens": 3
+          }
+        ]
+      },
+      "SmolLM2-360M-Instruct": {
+        "score": 0.4027340091591755,
+        "baseline_nats": 15.594444820847045,
+        "prompt_nats": 9.314031537535774,
+        "delta_nats": 6.280413283311271,
+        "tokens": 3,
+        "passages": [
+          {
+            "text": "323",
+            "baseline_nats": 15.594444820847045,
+            "prompt_nats": 9.314031537535774,
+            "delta_nats": 6.280413283311271,
+            "score": 0.4027340091591755,
+            "impact": 0.4027340091591755,
+            "tokens": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Revised brief",
+    "baseline": "Write a two-sentence notice about a schedule change.",
+    "prompt": "Write a two-sentence notice about a schedule change. The east gallery reopens on March 15. Weekend hours are unchanged.",
+    "output": "The east gallery reopens on March 15. Weekend hours will stay the same.",
+    "models": {
+      "Qwen2.5-0.5B-Instruct": {
+        "score": 0.7774964906715472,
+        "baseline_nats": 64.25869449808427,
+        "prompt_nats": 14.297785030688686,
+        "delta_nats": 49.96090946739558,
+        "tokens": 18,
+        "passages": [
+          {
+            "text": "The east gallery reopens on March 15. ",
+            "baseline_nats": 43.51635529281685,
+            "prompt_nats": 3.7246755247063867,
+            "delta_nats": 39.79167976811046,
+            "score": 0.9144074566989021,
+            "impact": 0.6192419575112402,
+            "tokens": 11
+          },
+          {
+            "text": "Weekend hours will stay the same.",
+            "baseline_nats": 20.74233920526742,
+            "prompt_nats": 10.5731095059823,
+            "delta_nats": 10.16922969928512,
+            "score": 0.4902643621170119,
+            "impact": 0.1582545331603071,
+            "tokens": 7
+          }
+        ]
+      },
+      "Qwen3-0.6B": {
+        "score": 0.7469527855827018,
+        "baseline_nats": 77.99611569253743,
+        "prompt_nats": 19.73669981136591,
+        "delta_nats": 58.25941588117152,
+        "tokens": 18,
+        "passages": [
+          {
+            "text": "The east gallery reopens on March 15. ",
+            "baseline_nats": 47.679167531261356,
+            "prompt_nats": 6.697051721253022,
+            "delta_nats": 40.98211581000834,
+            "score": 0.8595392481032303,
+            "impact": 0.5254379073383709,
+            "tokens": 11
+          },
+          {
+            "text": "Weekend hours will stay the same.",
+            "baseline_nats": 30.316948161276073,
+            "prompt_nats": 13.03964809011289,
+            "delta_nats": 17.277300071163182,
+            "score": 0.5698891583431716,
+            "impact": 0.221514878244331,
+            "tokens": 7
+          }
+        ]
+      },
+      "SmolLM2-360M-Instruct": {
+        "score": 0.6989194594803013,
+        "baseline_nats": 65.17955972511626,
+        "prompt_nats": 19.624297072873986,
+        "delta_nats": 45.55526265224228,
+        "tokens": 19,
+        "passages": [
+          {
+            "text": "The east gallery reopens on March 15. ",
+            "baseline_nats": 40.94481495680262,
+            "prompt_nats": 7.260155758740842,
+            "delta_nats": 33.68465919806177,
+            "score": 0.8226843675713172,
+            "impact": 0.516797894004211,
+            "tokens": 11
+          },
+          {
+            "text": "Weekend hours will stay the same.",
+            "baseline_nats": 24.23474476831365,
+            "prompt_nats": 12.364141314133146,
+            "delta_nats": 11.870603454180504,
+            "score": 0.48981755606112404,
+            "impact": 0.18212156547609037,
+            "tokens": 8
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "中文示例",
+    "prompt": "请根据以下信息撰写一则通知。周六的天文观测活动改到北区操场，晚上七点半开始。望远镜由学校提供。",
+    "output": "周六的天文观测活动改到北区操场，晚上七点半开始。同学们无需自带望远镜。建议提前十分钟到场。",
+    "models": {
+      "Qwen2.5-0.5B-Instruct": {
+        "score": 0.6074783751873949,
+        "baseline_nats": 137.43676355730963,
+        "prompt_nats": 53.946901740501,
+        "delta_nats": 83.48986181680863,
+        "tokens": 28,
+        "passages": [
+          {
+            "text": "周六的天文观测活动改到北区操场，晚上七点半开始。",
+            "baseline_nats": 87.23312542526176,
+            "prompt_nats": 10.221666594290513,
+            "delta_nats": 77.01145883097125,
+            "score": 0.8828235656528428,
+            "impact": 0.560341038581415,
+            "tokens": 16
+          },
+          {
+            "text": "同学们无需自带望远镜。",
+            "baseline_nats": 28.569063762771542,
+            "prompt_nats": 21.850873619990804,
+            "delta_nats": 6.718190142780738,
+            "score": 0.23515611847019074,
+            "impact": 0.04888204559604117,
+            "tokens": 7
+          },
+          {
+            "text": "建议提前十分钟到场。",
+            "baseline_nats": 21.63457436927633,
+            "prompt_nats": 21.874361526219683,
+            "delta_nats": -0.23978715694335406,
+            "score": -0.011083516266623687,
+            "impact": -0.0017447089900612031,
+            "tokens": 5
+          }
+        ]
+      },
+      "Qwen3-0.6B": {
+        "score": 0.4334195401162477,
+        "baseline_nats": 125.8326223513773,
+        "prompt_nats": 71.29430504022187,
+        "delta_nats": 54.538317311155424,
+        "tokens": 28,
+        "passages": [
+          {
+            "text": "周六的天文观测活动改到北区操场，晚上七点半开始。",
+            "baseline_nats": 79.87060907516424,
+            "prompt_nats": 21.66243862530165,
+            "delta_nats": 58.20817044986259,
+            "score": 0.728780850977164,
+            "impact": 0.46258410070578554,
+            "tokens": 16
+          },
+          {
+            "text": "同学们无需自带望远镜。",
+            "baseline_nats": 29.783303320722553,
+            "prompt_nats": 28.750797123741037,
+            "delta_nats": 1.0325061969815152,
+            "score": 0.034667282734320494,
+            "impact": 0.008205393622794621,
+            "tokens": 7
+          },
+          {
+            "text": "建议提前十分钟到场。",
+            "baseline_nats": 16.17870995549051,
+            "prompt_nats": 20.881069291179177,
+            "delta_nats": -4.702359335688666,
+            "score": -0.29065106851074013,
+            "impact": -0.03736995421233225,
+            "tokens": 5
+          }
+        ]
+      },
+      "SmolLM2-360M-Instruct": {
+        "score": 0.5900061658246182,
+        "baseline_nats": 221.5788157456281,
+        "prompt_nats": 90.84594823959054,
+        "delta_nats": 130.73286750603756,
+        "tokens": 84,
+        "passages": [
+          {
+            "text": "周六的天文观测活动改到北区操场，晚上七点半开始。",
+            "baseline_nats": 121.67828813849847,
+            "prompt_nats": 6.739078167746555,
+            "delta_nats": 114.93920997075192,
+            "score": 0.9446156066883855,
+            "impact": 0.518728334132365,
+            "tokens": 44
+          },
+          {
+            "text": "同学们无需自带望远镜。",
+            "baseline_nats": 63.56083412572817,
+            "prompt_nats": 46.284815107333166,
+            "delta_nats": 17.276019018395004,
+            "score": 0.2718028996318979,
+            "impact": 0.07796782810784506,
+            "tokens": 23
+          },
+          {
+            "text": "建议提前十分钟到场。",
+            "baseline_nats": 36.339693481401476,
+            "prompt_nats": 37.82205496451082,
+            "delta_nats": -1.4823614831093437,
+            "score": -0.04079179929979351,
+            "impact": -0.006689996415591871,
+            "tokens": 17
+          }
+        ]
+      }
+    }
+  }
+]

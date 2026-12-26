@@ -10,6 +10,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from . import __version__
+from .calculator import add_commands, run_command
 from .cases import Case, Observations, parse_json
 from .core import analyze, plan
 from .report import render_html
@@ -57,6 +58,7 @@ def _parser():
     p = argparse.ArgumentParser(prog="contributionbench", description=__doc__)
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     actions = p.add_subparsers(dest="action", required=True)
+    add_commands(actions)
     demo = actions.add_parser(
         "demo", help="Explore a saved model trace, entirely offline."
     )
@@ -175,6 +177,8 @@ def _summary(result):
 
 
 def _run(args):
+    if args.action in ("calculator", "score"):
+        return run_command(args)
     if args.action == "init":
         _new_paths([args.path])
         _write(args.path, _fixture("case.json"))

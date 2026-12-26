@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contributionbench"
-version = "0.1.0"
-description = "Measure how prompt fields influence a fixed answer or change task outcomes."
+version = "0.2.0"
+description = "Estimate prompt influence on a fixed AI output and test which fields change task outcomes."
 readme = "README.md"
 license = {file = "contributionbench/LICENSE"}
 requires-python = ">=3.10"
@@ -24,4 +24,4 @@ Repository = "https://github.com/ContributionBench/human-ai-contribution"
 packages = ["contributionbench"]
 
 [tool.setuptools.package-data]
-contributionbench = ["fixtures/*.json"]
+contributionbench = ["fixtures/*.json", "calculator.html", "estimate.js"]

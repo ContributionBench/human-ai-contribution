@@ -1,6 +1,6 @@
 # License scope
 
-The [MIT license](contributionbench/LICENSE) covers the new toolkit source in `contributionbench/*.py`, the HTML and JavaScript it generates, its packaging configuration, the toolkit tests and example Python programs, and the accompanying toolkit documentation in the root and `docs/`.
+The [MIT license](contributionbench/LICENSE) covers the new toolkit source in `contributionbench/*.py`, its calculator HTML and JavaScript source, the HTML and JavaScript it generates, its packaging configuration, the toolkit tests and example Python programs, and the accompanying toolkit documentation in the root and `docs/`.
 
 The grant excludes the research archive under `research/`, data files (including saved measurements and demonstration fixtures), model weights and third-party libraries. Each retains its own applicable terms. Model weights are never distributed here.
 

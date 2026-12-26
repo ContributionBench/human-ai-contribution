@@ -1,19 +1,47 @@
 # ContributionBench
 
-**Find which parts of a prompt change the answer.** Give ContributionBench a set of input fields and a way to score the output. It removes fields, measures what changes, and shows which fields help or hurt each part of the answer.
+**Paste your prompt and the AI's answer to estimate how much the prompt influenced the wording.** See which passages account for the change. You can also compare two prompts against the same answer or give key passages more weight.
 
-Use it to remove distracting context, find redundant form fields, or test whether a formatting instruction changes a decision. Bring a Python function, saved model outputs, token losses, or a local GGUF model.
+[**Download the offline calculator**](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.2.0/ContributionBench-Calculator.html) · [How the score works](docs/calculator.md) · [Run a local model](docs/local-models.md)
 
-## Try it in a minute
+Open the downloaded HTML in your browser, choose **Clear both**, paste the two texts and click **Measure influence**. No installation, API key or uploads. The built-in estimate uses character patterns and can miss ideas expressed in different words.
 
-With Python 3.10 or newer, run these commands from a terminal.
+![Prompt influence calculator with two input boxes and a passage breakdown of a train notice](docs/calculator.png)
+
+**What does +57.8% mean?** In this example, the wording model's surprise at the exact output fell by 57.8% when it could use the prompt. The copied departure details account for almost the whole change. A factual error can still share most of the wording. This score cannot establish a person's share of authorship, effort or ownership.
+
+Choose **Compare** on a built-in example to see actual recorded results from Qwen2.5, Qwen3 and SmolLM2. Editing either text clears the saved results. To evaluate your own texts with a language model, use the local model option below.
+
+## Install the Python toolkit
+
+Python 3.10 or newer is required. The basic toolkit uses the standard library.
 
 ```sh
 python -m pip install https://github.com/ContributionBench/human-ai-contribution/archive/refs/heads/main.zip
+contributionbench calculator
+```
+
+From a source checkout, use `python -m contributionbench calculator` without installing anything. Save a copy with `contributionbench calculator --html influence.html`.
+
+### Score your own text with a language model
+
+Install the [optional GGUF dependencies](docs/local-models.md) and supply a local checkpoint. The same two-box interface now measures the token probabilities of your answer with and without your prompt.
+
+```sh
+contributionbench calculator --model /path/to/model.gguf --template chatml
+```
+
+For scripts, the [calculator guide](docs/calculator.md) shows file-based scoring, a Python example, and how to compare an original and revised prompt.
+
+## Find which prompt fields change the answer
+
+Break a prompt into fields and supply a way to score the output. ContributionBench removes fields, measures what changes and shows which fields help or hurt each part of the answer. Try it with eight saved Qwen2.5 measurements.
+
+```sh
 contributionbench demo --html audit.html
 ```
 
-Open `audit.html` locally. The demo replays eight measurements from Qwen2.5. It needs no API key or model download. From a source checkout you can also use `python -m contributionbench demo --html audit.html` without installing anything.
+Open `audit.html` locally. It needs no model download.
 
 ![Offline report showing field rankings and a heatmap of their effects on the selected plan and the copied code](docs/audit.png)
 
@@ -92,8 +120,8 @@ Start with `--method loo` to remove one field at a time. Use `--method exact` to
 
 ## Privacy and development
 
-The standard toolkit runs locally. The HTML report contains IDs and numbers. Prompt export writes the original text, and a callback you supply can send data elsewhere. Choose anonymous IDs if sharing a report. Keep input files and traces private.
+The standard toolkit runs locally. The field audit report contains IDs and numbers. The calculator displays your pasted text locally and offers a numeric export without the text. Prompt export writes the original text, and a callback you supply can send data elsewhere. Choose anonymous IDs if sharing a report. Keep input files and traces private.
 
-Run `python -B -S -m unittest discover -s tests` for the toolkit tests. The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
+Run `python -B -S -m unittest discover -s tests` for the toolkit tests. Node.js enables the browser estimator tests. The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
 
 The toolkit code is [MIT licensed](contributionbench/LICENSE). The grant excludes data files, third-party models, and the archived research. [License scope](LICENSING.md)
