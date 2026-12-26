@@ -88,7 +88,7 @@ There were 341 unresolved names in 12,288 replies. Sol produced a number after t
 
 ## Reproduce the analysis
 
-From the root of this repository run `python3 -B -S check.py`. This runs the design and scoring tests, checks the published reports and re-estimates the primary comparisons, uncertainty intervals, repeated runs, behavioral predictors and transfer analyses from the [released numerical data](../replication/). The [data guide](../DATA.md) distinguishes independent numerical replay from integrity checks on stored aggregates.
+From the `research/` directory run `python3 -B -S check.py`. This runs the design and scoring tests, checks the published reports and re-estimates the primary comparisons, uncertainty intervals, repeated runs, behavioral predictors and transfer analyses from the [released numerical data](../replication/). The [data guide](../DATA.md) distinguishes independent numerical replay from integrity checks on stored aggregates.
 
 A separate verification path for custodians of the original archive checks prompt and response alignment and reruns every report, including the word-reuse measures and token history diagnostics. It is optional and the archive is excluded from this release.
 

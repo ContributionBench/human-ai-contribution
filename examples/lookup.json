@@ -1,0 +1,8 @@
+{
+  "instruction": "Return the gate number for train F5. Reply with just the number, nothing else. If the gate is missing, return 0.",
+  "fields": {
+    "timetable": "Train F5 departs from gate 17.",
+    "other_train": "Train K3 departs from gate 24."
+  },
+  "units": {"gate": {"text": "17", "weight": 1}}
+}

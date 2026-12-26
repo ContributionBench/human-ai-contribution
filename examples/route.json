@@ -1,0 +1,11 @@
+{
+  "instruction": "Choose the cheapest feasible route. Van costs 8 and takes 3 hours. Bike costs 3 and takes 6 hours. Print the route name, then the tracking code, one per line.",
+  "fields": {
+    "deadline": "Deliver within 4 hours.",
+    "tracking": "Tracking code: R7"
+  },
+  "units": {
+    "route": {"text": "Van\n", "weight": 2},
+    "code": {"text": "R7", "weight": 1}
+  }
+}

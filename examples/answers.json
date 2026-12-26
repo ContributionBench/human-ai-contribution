@@ -1,0 +1,6 @@
+[
+  {"mask": "00", "answers": {"route": "Bike", "code": null}},
+  {"mask": "10", "answers": {"route": "Van",  "code": null}},
+  {"mask": "01", "answers": {"route": "Bike", "code": "R7"}},
+  {"mask": "11", "answers": {"route": "Van",  "code": "R7"}}
+]

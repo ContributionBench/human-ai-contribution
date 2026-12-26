@@ -1,6 +1,6 @@
 # Reproduce the disclosure rankings
 
-From the repository root, use Python 3.12 and its standard library. These commands run offline.
+From the `research/` directory, use Python 3.12 and its standard library. These commands run offline.
 
 ```sh
 python3 -B -S replication/test_replay.py
@@ -43,7 +43,7 @@ For transfer, each writer's regression uses draw one from 72 training cases and 
 
 ## Label and writing crossovers
 
-Run `python3 -B -S replication/crossover.py` from the root. It checks 876 label values and 90 writing contrasts and interval values. The latter use published per-dossier means and cannot validate the original text extraction.
+Run `python3 -B -S replication/crossover.py` from the `research/` directory. It checks 876 label values and 90 writing contrasts and interval values. The latter use published per-dossier means and cannot validate the original text extraction.
 
 [Label counts](label_counts.csv) has 768 rows. Each row groups 16 prompts by case, writer index (M, L, T, S) and whether the alphabets overlap (`shared` is 1 for overlap and 0 for separate alphabets). Eight prompts allow free choice and eight have an objective answer.
 

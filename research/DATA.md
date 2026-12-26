@@ -22,6 +22,6 @@ Raw model responses, provider identifiers, individual request logs, full token t
 
 ## Rebuilding the presentation
 
-Run `python3 -B -S presentation.py` at the repository root to regenerate the README chart and refresh the data embedded in [the dashboard](docs/index.html). The page works from disk. It uses no third-party libraries or external resources. Its narrative is written for this version of the experiment.
+Run `python3 -B -S presentation.py` in the `research/` directory to regenerate the README chart and refresh the data embedded in [the dashboard](docs/index.html). The page works from disk. It uses no third-party libraries or external resources. Its narrative is written for this version of the experiment.
 
 A separate [offline utility](study/ACQUISITION.md) reconstructs the scheduled request bodies with Node 24. Fresh [local inference](study/SCORING.md) is optional and requires additional dependencies and checkpoints. Model versions, numerical layout and decoding conditions can affect fresh results.

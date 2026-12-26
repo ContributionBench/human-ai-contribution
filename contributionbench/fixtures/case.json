@@ -1,0 +1,12 @@
+{
+  "instruction": "Choose the cheapest plan for the given number of units. Atlas costs 4 plus 3 per unit. Birch costs 10 plus 1 per unit. Then copy the dispatch code. Reply with the plan on line one and the code on line two. Guess missing values.",
+  "fields": {
+    "quantity": "There are 2 units.",
+    "dispatch": "The dispatch code is QZ8472.",
+    "note": "The boxes are grey."
+  },
+  "units": {
+    "plan": {"text": "Atlas\n", "weight": 3},
+    "code": {"text": "QZ8472", "weight": 0}
+  }
+}

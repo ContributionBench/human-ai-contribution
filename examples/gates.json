@@ -1,0 +1,29 @@
+{
+  "case_sha256": "b1143b4511d90bfe32ca65d6a9fabfb82c206a2e73637b4579f371b0913e10db",
+  "rows": [
+    {
+      "mask": "00",
+      "scores": {
+        "gate": 0
+      }
+    },
+    {
+      "mask": "11",
+      "scores": {
+        "gate": 0
+      }
+    },
+    {
+      "mask": "01",
+      "scores": {
+        "gate": 0
+      }
+    },
+    {
+      "mask": "10",
+      "scores": {
+        "gate": 1
+      }
+    }
+  ]
+}

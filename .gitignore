@@ -31,12 +31,23 @@ Thumbs.db
 *.ndjson
 *.jsonl
 *.sqlite*
-/study/tasks.json
-/study/anchors.json
-/study/bridge.json
-/study/local/
+/research/study/tasks.json
+/research/study/anchors.json
+/research/study/bridge.json
+/research/study/local/
 traces/
 private/
 raw/
 artifacts/
 weights/
+# Generated audits, input exports and package builds
+*.egg-info/
+dist/
+build/
+*.whl
+outputs/
+*.audit.json
+*.audit.html
+*.trace.json
+case.json
+!/contributionbench/fixtures/case.json

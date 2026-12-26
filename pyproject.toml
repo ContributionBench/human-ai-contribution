@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contributionbench"
+version = "0.1.0"
+description = "Measure how prompt fields influence a fixed answer or change task outcomes."
+readme = "README.md"
+license = {file = "contributionbench/LICENSE"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+gguf = ["llama-cpp-python>=0.3.38,<0.4", "numpy>=1.26"]
+
+[project.scripts]
+contributionbench = "contributionbench.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ContributionBench/human-ai-contribution"
+
+[tool.setuptools]
+packages = ["contributionbench"]
+
+[tool.setuptools.package-data]
+contributionbench = ["fixtures/*.json"]
