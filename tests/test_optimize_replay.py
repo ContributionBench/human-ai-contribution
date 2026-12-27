@@ -27,7 +27,7 @@ def _load(path):
 class OptimizeReplayTests(unittest.TestCase):
     def setUp(self):
         guard = patch(
-            "contributionbench.optimize_cli.OpenAI",
+            "contributionbench.optimize_cli.client_for",
             side_effect=AssertionError("Expected local replay"),
         )
         guard.start()
@@ -141,16 +141,12 @@ class OptimizeReplayTests(unittest.TestCase):
             "--check",
             "--write-prompt",
             self.cut,
-            "--max-masks",
-            3,
-            "--repeats",
-            1,
         )
         result = json.loads(out)
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["mask"], "10")
-        self.assertEqual(result["evaluations"], 48)
-        self.assertFalse(result["complete"])
+        self.assertEqual(result["evaluations"], 112)
+        self.assertTrue(result["complete"])
         kept = "".join(
             b["text"] for b in _load(self.blocks)["blocks"] if b["id"] != "example"
         )
@@ -265,6 +261,11 @@ class OptimizeReplayTests(unittest.TestCase):
         self.source.write_text(json.dumps(data), encoding="utf-8")
         out, _ = self.replay("--json", "-")
         self.assertEqual(json.loads(out)["tested"], 3)
+
+    def test_cannot_discard_recorded_repeats_or_masks(self):
+        for flags in [("--repeats", 1), ("--max-masks", 3)]:
+            self.replay("--check", "--write-prompt", self.cut, *flags, status=2)
+            self.assertFalse(self.cut.exists())
 
     def test_refuses_incompatible_replay_settings(self):
         for flags in [

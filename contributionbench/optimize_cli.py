@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
+import re
 import sys
 from pathlib import Path
-from threading import Lock
 
 from .blocks import PromptBlocks, decompose
 from .cases import parse_json
-from .hosted import MODELS, OpenAI
-from .suite import grade, optimize, plan_masks, validate_cases
+from .project import fingerprint, run_project, templates_for, trace_text
+from .providers import ALL_MODELS, PROVIDERS, client_for, validate_settings
+from .suite import plan_masks, validate_cases
 
 
 def add_commands(actions):
@@ -38,11 +38,16 @@ def add_commands(actions):
     p.add_argument(
         "--tests", required=True, type=Path, help="JSONL or JSON array of cases."
     )
+    p.add_argument(
+        "--provider",
+        choices=tuple(PROVIDERS),
+        help="For --model. Defaults to openai. Select anthropic or gemini explicitly.",
+    )
     sources = p.add_mutually_exclusive_group(required=True)
     sources.add_argument(
         "--model",
-        choices=tuple(MODELS),
-        help="OpenAI model. Preview only unless --execute is set.",
+        choices=ALL_MODELS,
+        help="Provider model ID. Preview only unless --execute is set.",
     )
     sources.add_argument(
         "--observations", type=Path, help="Replay a numeric suite trace offline."
@@ -53,9 +58,9 @@ def add_commands(actions):
     p.add_argument(
         "--execute",
         action="store_true",
-        help="Submit prompts and case inputs to OpenAI.",
+        help="Submit prompts and case inputs to the selected provider.",
     )
-    p.add_argument("--effort", help="Model reasoning effort.")
+    p.add_argument("--effort", help="OpenAI reasoning effort.")
     p.add_argument(
         "--max-tokens", type=int, help="Cap on generated tokens, including reasoning."
     )
@@ -73,8 +78,18 @@ def add_commands(actions):
     p.add_argument(
         "--max-drop",
         type=float,
-        default=0,
+        default=None,
         help="Allowed mean loss on a 0 to 1 scale. Protected checks remain hard.",
+    )
+    p.add_argument(
+        "--min-score",
+        type=float,
+        help="Required absolute candidate accuracy on both splits, from 0 to 1. Zero passes always fails.",
+    )
+    p.add_argument(
+        "--require-cut",
+        action="store_true",
+        help="Fail unless a shorter prompt is verified. Implies --check.",
     )
     p.add_argument("--json", type=Path, help="JSON report. Use - for stdout.")
     p.add_argument("--html", type=Path, help="Offline interactive report.")
@@ -90,39 +105,46 @@ def add_commands(actions):
         help="Only write a shorter prompt after verification passes.",
     )
     p.add_argument(
-        "--check", action="store_true", help="Return exit code 1 for a rejected cut."
+        "--check",
+        action="store_true",
+        help="Exit 1 on rejection. Requires --observations or --execute.",
     )
 
 
-def fingerprint(blocks, cases):
-    raw = json.dumps(
-        [blocks.fingerprint, cases], ensure_ascii=True, separators=(",", ":")
-    )
-    return hashlib.sha256(raw.encode()).hexdigest()
+def _fraction(x):
+    return type(x) in (int, float) and 0 <= x <= 1
 
 
-def make_trace(blocks, cases, model, repeats, max_masks, rows):
-    return {
-        "schema": "contributionbench.suite.v1",
-        "fingerprint": fingerprint(blocks, cases),
-        "model": model,
-        "repeats": repeats,
-        "max_masks": max_masks,
-        "rows": sorted(rows, key=lambda r: (r["id"], r["mask"], r["repeat"])),
-    }
+def _validate_metadata(data):
+    version, policy, settings = (data.get(k) for k in ("version", "policy", "settings"))
+    if (
+        not isinstance(version, str)
+        or not re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,6}){2}", version)
+        or not isinstance(policy, dict)
+        or policy.keys() != {"mask", "min_score", "max_drop"}
+        or not _fraction(policy["min_score"])
+        or not _fraction(policy["max_drop"])
+        or not isinstance(policy["mask"], str)
+        or not re.fullmatch("[01]{1,20}", policy["mask"])
+    ):
+        raise ValueError("Invalid saved decision policy or version.")
+    validate_settings(data.get("model"), settings)
 
 
 def _replay(data, blocks, cases):
     keys = {"schema", "fingerprint", "model", "repeats", "max_masks", "rows"}
-    if (
-        not isinstance(data, dict)
-        or data.keys() != keys
-        or data["schema"] != "contributionbench.suite.v1"
-    ):
+    if not isinstance(data, dict) or "schema" not in data:
         raise ValueError("Expected a ContributionBench suite trace.")
+    if data.get("schema") == "contributionbench.suite.v2":
+        keys.update({"version", "policy", "settings"})
+        _validate_metadata(data)
+    elif data.get("schema") != "contributionbench.suite.v1":
+        raise ValueError("Expected a ContributionBench suite trace.")
+    if data.keys() != keys:
+        raise ValueError("Unexpected trace fields.")
     if data["fingerprint"] != fingerprint(blocks, cases):
         raise ValueError("Trace does not match these blocks and test cases.")
-    if data["model"] not in tuple(MODELS) + ("custom",):
+    if data["model"] not in ALL_MODELS + ("custom",):
         raise ValueError("Invalid trace model. Use custom for an external grader.")
     if not isinstance(data["rows"], list) or not 1 <= len(data["rows"]) <= 65536:
         raise ValueError("Expected 1 to 65,536 trace rows.")
@@ -177,6 +199,9 @@ def _replay(data, blocks, cases):
     size = ndev * len(planned) + (len(cases) - ndev) * len(verification)
     if "1" * len(blocks.fields) not in verification or len(seen) != size * repeats:
         raise ValueError("Trace is missing observations for the saved design.")
+
+    if "policy" in data and data["policy"]["mask"] not in verification:
+        raise ValueError("Trace lacks the original frozen proposal.")
 
     def evaluate(case, mask, repeat):
         try:
@@ -237,18 +262,37 @@ def _run_optimization(args):
     validate_cases(cases)
     if not 1 <= len(blocks.fields) <= 20:
         raise ValueError("Use 1 to 20 optional blocks. Run split to review the locks.")
-    if not 0 <= args.max_drop <= 1 or not 1 <= args.workers <= 32:
-        raise ValueError("Use --max-drop in [0,1] and 1 to 32 workers.")
-    client = None
+    if not 1 <= args.workers <= 32:
+        raise ValueError("Use 1 to 32 workers.")
+    if args.model and not args.execute and (args.check or args.require_cut):
+        raise ValueError(
+            "A cost preview cannot pass a check. Supply --observations for replay or remove the check flags to preview."
+        )
+    client = replay = predict = None
     if args.observations:
         if args.execute or any(
-            x is not None for x in (args.budget, args.effort, args.max_tokens)
+            x is not None
+            for x in (args.provider, args.budget, args.effort, args.max_tokens)
         ):
             raise ValueError(
                 "API options cannot be combined with offline observations."
             )
-        data = _records(args.observations)
-        compute = _replay(data, blocks, cases)
+        data = parse_json(args.observations.read_text(encoding="utf-8-sig"))
+        replay = _replay(data, blocks, cases)
+        for key in ("repeats", "max_masks"):
+            if getattr(args, key) is not None and getattr(args, key) != data[key]:
+                raise ValueError(
+                    "Replay must use every saved repeat and the recorded mask budget."
+                )
+        for key, value in data.get("policy", {}).items():
+            if (
+                key != "mask"
+                and getattr(args, key) is not None
+                and getattr(args, key) != value
+            ):
+                raise ValueError(
+                    "Replay must use the saved score thresholds. Use new cases for a different policy."
+                )
         model = data["model"]
     else:
         if args.budget is None:
@@ -257,44 +301,59 @@ def _run_optimization(args):
             )
         data = {}
         model = args.model
-        client = OpenAI(
-            model, budget=args.budget, max_tokens=args.max_tokens, effort=args.effort
+        client = client_for(
+            args.provider or "openai",
+            model,
+            budget=args.budget,
+            max_tokens=args.max_tokens,
+            effort=args.effort,
         )
     repeats = args.repeats if args.repeats is not None else data.get("repeats", 1)
     max_masks = (
         args.max_masks if args.max_masks is not None else data.get("max_masks", 32)
     )
-    if repeats < 1 or repeats > data.get("repeats", 65536):
-        raise ValueError("Invalid repeat count for this source.")
-    masks = plan_masks(len(blocks.fields), max_masks=max_masks)
+    policy = data.get("policy", {})
+    max_drop = policy.get(
+        "max_drop", args.max_drop if args.max_drop is not None else 0.0
+    )
+    min_score = policy.get(
+        "min_score", args.min_score if args.min_score is not None else 0.0
+    )
+    if not _fraction(max_drop) or not _fraction(min_score):
+        raise ValueError("Use --max-drop and --min-score in [0,1].")
+    templates = templates_for(blocks, cases, repeats, max_masks)
     ndev = sum(c["split"] == "dev" for c in cases)
     nverify = len(cases) - ndev
-    calls = (len(masks) * ndev + 2 * nverify) * repeats
-    if calls > 65536 or calls * len(cases[0]["expected"]) > 1048576:
-        raise ValueError("Reduce the number of cases, repeats, masks or checks.")
-    if len(blocks.prompt(masks[0]).encode()) * len(masks) > 64 * 1024 * 1024:
-        raise ValueError(
-            "Reduce --max-masks or shorten the template (64 MiB plan limit)."
-        )
-    templates = {mask: blocks.prompt(mask) for mask in masks}
+    calls = (len(templates) * ndev + 2 * nverify) * repeats
+    settings = data.get("settings")
     if client:
         bound = _estimate(client, templates, cases, repeats)
         preview = {
+            "provider": client.provider,
             "model": model,
             "locked": list(blocks.locked),
             "optional": list(blocks.fields),
-            "masks": len(masks),
+            "masks": len(templates),
+            "max_drop": max_drop,
+            "min_score": min_score,
+            "effort": client.effort,
+            "max_tokens": client.max_tokens,
             "dev_cases": ndev,
             "verify_cases": nverify,
             "max_requests": calls,
             "upper_usd": bound,
             "budget": args.budget,
         }
+        if client.provider == "anthropic":
+            print(
+                "Claude requests use global inference routing. Check your regional requirements.",
+                file=sys.stderr,
+            )
         if stdout and not args.execute:
             sys.stdout.write(_dump(preview))
         else:
             print(
-                f"{model} · {len(masks)} variants · {ndev} development + {nverify} verification cases\n"
+                f"{client.provider} / {model} / {len(templates)} variants / {ndev} development + {nverify} verification cases\n"
                 f"Locked: {', '.join(blocks.locked)}\nOptional: {', '.join(blocks.fields)}\n"
                 f"At most {calls} requests. Conservative estimate ${bound:.6f} / ${args.budget:.6f}.",
                 file=sys.stderr,
@@ -305,42 +364,48 @@ def _run_optimization(args):
             if args.json and not stdout:
                 _write(args.json, _dump(preview))
             print(
-                "Preview only. Review the blocks and add --execute to submit to OpenAI.",
+                f"Preview only. Review the blocks and add --execute to submit to {client.provider}.",
                 file=sys.stderr,
             )
             return 0
 
-        def compute(case, mask, repeat):
-            reply = client(templates[mask] + "\n" + case["input"])
-            return grade(reply["answer"], case["expected"])
+        settings = {
+            "provider": client.provider,
+            "max_tokens": client.max_tokens,
+            "effort": client.effort,
+        }
 
-    rows = []
-    lock = Lock()
-
-    def evaluate(case, mask, repeat):
-        scores = compute(case, mask, repeat)
-        with lock:
-            rows.append(
-                {"id": case["id"], "mask": mask, "repeat": repeat, "scores": scores}
-            )
-        return scores
+        def predict(text):
+            return client(text)["answer"]
 
     def freeze(mask):
+        if policy and policy["mask"] != mask:
+            raise ValueError(
+                "The recomputed choice differs from the frozen mask in this trace."
+            )
         print(
-            f"Frozen mask {mask}. Checking held-out cases.", file=sys.stderr, flush=True
+            f"Frozen mask {mask}. Checking "
+            + ("recorded verification cases." if replay else "held-out cases."),
+            file=sys.stderr,
+            flush=True,
         )
 
     try:
-        result = optimize(
-            list(blocks.fields),
+        result, trace = run_project(
+            blocks,
             cases,
-            evaluate,
+            templates,
+            predict=predict,
+            replay=replay,
+            model=model,
             repeats=repeats,
             max_masks=max_masks,
-            max_drop=args.max_drop,
+            max_drop=max_drop,
+            min_score=min_score,
             workers=args.workers,
-            costs={k: len(v) for k, v in templates.items()},
             on_freeze=freeze,
+            record=bool(args.trace),
+            settings=settings,
         )
     finally:
         if client:
@@ -349,16 +414,10 @@ def _run_optimization(args):
                 json.dumps(client.stats(), allow_nan=False),
                 file=sys.stderr,
             )
-    result.update(
-        model=model, locked=list(blocks.locked), fingerprint=fingerprint(blocks, cases)
-    )
     if client:
         result["usage"] = client.stats()
     if args.trace:
-        _write(
-            args.trace,
-            _dump(make_trace(blocks, cases, model, repeats, max_masks, rows)),
-        )
+        _write(args.trace, trace_text(trace, args.trace))
     if args.html:
         from .suite_report import render_suite
 
@@ -379,8 +438,15 @@ def _run_optimization(args):
     else:
         if args.json:
             _write(args.json, _dump(result))
-        print(summary)
-    return int(args.check and result["status"] == "rejected")
+        # The UTF-8 Markdown file keeps its typography on a legacy console.
+        try:
+            print(summary)
+        except UnicodeEncodeError:
+            print(summary.encode("ascii", errors="replace").decode())
+    return int(
+        (args.check and result["status"] == "rejected")
+        or (args.require_cut and result["status"] != "verified")
+    )
 
 
 def run(args):

@@ -186,6 +186,13 @@ class HostedCliTest(unittest.TestCase):
         )
         trace = self.trace.read_text(encoding="utf-8")
         self.assertEqual(len(json.loads(trace)["rows"]), 12)
+        data = json.loads(trace)
+        self.assertEqual(data["schema"], "contributionbench.suite.v2")
+        self.assertEqual(data["policy"], {"mask": "00", "min_score": 0, "max_drop": 0})
+        self.assertEqual(
+            data["settings"], {"provider": "openai", "max_tokens": 96, "effort": "low"}
+        )
+        self.assertTrue(data["version"])
         for sensitive in ("sentinel", ANSWER, BASE, "private-dev", "private-verify"):
             self.assertNotIn(sensitive, trace)
 

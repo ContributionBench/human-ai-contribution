@@ -1,0 +1,31 @@
+name: ContributionBench prompt review
+description: Replay recorded checks offline and compare a proposed prompt byte for byte.
+inputs:
+  prompt:
+    description: Repository-relative original Markdown prompt or blocks.json.
+    required: true
+  tests:
+    description: Repository-relative JSON or JSONL suite.
+    required: true
+  observations:
+    description: Repository-relative ContributionBench suite trace.
+    required: true
+  candidate:
+    description: Repository-relative file containing the exact proposed UTF-8 template.
+    required: true
+  min-score:
+    description: Additional minimum candidate pass rate on each split.
+    required: false
+    default: "1.0"
+runs:
+  using: composite
+  steps:
+    - name: Replay and compare the shortened prompt
+      shell: bash
+      env:
+        CB_PROMPT: ${{ inputs.prompt }}
+        CB_TESTS: ${{ inputs.tests }}
+        CB_OBSERVATIONS: ${{ inputs.observations }}
+        CB_CANDIDATE: ${{ inputs.candidate }}
+        CB_MIN_SCORE: ${{ inputs['min-score'] }}
+      run: python3 -I -S "$GITHUB_ACTION_PATH/scripts/check_candidate.py"

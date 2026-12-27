@@ -1,4 +1,4 @@
-"""Opt-in, single-turn OpenAI Responses calls with a shared run budget."""
+"""Opt-in, single-turn API calls with a shared run budget."""
 
 from __future__ import annotations
 
@@ -38,6 +38,11 @@ def _post(body: dict, key: str) -> dict:
         headers={"Content-Type": "application/json"},
     )
     request.add_unredirected_header("Authorization", "Bearer " + key)
+    return _send(request, "OpenAI")
+
+
+def _send(request, provider):
+    """Do not forward a credential on redirect or propagate a provider body."""
     try:
         with build_opener(_NoRedirect()).open(request, timeout=90) as response:
             if response.status == 200:
@@ -46,12 +51,12 @@ def _post(body: dict, key: str) -> dict:
                     data = json.loads(raw)
                     if isinstance(data, dict):
                         return data
-        message = "Unexpected OpenAI response"
+        message = f"Unexpected {provider} response"
     except HTTPError as exc:
         exc.close()
-        message = f"OpenAI request failed (HTTP {exc.code})"
+        message = f"{provider} request failed (HTTP {exc.code})"
     except (HTTPException, OSError, ValueError, RecursionError, EOFError):
-        message = "OpenAI request failed or returned invalid data"
+        message = f"{provider} request failed or returned invalid data"
     raise ValueError(message)
 
 
@@ -79,29 +84,12 @@ def _valid_usd(value):
     return type(value) in (int, float) and 0 <= value < math.inf
 
 
-class OpenAI:
-    """Share one instance across all workers and stages of one optimization."""
+class _Metered:
+    """Share one ledger across workers, including outstanding reservations."""
 
-    def __init__(
-        self,
-        model: str,
-        *,
-        budget: float,
-        max_tokens: int | None = None,
-        effort: str | None = None,
-        api_key: str | None = None,
-    ):
-        if model not in MODELS:
-            raise ValueError("Unsupported OpenAI model")
+    def __init__(self, model, budget, api_key):
         if not _valid_usd(budget) or not budget:
             raise ValueError("budget must be a finite positive USD amount")
-        self._in_rate, self._out_rate, cap, default = _RATES[model]
-        self.max_tokens = cap if max_tokens is None else max_tokens
-        self.effort = default if effort is None else effort
-        if type(self.max_tokens) is not int or not 16 <= self.max_tokens <= 128_000:
-            raise ValueError("max_tokens must be an integer from 16 to 128000")
-        if self.effort not in (default, "low", "medium", "high", "xhigh", "max"):
-            raise ValueError("Unsupported reasoning effort for this model")
         self.model = model
         self.budget = budget
         self._key = api_key
@@ -114,16 +102,16 @@ class OpenAI:
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError("Expected a nonempty text prompt")
         try:
-            size = len(prompt.encode("utf-8")) + 64
+            size = len(prompt.encode("utf-8")) + self.framing
         except UnicodeError:
             raise ValueError("Expected a valid UTF-8 prompt") from None
-        if size > _MAX_INPUT:
+        if size > self.max_input:
             raise ValueError("Prompt estimate exceeds short-context pricing")
         # Reserve for a possible default 30-minute cache write on all input.
         return size * self._in_rate * 5 // 4 + self.max_tokens * self._out_rate
 
     def estimate(self, prompt: str) -> float:
-        """Estimate one request in USD without reading a key or contacting OpenAI."""
+        """Estimate one request in USD without reading a key or making a request."""
         return self._reserve_units(prompt) / _UNITS
 
     def preflight(self, estimate_usd: float) -> None:
@@ -133,27 +121,19 @@ class OpenAI:
 
     def __call__(self, prompt: str) -> dict:
         reservation = self._reserve_units(prompt)
-        key = os.environ.get("OPENAI_API_KEY") if self._key is None else self._key
+        key = os.environ.get(self.key_name) if self._key is None else self._key
         if not isinstance(key, str) or not key or not all("!" <= c <= "~" for c in key):
-            raise ValueError("Set OPENAI_API_KEY before executing live requests")
+            raise ValueError(f"Set {self.key_name} before executing live requests")
         with self._lock:
             if self._failed:
-                raise ValueError("OpenAI run stopped after an earlier failure")
+                raise ValueError(
+                    f"{self.provider} run stopped after an earlier failure"
+                )
             self.preflight((self._spent + self._reserved + reservation) / _UNITS)
             self._reserved += reservation
             self._requests += 1
         try:
-            response = _post(
-                {
-                    "model": self.model,
-                    "input": prompt,
-                    "max_output_tokens": self.max_tokens,
-                    "reasoning": {"effort": self.effort},
-                    "store": False,
-                    "service_tier": "default",
-                },
-                key,
-            )
+            response = self._request(prompt, key)
         except ValueError:
             with self._lock:
                 self._failed += 1
@@ -165,27 +145,21 @@ class OpenAI:
                 return self._settle(response, reservation)
             except (KeyError, TypeError, AttributeError, UnicodeError):
                 self._failed += 1
-                raise ValueError("Malformed OpenAI response") from None
+                raise ValueError(f"Malformed {self.provider} response") from None
             except ValueError:
                 self._failed += 1
                 raise
 
-    def _settle(self, response, reservation):
-        if response["model"] != self.model or response["service_tier"] != "default":
-            raise ValueError("Unexpected OpenAI model or pricing tier")
-        incoming = response["usage"]["input_tokens"]
-        outgoing = response["usage"]["output_tokens"]
-        details = response["usage"].get("input_tokens_details", {})
-        writes = details.get("cache_write_tokens", 0)
+    def _charge(self, incoming, outgoing, writes, reservation):
         if (
             type(incoming) is not int
             or type(outgoing) is not int
             or type(writes) is not int
-            or not 0 < incoming <= _MAX_INPUT
+            or not 0 < incoming <= self.max_input
             or not 0 <= writes <= incoming
             or not 0 <= outgoing <= self.max_tokens
         ):
-            raise ValueError("Invalid OpenAI token counts")
+            raise ValueError(f"Invalid {self.provider} token counts")
         cost = incoming * self._in_rate + outgoing * self._out_rate
         cost += writes * self._in_rate // 4
         self._reserved -= reservation
@@ -193,9 +167,8 @@ class OpenAI:
         self._input += incoming
         self._output += outgoing
         if cost > reservation:
-            raise ValueError("OpenAI usage exceeded the request reservation")
+            raise ValueError(f"{self.provider} usage exceeded the request reservation")
         return {
-            "answer": _answer(response),
             "input_tokens": incoming,
             "output_tokens": outgoing,
             "cost_usd": cost / _UNITS,
@@ -207,6 +180,7 @@ class OpenAI:
         with self._lock:
             return {
                 "model": self.model,
+                "provider": self.provider,
                 "effort": self.effort,
                 "max_tokens": self.max_tokens,
                 "budget_usd": self.budget,
@@ -217,3 +191,55 @@ class OpenAI:
                 "estimated_usd": self._spent / _UNITS,
                 "reserved_usd": self._reserved / _UNITS,
             }
+
+
+class OpenAI(_Metered):
+    """OpenAI Responses API for one supported model."""
+
+    provider = "openai"
+    key_name = "OPENAI_API_KEY"
+    max_input = _MAX_INPUT
+    framing = 64
+
+    def __init__(
+        self,
+        model: str,
+        *,
+        budget: float,
+        max_tokens: int | None = None,
+        effort: str | None = None,
+        api_key: str | None = None,
+    ):
+        if model not in MODELS:
+            raise ValueError("Unsupported OpenAI model")
+        super().__init__(model, budget, api_key)
+        self._in_rate, self._out_rate, cap, default = _RATES[model]
+        self.max_tokens = cap if max_tokens is None else max_tokens
+        self.effort = default if effort is None else effort
+        if type(self.max_tokens) is not int or not 16 <= self.max_tokens <= 128_000:
+            raise ValueError("max_tokens must be an integer from 16 to 128000")
+        if self.effort not in (default, "low", "medium", "high", "xhigh", "max"):
+            raise ValueError("Unsupported reasoning effort for this model")
+
+    def _request(self, prompt, key):
+        return _post(
+            {
+                "model": self.model,
+                "input": prompt,
+                "max_output_tokens": self.max_tokens,
+                "reasoning": {"effort": self.effort},
+                "store": False,
+                "service_tier": "default",
+            },
+            key,
+        )
+
+    def _settle(self, response, reservation):
+        if response["model"] != self.model or response["service_tier"] != "default":
+            raise ValueError("Unexpected OpenAI model or pricing tier")
+        incoming = response["usage"]["input_tokens"]
+        outgoing = response["usage"]["output_tokens"]
+        details = response["usage"].get("input_tokens_details", {})
+        writes = details.get("cache_write_tokens", 0)
+        usage = self._charge(incoming, outgoing, writes, reservation)
+        return {**usage, "answer": _answer(response)}

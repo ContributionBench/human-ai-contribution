@@ -1,0 +1,4 @@
+[
+  {"vars": {"input": "My parcel went to the wrong apartment."}, "assert": [{"type": "equals", "value": "SHIPPING"}]},
+  {"vars": {"input": "Where can I download the invoice?"}, "assert": [{"type": "equals", "value": "BILLING"}]}
+]

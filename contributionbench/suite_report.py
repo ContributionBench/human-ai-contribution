@@ -1,6 +1,13 @@
 """Shareable summaries of a frozen choice. Input text stays private."""
 
 
+def _pairs(result):
+    n = len(result["fields"])
+    return sum(c["mask"].count("0") == 2 for c in result["candidates"]), n * (
+        n - 1
+    ) // 2
+
+
 def markdown(result):
     v = result["verify"]
     dev = result["dev"]
@@ -10,22 +17,57 @@ def markdown(result):
     def names(group):
         return ", ".join(f"`{i}`" for i in group) or "none"
 
+    unit = "characters" if "locked" in result else "cost units"
+    source = {
+        "replay": "Recorded scores",
+        "api": "API run",
+        "callback": "Local grading",
+    }.get(result.get("source"), "Local grading")
+    tested_pairs, all_pairs = _pairs(result)
     lines = [
         f"## ContributionBench · {s}",
         "",
-        f"Model `{result['model']}` · {result['tested']} subsets · {result['evaluations']} evaluations",
+        f"{source} · Model `{result.get('model', 'custom')}` · {result['tested']} subsets · {result['evaluations']} evaluations",
         "",
         f"Proposed removal: {names(result['drop'])}  ",
-        f"Locked: {names(result['locked'])}  ",
-        f"Template: {result['full_cost']} → {result['selected_cost']} characters ({delta} fewer)",
+        f"Locked: {names(result.get('locked', []))}  ",
+        f"Template: {result['full_cost']} → {result['selected_cost']} {unit} ({delta} fewer)",
+        "",
+        f"Minimum score {result['min_score']:.2%} · At least one passing check per split · Allowed drop {100 * result['max_drop']:.2f} pp",
         "",
         "| Split | Cases | Original | Candidate | Change |",
         "| --- | ---: | ---: | ---: | ---: |",
     ]
     for label, d in [("Development", dev), ("Verification", v)]:
         lines.append(
-            f"| {label} | {d['case_count']} | {d['full_score']:.2%} | {d['score']:.2%} | {100 * d['delta']:+.2f} pp |"
+            f"| {label} | {d['case_count']} | {d['full_passed']}/{d['total']} ({d['full_score']:.2%}) | {d['passed']}/{d['total']} ({d['score']:.2%}) | {100 * d['delta']:+.2f} pp |"
         )
+    if not result["complete"]:
+        lines += [
+            "",
+            f"Partial search. Tested {tested_pairs}/{all_pairs} possible two-block removals.",
+        ]
+    for label, d in [("Development", dev), ("Verification", v)]:
+        if not d["meets_floor"]:
+            reason = (
+                "no checks passed"
+                if not d["passed"]
+                else "score below the required minimum"
+            )
+            lines += [
+                "",
+                f"**{label} failed** ({reason}). Review the task and grading rules.",
+            ]
+        if d["zero_checks"]:
+            lines += [
+                "",
+                f"{label} checks that never passed for the selection: {names(d['zero_checks'][:15])}",
+            ]
+        if d["persistent_protected"]:
+            lines += [
+                "",
+                f"{label} protected checks wrong in both versions: {d['persistent_protected']}",
+            ]
     lines += [
         "",
         f"New protected failures: {len(v['protected_failures'])}  ",
@@ -36,7 +78,17 @@ def markdown(result):
         lines.append(
             f"Showing the first 15 of {len(v['regressed'])} lower-scoring cases."
         )
-    if v["ci95"] is not None:
+    if v["unstable"]:
+        lines += [
+            "",
+            "Repeated scores varied. Matching by repeat number can flag a loss even when both versions have the same pass rate.",
+        ]
+    if v["ci95"] is not None and v["ci95"][0] == v["ci95"][1]:
+        lines += [
+            "",
+            "The case bootstrap has no spread at the reported percentiles. It cannot establish the risk on new cases.",
+        ]
+    elif v["ci95"] is not None:
         low, high = v["ci95"]
         lines += [
             "",
@@ -56,7 +108,9 @@ def markdown(result):
     lines += [
         "",
         {
-            "rejected": "Keep the original. A new proposal needs fresh verification cases.",
+            "rejected": "No version cleared the quality gate. Review the original and the tests."
+            if result["mask"] == "1" * len(result["fields"])
+            else "Keep the original. A new proposal needs fresh verification cases.",
             "verified": "The frozen candidate met the configured checks on this suite.",
             "unchanged": "The original was selected. No reduction was verified.",
         }[result["status"]],
@@ -86,7 +140,10 @@ def _public_data(result):
         return out
 
     def split(row):
-        out = pick(row, "full_score score delta case_count ci95")
+        out = pick(
+            row,
+            "full_score score delta case_count ci95 passed full_passed total persistent_protected zero_checks meets_floor",
+        )
         out["failures"] = len(row["protected_failures"])
         out["cases"] = []
         for case in row["cases"]:
@@ -98,7 +155,7 @@ def _public_data(result):
 
     data = pick(
         result,
-        "status fields mask keep drop repeats max_drop tested complete evaluations",
+        "status fields mask keep drop repeats max_drop min_score tested complete evaluations",
     )
     data.update(
         full_cost=exact_cost(result["full_cost"]),
@@ -107,6 +164,8 @@ def _public_data(result):
         locked=result.get("locked", []),
         unit="characters" if "locked" in result else "cost units",
         fingerprint=result.get("fingerprint"),
+        source=result.get("source", "callback"),
+        pairs=_pairs(result),
         dev=split(result["dev"]),
         verify=split(result["verify"]),
         candidates=[candidate(row) for row in result["candidates"]],
@@ -342,12 +401,16 @@ const issues = new Set(data.interactions);
 const dev = data.dev, verify = data.verify;
 const n = BigInt(data.full_cost), m = BigInt(data.selected_cost);
 const scale = Number(n || 1n);
-put("model", data.model + "  ·  " + count(data.evaluations) + " evaluations");
+const source = {replay: "Recorded scores", api: "API run", callback: "Local grading"};
+put("model", data.model + "  ·  " + source[data.source] + "  ·  " + count(data.evaluations) + " evaluations");
 put("status", data.status);
 if (data.status === "rejected") {
   $("status").className = "rejected";
-  put("title", "Keep the original prompt.");
-  put("reason", (verify.failures ? "A protected check failed after the cut." :
+  put("title", same ? "No version cleared the quality gate." : "Keep the original prompt.");
+  const failure = !dev.meets_floor ? dev : !verify.meets_floor ? verify : null;
+  const stage = failure === dev ? "development" : "verification";
+  put("reason", (failure ? (failure.passed ? "The score fell below the required minimum on " + stage + "." :
+    "No checks passed on " + stage + ". Review the answer format and grader.") : verify.failures ? "A protected check failed after the cut." :
     "The held-out score fell beyond the allowed drop.") + " Test any revised proposal on fresh cases.");
 } else if (same) {
   $("status").className = "unchanged";
@@ -364,7 +427,7 @@ $("short").style.width = Number(m) * 100 / scale + "%";
 put("reduction", n === m ? "No change in cost" :
   amount(n-m) + " fewer " + data.unit + " (" + pct(Number(n-m) / scale) + " reduction)");
 for (const key of ["drop", "keep", "locked"]) put(key, names(data[key]));
-put("tolerance", "Allowed drop " + pp(data.max_drop).replace("+", "") + "  ·  New protected failures allowed 0");
+put("tolerance", "Minimum " + pct(data.min_score) + " and at least one pass per split  ·  Allowed drop " + pp(data.max_drop).replace("+", "") + "  ·  New protected failures allowed 0");
 function chart(key, label, d) {
   const root = $(key), top = append(root, "div", undefined, "between");
   append(top, "h3", label);
@@ -377,12 +440,15 @@ function chart(key, label, d) {
   }
   const losses = d.cases.reduce((sum, c) => sum + c.lost.length, 0);
   append(root, "p", "New failures " + count(losses) + "  ·  Protected " + count(d.failures), d.failures ? "negative" : "");
-  append(root, "p", d.ci95 ? "95% interval from " + d.ci95.map(pp).join(" to ") : "One case. No interval available.");
+  append(root, "p", "Checks passed " + count(d.full_passed) + "/" + count(d.total) + " → " + count(d.passed) + "/" + count(d.total));
+  if (d.persistent_protected) append(root,"p","Protected checks wrong in both versions " + count(d.persistent_protected),"negative");
+  if (d.zero_checks.length) append(root,"p","Never passed for the selected prompt: " + names(d.zero_checks),"negative");
+  append(root, "p", d.ci95 && d.ci95[0] === d.ci95[1] ? "No spread at the bootstrap percentiles. Risk on new cases remains unknown." : d.ci95 ? "95% interval from " + d.ci95.map(pp).join(" to ") : "One case. No interval available.");
 }
 chart("dev","Development",dev);
 chart("verify","Held-out verification",verify);
-put("limits","Changes are in percentage points (pp). New failures count checks that passed before and failed in the same repeat. Intervals resample whole cases and hold the recorded runs fixed. Development scores reflect selection.");
-put("design", count(data.tested) + (data.complete ? " variants (all subsets)" : " variants (partial search)") +
+put("limits","Changes are in percentage points (pp). New failures count checks that passed before and failed in the same repeat. Independent runs can vary by chance. Intervals resample whole cases and hold recorded runs fixed. Development scores reflect selection.");
+put("design", count(data.tested) + (data.complete ? " variants (all subsets)" : " variants (partial search, " + data.pairs.join("/") + " two-block removals)") +
     "  ·  " + count(data.repeats) + (data.repeats === 1 ? " run" : " repeats") +
     " per tested variant and case  ·  Frozen mask " + frozen + "  ·  Bit order " + names(data.fields));
 if (data.usage) {

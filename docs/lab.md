@@ -1,4 +1,33 @@
-# Reproduce the Prompt Lab results
+# Use Prompt Lab
+
+## Compare your own recorded answers
+
+Open [Prompt Lab](https://contributionbench.github.io/human-ai-contribution/#compare) or the [offline HTML file](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.3.1/ContributionBench-Lab.html). From the main screen, choose **Compare answers**. Select **Load example**. Both versions score 2/4, yet one previous success became an error and one previous error was fixed. Select **New errors** to inspect the lost match. Select **Show all** to return to every case.
+
+Choose **Clear all** to start with your own data. Paste the expected text and each version's reply for the same input into one row. Choose **Add case** for more rows. Alternatively, use **Import CSV** with a UTF-8 file of up to 1 MiB and 200 cases. Include this header in this order.
+
+```csv
+expected,full,candidate
+NORTH,NORTH,WEST
+WEST,SOUTH,WEST
+EAST,NORTH,WEST
+SOUTH,SOUTH,SOUTH
+```
+
+Wrap fields containing commas, line breaks or quotes in double quotes. Double any quotes within the field. The comparison normalizes line endings and trims outer whitespace, then checks exact, case-sensitive equality. Internal spacing and punctuation count. A blank or whitespace-only field excludes the entire case from both scores. Empty rows are ignored. Check incomplete rows before interpreting results, especially when missing replies indicate a failure.
+
+| Outcome | Full reply | Candidate reply |
+| --- | --- | --- |
+| New errors | Correct | Wrong |
+| Fixed | Wrong | Correct |
+| Still wrong | Wrong | Wrong |
+| Both correct | Correct | Correct |
+
+**Export scores CSV** saves the current row numbers, two binary scores and the outcome. The export covers all nonempty rows, including filtered-out cases. Incomplete rows say `excluded` and have blank scores. The browser sends no requests and omits the answer text from the export. Closing the dialog keeps your work in the tab. Choose **Clear all** to remove it.
+
+These comparisons describe the replies you have. They cannot establish why an answer changed or whether the candidate will work on fresh inputs. For a separate development and verification workflow, see [test suites](suites.md).
+
+## Reproduce the routing experiment
 
 Removing the billing rule saved **43 input tokens per request**. With the example still in place, the shorter prompt got all 64 development answers right. On held-out tickets it got only **43 of 96** right. The original got all 96.
 

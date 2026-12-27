@@ -49,6 +49,8 @@ class SuiteInputTests(unittest.TestCase):
             [reference],
             [verify],
             [reference, {**verify, "input": "  " + reference["input"] + "\n"}],
+            [reference, verify, _case("c", input=reference["input"])],
+            [reference, verify, _case("c", "verify", input=verify["input"] + " ")],
             [reference, {**verify, "id": "a"}],
             [reference, {**verify, "id": "!"}],
             [reference, {**verify, "split": "test"}],
@@ -97,6 +99,7 @@ class SuiteInputTests(unittest.TestCase):
         evaluate = Mock()
         invalid = {
             "max_drop": [True, -0.01, 1.1, math.nan, math.inf, "1"],
+            "min_score": [False, -0.01, 1.1, math.nan, math.inf, "1", None],
             "workers": [0, True, 33, 1.0],
             "repeats": [True, 0, -1, 1.5, 65536],
             "costs": [
@@ -164,6 +167,111 @@ class SuiteInputTests(unittest.TestCase):
 
 
 class SuiteSelectionTests(unittest.TestCase):
+    def test_no_dev_passes_rejects_and_only_checks_original_on_verify(self):
+        for verify_passes in (False, True):
+            events = []
+
+            def evaluate(case, mask, repeat, log=events, ok=verify_passes):
+                log.append((case["split"], mask))
+                if case["split"] == "verify" and ok:
+                    return _score()
+                return grade("wrong number of lines", case["expected"])
+
+            result = optimize(["f"], _two(), evaluate, on_freeze=events.append)
+            self.assertEqual(events, [("dev", "1"), ("dev", "0"), "1", ("verify", "1")])
+            self.assertEqual(result["status"], "rejected")
+            self.assertFalse(any(c["eligible"] for c in result["candidates"]))
+            self.assertEqual(result["mask"], "1")
+            self.assertEqual(result["evaluations"], 3)
+            self.assertEqual(result["min_score"], 0)
+            self.assertFalse(result["dev"]["meets_floor"])
+            self.assertEqual(result["dev"]["zero_checks"], ["route", "code"])
+            self.assertEqual(result["verify"]["meets_floor"], verify_passes)
+
+    def test_zero_verification_passes_rejects_even_for_original_and_soft_checks(self):
+        cases = [{**case, "protected": []} for case in _two()]
+        for winner, baseline in (("0", 0), ("0", 1), ("1", 0)):
+
+            def evaluate(case, mask, repeat, chosen=winner, full=baseline):
+                if case["split"] == "dev":
+                    ok = mask == "1" or chosen == "0"
+                else:
+                    ok = mask == "1" and full
+                return _score(ok, ok)
+
+            result = optimize(["f"], cases, evaluate, max_drop=1)
+            self.assertEqual(result["mask"], winner)
+            self.assertEqual(result["status"], "rejected")
+            self.assertFalse(result["verify"]["meets_floor"])
+            self.assertEqual(result["verify"]["passed"], 0)
+            self.assertEqual(result["verify"]["full_passed"], 2 * baseline)
+            self.assertEqual(result["verify"]["protected_failures"], [])
+
+    def test_positive_floor_selection_and_exact_threshold(self):
+        cases = [{**case, "protected": []} for case in _two()]
+
+        def evaluate(case, mask, repeat):
+            return _score(1, repeat <= (3 if mask == "1" else 2))
+
+        settings = {"repeats": 5, "max_drop": 0.1}
+        at = optimize(["f"], cases, evaluate, min_score=0.7, **settings)
+        self.assertEqual(at["status"], "verified")
+        self.assertEqual(at["min_score"], 0.7)
+        for split in ("dev", "verify"):
+            self.assertTrue(at[split]["meets_floor"])
+            self.assertEqual(at[split]["passed"], 7)
+            self.assertEqual(at[split]["full_passed"], 8)
+            self.assertEqual(at[split]["total"], 10)
+        higher = math.nextafter(0.7, 1)
+        original = optimize(["f"], cases, evaluate, min_score=higher, **settings)
+        self.assertEqual(original["status"], "unchanged")
+        self.assertFalse(original["candidates"][1]["eligible"])
+        neither = optimize(["f"], cases, evaluate, min_score=0.9, **settings)
+        self.assertEqual(neither["status"], "rejected")
+        self.assertFalse(neither["dev"]["meets_floor"])
+
+    def test_floor_on_verify_even_when_relative_comparison_passes(self):
+        def evaluate(case, mask, repeat):
+            return _score(1, case["split"] == "dev")
+
+        result = optimize(["f"], _two(), evaluate, min_score=0.75)
+        self.assertEqual(result["mask"], "0")
+        self.assertEqual(result["status"], "rejected")
+        self.assertTrue(result["dev"]["meets_floor"])
+        self.assertFalse(result["verify"]["meets_floor"])
+        self.assertEqual(result["verify"]["delta"], 0)
+        self.assertEqual(result["verify"]["protected_failures"], [])
+
+    def test_candidate_can_rescue_original_below_floor(self):
+        def evaluate(case, mask, repeat):
+            return _score(mask == "0", mask == "0" or case["split"] == "verify")
+
+        result = optimize(["f"], _two(), evaluate, min_score=1)
+        self.assertEqual(result["status"], "verified")
+        self.assertFalse(result["candidates"][0]["eligible"])
+        self.assertEqual(result["dev"]["full_passed"], 0)
+        self.assertEqual(result["verify"]["full_passed"], 1)
+        self.assertEqual(result["verify"]["passed"], 2)
+        self.assertEqual(result["verify"]["zero_checks"], [])
+        self.assertEqual(result["verify"]["persistent_protected"], 0)
+
+    def test_persistent_failures_count_protected_check_repeat_pairs_only(self):
+        cases = [
+            _case("a"),
+            _case("b", "verify", protected=["route"]),
+            _case("c", "verify", protected=["code"]),
+        ]
+        result = optimize(["f"], cases, lambda c, m, r: _score(r == 1, 0), repeats=2)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["dev"]["persistent_protected"], 3)
+        verify = result["verify"]
+        self.assertEqual(verify["persistent_protected"], 3)
+        self.assertEqual(verify["protected_failures"], [])
+        self.assertEqual(verify["zero_checks"], ["code"])
+        self.assertEqual(verify["passed"], 2)
+        self.assertEqual(verify["total"], 8)
+        self.assertEqual(verify["ci95"], [0, 0])
+
     def test_rejected_frozen_choice_is_never_retuned(self):
         events = []
 

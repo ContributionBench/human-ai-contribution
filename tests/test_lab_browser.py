@@ -282,3 +282,124 @@ class LabBrowserTests(unittest.TestCase):
                 self.assertTrue(p.is_disabled("#cases"))
                 p.click("#seed")
                 self.assertTrue(p.is_enabled("#manifest"))
+
+    def test_compare_preserves_tied_totals_and_shows_each_direction(self):
+        p = self.page
+        p.click("#compare")
+        self.assertTrue(p.is_disabled("#saveAnswers"))
+        p.click("#answerSample")
+        self.assertIn("Full 2/4", p.inner_text("#matchScore"))
+        self.assertIn("Candidate 2/4", p.inner_text("#matchScore"))
+        for kind, outcome in [
+            ("loss", "New error"),
+            ("win", "Fixed"),
+            ("miss", "Still wrong"),
+            ("both", "Both correct"),
+        ]:
+            button = p.locator(f"#outcomes [data-kind={kind}]")
+            self.assertEqual(button.locator("strong").inner_text(), "1")
+            button.click()
+            visible = p.locator("#answerRows fieldset:visible")
+            self.assertEqual(visible.count(), 1)
+            self.assertEqual(visible.locator(".caseResult").inner_text(), outcome)
+        scores = self.download("#saveAnswers", "answer-comparison.csv")
+        self.assertNotIn("NORTH", scores)
+        self.assertEqual(
+            list(csv.reader(io.StringIO(scores))),
+            [
+                ["row", "full_correct", "candidate_correct", "outcome"],
+                ["1", "1", "0", "new_error"],
+                ["2", "0", "1", "fixed"],
+                ["3", "0", "0", "still_wrong"],
+                ["4", "1", "1", "both_correct"],
+            ],
+        )
+        p.click("#allAnswers")
+        self.assertEqual(p.locator("#answerRows fieldset:visible").count(), 4)
+        p.keyboard.press("Escape")
+        self.snapshot("01", "64/64", "43/96", "43/58")
+        p.click("#compare")
+        self.assertIn("4 scored", p.inner_text("#matchCount"))
+        p.click("#clearAnswers")
+        self.assertTrue(p.is_disabled("#saveAnswers"))
+        self.assertTrue(p.is_enabled("#importButton"))
+
+    def test_compare_edits_blank_answers_zero_scores_and_narrow_layout(self):
+        p = self.page
+        p.click("#compare")
+        fields = p.locator("#answerRows textarea")
+        for i, value in enumerate(["蓝", "红", "白", "OK", "OK", "  "]):
+            fields.nth(i).fill(value)
+        self.assertIn("Neither version matched", p.inner_text("#matchNote"))
+        self.assertEqual(p.inner_text("#matchCount"), "1 scored · 1 incomplete")
+        scores = self.download("#saveAnswers", "answer-comparison.csv")
+        self.assertIn("2,,,excluded", scores)
+        fields.nth(5).fill("ok")
+        self.assertIn("Candidate 0/2", p.inner_text("#matchScore"))
+        self.assertIn("matched no expected", p.inner_text("#matchNote"))
+        fields.nth(5).fill("  OK\n")
+        self.assertIn("Candidate 1/2", p.inner_text("#matchScore"))
+        p.click("#addAnswer")
+        self.assertEqual(fields.count(), 9)
+        p.get_by_role("button", name="Remove case 3").click()
+        self.assertEqual(fields.count(), 6)
+        for width in (320, 390, 680, 768, 1280):
+            p.set_viewport_size({"width": width, "height": 740})
+            self.assertTrue(
+                p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            )
+            self.assertTrue(
+                p.locator("#comparison").evaluate(
+                    "el => el.scrollWidth <= el.clientWidth"
+                )
+            )
+
+    def test_compare_csv_quotes_multiline_and_private_values(self):
+        p = self.page
+        p.click("#compare")
+        data = io.StringIO()
+        writer = csv.writer(data)
+        writer.writerow(["expected", "full", "candidate"])
+        secret = 'First "private",\nsecond'
+        writer.writerow([secret, " " + secret, "<img src=missing>"])
+        writer.writerow(["=formula", "no", "=formula"])
+        writer.writerow(["Missing", "yes", ""])
+        p.set_input_files(
+            "#importFile",
+            {
+                "name": "a.csv",
+                "mimeType": "text/csv",
+                "buffer": data.getvalue().encode("utf-8-sig"),
+            },
+        )
+        p.wait_for_selector("#answerRows [data-kind=loss]")
+        self.assertEqual(p.locator("#answerRows textarea").first.input_value(), secret)
+        self.assertEqual(p.locator("#answerRows img").count(), 0)
+        self.assertEqual(p.inner_text("#matchCount"), "2 scored · 1 incomplete")
+        self.assertTrue(p.is_disabled("#importButton"))
+        scores = self.download("#saveAnswers", "answer-comparison.csv")
+        for text in ("private", "formula", "Missing", "img"):
+            self.assertNotIn(text, scores)
+
+    def test_compare_invalid_csv_does_not_replace_rows(self):
+        p = self.page
+        p.click("#compare")
+        header = b"expected,full,candidate\n"
+        for bad in (
+            b"full,expected,candidate\nA,B,C",
+            header + b'A,B,"unclosed',
+            header + b"A,B,C\nD,E",
+            header + b"1,2,3,4\n",
+            header + b"1,2,\xff",
+            header + b"1,2,\0",
+            header + b"A,B,C\n" * 201,
+            b"x" * 1048577,
+        ):
+            p.click("#clearAnswers")
+            p.set_input_files(
+                "#importFile",
+                {"name": "a.csv", "mimeType": "text/csv", "buffer": bad},
+            )
+            p.wait_for_selector("#importNote:visible")
+            self.assertTrue(p.is_disabled("#saveAnswers"))
+            self.assertEqual(p.locator("#answerRows fieldset").count(), 2)

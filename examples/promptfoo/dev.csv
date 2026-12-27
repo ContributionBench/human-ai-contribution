@@ -1,0 +1,3 @@
+input,__expected
+"I need to update my delivery address.",equals: SHIPPING
+"Please email my receipt.",BILLING

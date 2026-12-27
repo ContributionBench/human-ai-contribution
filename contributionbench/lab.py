@@ -7,7 +7,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from .blocks import PromptBlocks
-from .optimize_cli import make_trace
+from .project import make_trace
 
 _ROUTES = {"P": "PINE", "M": "MAPLE", "R": "RIVER"}
 
@@ -84,7 +84,7 @@ def init_project(path: Path):
     (path / "README.md").write_text(
         """# Replay the routing example
 
-Run in this directory with ContributionBench 0.3.0 installed.
+Run in this directory with ContributionBench 0.3.1 installed.
 
 ```sh
 contributionbench optimize blocks.json --tests cases.jsonl --observations gpt-6.3-astra.json --html report.html --markdown review.md

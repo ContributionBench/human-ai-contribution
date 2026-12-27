@@ -1,8 +1,53 @@
-# Preview and run a prompt test with OpenAI
+# Preview and run a prompt test with a hosted model
 
-`optimize --model` previews a run locally. Only `--execute` sends requests. You can inspect the plan without an API key, third-party packages or network access.
+Previews, [offline replay](suites.md), [pull request checks](action.md) and the [browser lab](lab.md) work without API keys. A live run sends prompts and case inputs to one selected provider. Expected answers stay local. Only add `--execute` after reviewing the text, destination, cost and data policies.
 
-## Review a plan
+## Choose one provider
+
+| Provider flag | Live credential | Models |
+| --- | --- | --- |
+| `--provider openai` (default) | `OPENAI_API_KEY` | `gpt-6-luna`, `gpt-6.1-terra`, `gpt-6.2-sol`, `gpt-6.3-astra` |
+| `--provider anthropic` | `ANTHROPIC_API_KEY` | `claude-haiku-5-5`, `claude-sonnet-5-6` |
+| `--provider gemini` | `GEMINI_API_KEY` | `gemini-3.5-flash-lite`, `gemini-3.6-flash` |
+
+You only need credentials for providers you run live. Each adapter reads its own environment variable and uses a fixed HTTPS endpoint. There is no credential fallback. Keep keys out of arguments, repository files, reports and browser pages. For another model, [bring a Python predictor](suites.md#connect-your-own-model).
+
+## Preview Claude or Gemini
+
+Run either command from the repository root. Both work offline.
+
+```sh
+python -m contributionbench optimize examples/registration/blocks.json \
+  --tests examples/registration/cases.json --budget 5 \
+  --provider anthropic --model claude-haiku-5-5
+
+python -m contributionbench optimize examples/registration/blocks.json \
+  --tests examples/registration/cases.json --budget 5 \
+  --provider gemini --model gemini-3.5-flash-lite
+```
+
+**Experimental in 0.3.1.** Claude and Gemini have automated tests with simulated responses. Neither adapter was verified against a live account for this release. Before relying on either one, try a small fictional suite with your own key and confirm billing. Append `--execute --trace scores.json` to the reviewed command to make a paid run. Model availability depends on your account.
+
+- [Claude Messages](https://platform.claude.com/docs/en/api/messages/create) uses API version `2026-10-21` and standard service. **This adapter explicitly requests global inference routing**, which can override workspace defaults. Skip this provider if you require regional processing.
+- [Gemini generateContent](https://aistudio.google.com/api-reference/generate-content/generate-content) uses the Gemini Developer API with standard service and `store: false`. The adapter requires a single complete text answer. Review provider retention terms separately.
+- Both adapters check the model, completion status and usage. Unexpected model versions, pricing tiers or incomplete replies can stop a run and leave a reservation outstanding. The provider may still bill the request.
+
+### Claude and Gemini estimates
+
+These are the planning rates in USD per million tokens. Check [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) or [Google pricing](https://aistudio.google.com/docs/pricing) before spending.
+
+| Model | Input | Output |
+| --- | ---: | ---: |
+| `claude-haiku-5-5` | $0.10 | $0.50 |
+| `claude-sonnet-5-6` | $2 | $10 |
+| `gemini-3.5-flash-lite` | $0.30 | $2.50 |
+| `gemini-3.6-flash` | $1.50 | $7.50 |
+
+The planner uses the higher published January 2027 Flash rate throughout the introductory discount. For these two providers, it counts one input token per UTF-8 byte plus 256 tokens, rejects estimates above 32,000 input tokens and reserves 125% of estimated input cost plus the full output cap. The default cap is 1,024 tokens, including thinking. Set `--max-tokens` between 16 and 65,536. Only OpenAI accepts `--effort`.
+
+## OpenAI walkthrough
+
+### Review a plan
 
 Create a sample project and preview a Luna run in it. Use a fresh directory for the example.
 
@@ -17,7 +62,7 @@ For your own prompt, use `contributionbench split prompt.md --json blocks.json` 
 
 In this example, the task stays locked while the rule and example can vary. Four variants on eight development tickets give 32 calls. The original and one frozen candidate on twelve verification tickets add up to 24 more. The preview estimates **56 requests and $0.005714** at the rates below. Preview again whenever you change the plan.
 
-## Submit a reviewed plan
+### Submit a reviewed plan
 
 Set `OPENAI_API_KEY` in the process environment using a trusted secret manager. Keep it out of files, arguments and reports. Review the [OpenAI API setup and billing guidance](https://developers.openai.com/api/docs/quickstart/) and the [data controls](https://developers.openai.com/api/docs/guides/your-data/) for your project first. Live calls can incur charges.
 
@@ -37,7 +82,7 @@ Replay the same scores offline to avoid paying for another run.
 contributionbench optimize blocks.json --tests cases.jsonl --observations scores.json
 ```
 
-## Estimate costs
+### Estimate OpenAI costs
 
 The adapter uses these [standard short-context prices](https://developers.openai.com/api/docs/pricing/) in USD per million tokens. Confirm the rates for your project before spending.
 
@@ -51,6 +96,8 @@ The adapter uses these [standard short-context prices](https://developers.openai
 Use `--max-tokens` for a limit of 16 to 128,000 tokens, including reasoning. All four [models](https://developers.openai.com/api/docs/models/) accept `--effort low`, `medium`, `high`, `xhigh` and `max`. Only Luna and Terra accept `none`.
 
 For each request, the planner counts one input token per UTF-8 byte, adds 64 for framing, then reserves 125% of the input cost to cover a possible [30-minute cache write](https://developers.openai.com/api/docs/guides/prompt-caching/). It also reserves the full output cap. Inputs estimated above 272,000 tokens are rejected to avoid long-context pricing. A Luna request with 136 bytes of input reserves `(200 × 1.25 × $0.10 + 80 × $0.50) / 1,000,000 = $0.000065`.
+
+## Budget limits across providers
 
 Development includes every planned variant. Verification allows for the original and the most expensive candidate on each held-out input. `--repeats` multiplies both stages. The CLI rejects a plan above `--budget` before sending any request. Workers share one budget and reserve their request costs before dispatch.
 

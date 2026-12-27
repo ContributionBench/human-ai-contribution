@@ -26,6 +26,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
+      - name: Verify the checked-in candidate with the local offline action
+        if: matrix.python == '3.12'
+        uses: ./
+        with:
+          prompt: examples/registration/blocks.json
+          tests: examples/registration/cases.json
+          observations: examples/registration/gpt-6.3-astra.trace.json
+          candidate: examples/registration/shorter.txt
       - name: Standard library and Node tests
         run: python -B -S -m unittest discover -s tests
       - name: Reproduce research checks
@@ -71,6 +79,11 @@ jobs:
           assert result["status"] == "rejected" and result["mask"] == "01"
           assert result["verify"]["case_count"] == 12
           PY
+          smoke/bin/contributionbench import-promptfoo --dev source/examples/promptfoo/dev.csv \
+            --verify source/examples/promptfoo/verify.json --out imported.jsonl
+          smoke/bin/contributionbench optimize source/examples/promptfoo/prompt.md \
+            --tests imported.jsonl --model gpt-6-luna --budget 1 --json preview.json
+          test -s preview.json
           smoke/bin/contributionbench demo --json demo.json
           test -s demo.json
 

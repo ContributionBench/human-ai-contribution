@@ -63,8 +63,10 @@ def _parser():
     actions = p.add_subparsers(dest="action", required=True)
     add_commands(actions)
     from .optimize_cli import add_commands as add_optimizer
+    from .promptfoo import add_commands as add_promptfoo
 
     add_optimizer(actions)
+    add_promptfoo(actions)
     demo = actions.add_parser(
         "demo", help="Explore a saved model trace, entirely offline."
     )
@@ -379,6 +381,10 @@ def main(argv=None):
     parser = _parser()
     args = parser.parse_args(argv)
     try:
+        if args.action == "import-promptfoo":
+            from .promptfoo import run
+
+            return run(args)
         if args.action in ("split", "optimize", "lab"):
             from .optimize_cli import run
 

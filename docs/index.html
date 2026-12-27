@@ -151,6 +151,58 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 @media(max-width:640px){main,.nav,footer{width:calc(100% - 24px)}.nav{height:62px}.brand{font-size:17px;gap:6px}.logo{width:29px;height:29px;padding:6px}.logo i:nth-child(2){height:17px}.nav .button,.nav button{padding:6px 8px}.nav .button span,.nav .btn svg{display:none}.nav .btn{font-size:12px}.nav{gap:6px}.nav .plain{display:none}.hero{margin:22px 3px 14px;gap:12px}.hero p{font-size:14px}.selector{width:100%;justify-content:space-between}#editor .titlebar,#matrix .titlebar{padding:12px 14px}.block{font-size:13px}#blocks{padding:1px 14px}.promptfoot{padding:10px 14px}.promptfoot .plain{font-size:12px;padding:6px 2px}#snapshot,#inspect{padding:15px}.statgrid{gap:10px}.statgrid .value{font-size:25px}.statgrid .cap,.statgrid .context{font-size:11px}#snapshot h2{font-size:18px}.value span{font-size:13px}nav{gap:15px}nav button{font-size:13px}#tilelist{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#tilelist button{min-height:42px;padding:4px}#detail{padding:11px}.titlebar h2{font-size:16px}#matrix{margin-top:14px}table{font-size:13px}.controls{gap:6px}.toggle{padding:8px 0}.inside{padding:15px}textarea,input[type=text],select{font-size:16px}.nav .btn{min-width:0}#methodline{padding:13px}#matrix tr small{display:none}#matrix table{white-space:normal}#matrix th,#matrix td{padding:10px 8px}#matrix th:nth-child(3),#matrix td:nth-child(3){display:none}#matrix tr button{text-align:left;font-size:13px}#matrix thead th{font-size:11px}}
 @media(max-width:370px){.nav .button{display:none}#snapshot .statgrid .context{display:none}.brand{font-size:16px}.titlebar{gap:4px}.titlebar .plain{font-size:12px}nav{gap:11px}.statgrid .value{font-size:21px}#snapshot h2{font-size:17px}#matrix th,#matrix td{padding:8px 5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#compare{color:var(--green);border-color:#9fc4b6}
+#comparison{width:min(870px,96vw);max-height:92vh}
+#comparison .inside{grid-template-columns:minmax(0,1fr);gap:12px}
+#comparison .titlebar{box-shadow:0 2px 8px #102e3407}
+#comparison .sub,#comparison .hint{font-size:13px}
+#comparison summary{cursor:pointer;color:var(--green);font-size:13px}
+#comparison details p{padding-top:6px}
+#comparison #importNote{font-size:13px;color:var(--coral)}
+#importNote:empty{display:none}
+.matchStats{background:#10373b;color:white;padding:16px 18px;border-radius:12px}
+#comparison .matchStats p{font-size:13px;color:#d0ebe6;margin-top:5px}
+#comparison .matchStats .attention{color:#ffcbab}
+#matchCount{font-size:13px;color:#d0ebe6}
+#matchScore{font-size:19px;letter-spacing:-.3px}
+#outcomes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0 0}
+#outcomes button{border:1px solid #46676b;background:#21494d;color:#e6f6f5;justify-content:space-between;font-weight:500;text-align:left}
+#outcomes button:hover:not(:disabled),#outcomes button[aria-pressed=true]{background:#365d5f;border-color:#baf6e5}
+#outcomes button:disabled{opacity:.75}
+#outcomes strong{font-size:19px;color:white}
+#outcomes [data-kind=loss] strong{color:#ffb48c}
+#outcomes [data-kind=win] strong{color:#8ff1c5}
+#answerRows{display:grid;gap:10px}
+#answerRows fieldset{border:1px solid var(--line);border-radius:10px;margin:0;padding:9px 13px 13px;min-width:0;background:#fbfcfa}
+#answerRows legend{font-weight:650;padding:0 4px;font-size:13px}
+.caseTools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 5px}
+.caseTools button{font-size:12px;min-height:30px;padding:5px}
+.caseResult{font-size:12px;border-radius:5px;padding:3px 7px;background:var(--soft);color:var(--sub);font-weight:600}
+[data-kind=win] .caseResult,[data-kind=both] .caseResult{background:#dcf5e9;color:var(--green)}
+[data-kind=loss] .caseResult,[data-kind=miss] .caseResult{background:var(--peach);color:var(--coral)}
+.answerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.answerGrid label{font-size:13px;color:var(--sub);font-weight:550}
+.answerGrid textarea{resize:vertical;font-weight:400;color:var(--ink);min-height:50px;line-height:1.4;padding:8px}
+#comparison .resultActions{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:800px){.nav .plain{display:none}}
+@media(max-width:760px){
+  .nav{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0;gap:7px}
+  .nav .controls{display:contents}
+  .nav .brand{grid-area:1/1/2/3}
+  .nav .button{grid-area:1/2/2/3;justify-self:end}
+  .nav #compare,.nav #own{grid-row:2;width:100%;font-size:13px}
+  #comparison .inside{padding:12px}
+  #comparison .titlebar{padding:9px 12px;min-height:0}
+  #comparison .inside button{padding:7px 9px}
+  #comparison .matchStats{padding:12px}
+  #matchScore{font-size:16px}
+  #outcomes{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+  #outcomes strong{font-size:16px}
+  .answerGrid{grid-template-columns:1fr;gap:6px}
+  .answerGrid textarea{font-size:16px;min-height:41px;margin-top:2px}
+  #answerRows fieldset{padding:8px 10px 10px}
+}
+@media(max-width:370px){.nav .brand{width:100%}.nav #compare,.nav #own{font-size:12px;padding:5px}}
 </style>
 </head>
 <body>
@@ -167,10 +219,11 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 <symbol id="repo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></symbol>
 </svg>
 <header><div class="nav">
-<div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ContributionBench<span class="release">v0.3.0</span></div>
+<div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ContributionBench<span class="release">v0.3.1</span></div>
 <div class="controls">
 <button class="plain help">How it works</button>
 <a class="button" aria-label="GitHub repository" href="https://github.com/ContributionBench/human-ai-contribution"><svg aria-hidden="true"><use href="#repo"/></svg><span>GitHub</span></a>
+<button id="compare">Compare answers</button>
 <button class="btn" id="own">Use your prompt <svg aria-hidden="true"><use href="#arrow"/></svg></button>
 </div></div></header>
 <main>
@@ -217,7 +270,7 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 </main>
 <footer class="spread">
 <div class="controls"><button class="plain help">How it works</button><a href="https://github.com/ContributionBench/human-ai-contribution/blob/main/docs/lab.md">Data &amp; methods</a><a href="https://contributionbench.github.io/human-ai-contribution/calculator.html">Influence calculator</a></div>
-<div class="controls"><a href="https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.3.0/ContributionBench-Lab.html">Download offline lab</a><a href="https://github.com/ContributionBench/human-ai-contribution">GitHub</a></div>
+<div class="controls"><a href="https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.3.1/ContributionBench-Lab.html">Download offline lab</a><a href="https://github.com/ContributionBench/human-ai-contribution">GitHub</a></div>
 </footer>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="titlebar"><h2 id="guideTitle">How this replay works</h2><button class="close">Close</button></div>
 <div class="inside">
@@ -245,6 +298,36 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 <div><h3>4. Preview the cost locally</h3><p>After <a href="https://github.com/ContributionBench/human-ai-contribution#install-the-python-toolkit" target="_blank" rel="noopener">installing ContributionBench</a>, run this in the folder with both files.</p></div>
 <pre>contributionbench optimize blocks.json --tests cases.jsonl --model gpt-6.3-astra --budget 5 --html report.html</pre>
 <p>For live testing, set OPENAI_API_KEY in your terminal and add <code>--execute</code>. That sends the selected prompt variants and inputs to OpenAI and can incur charges. Review the preview first. For Markdown, use <code>contributionbench split</code>.</p>
+</div></dialog>
+<dialog id="comparison" aria-labelledby="comparisonTitle">
+<div class="titlebar"><h2 id="comparisonTitle" tabindex="-1">Compare answers</h2><button class="close">Close</button></div>
+<div class="inside">
+<p>Paste the expected answer and two recorded replies for each case. Everything stays in this tab. No uploads or model calls.</p>
+<div class="spread">
+<div class="controls"><button id="answerSample">Load example</button><button id="importButton">Import CSV</button>
+<input type="file" id="importFile" accept=".csv,text/csv" hidden><button id="clearAnswers" class="plain">Clear all</button></div>
+<details><summary>CSV format</summary>
+<p>Use a UTF-8 file up to 1 MiB with this header. Quote fields containing commas, quotes or line breaks. Up to 200 cases.</p>
+<pre>expected,full,candidate
+NORTH,NORTH,WEST
+WEST,SOUTH,WEST</pre>
+</details></div>
+<p id="importNote" role="alert"></p>
+<div class="matchStats">
+<div class="spread" aria-live="polite"><strong id="matchScore"></strong><span id="matchCount"></span></div>
+<p id="matchNote"></p>
+<div id="outcomes" role="group" aria-label="Filter cases by outcome">
+<button data-kind="loss" aria-pressed="false">New errors <strong>0</strong></button>
+<button data-kind="win" aria-pressed="false">Fixed <strong>0</strong></button>
+<button data-kind="miss" aria-pressed="false">Still wrong <strong>0</strong></button>
+<button data-kind="both" aria-pressed="false">Both correct <strong>0</strong></button>
+</div></div>
+<p class="hint">Exact, case-sensitive match after trimming outer whitespace. A missing answer excludes the whole case. These counts describe the replies you supply. They cannot establish cause or verify a prompt on fresh cases.</p>
+<div class="spread"><div class="controls"><button id="addAnswer">Add case</button><button id="allAnswers" hidden>Show all</button></div>
+<button class="btn" id="saveAnswers" disabled>Export scores CSV</button></div>
+<p class="hint" id="answerGuide">Select a count to filter cases. The export includes row numbers and outcomes for all cases, without answer text.</p>
+<div id="answerRows"></div>
+<div class="resultActions spread"><button id="addLast">Add case</button><button class="plain" id="backToScores">Back to scores</button></div>
 </div></dialog>
 <div id="toast" role="status"></div>
 <script>
@@ -440,7 +523,170 @@ $('seed').onclick=()=>{
 $('clear').onclick=()=>{for(const id of ['source','d','da','v','va'])$(id).value='';preview();$('source').focus()};
 $('manifest').onclick=()=>save('blocks.json',JSON.stringify({blocks},null,2)+'\n','application/json');
 $('cases').onclick=()=>save('cases.jsonl',answerCases().map(c=>JSON.stringify(c)).join('\n')+'\n','application/x-ndjson');
-preview();choose('01');
+// This comparison uses only the visitor's replies. It never changes the recorded experiment.
+const maxCases=200,answerRows=$('answerRows'),comparison=$('comparison');
+const columns=['Expected','Full reply','Candidate reply'];
+const matches={loss:'New error',win:'Fixed',miss:'Still wrong',both:'Both correct',incomplete:'Incomplete · excluded',empty:'Waiting for answers'};
+let filter='',scores=[],revision=0;
+const entries=()=>[...answerRows.children];
+const inputs=row=>[...row.querySelectorAll('textarea')];
+const values=row=>inputs(row).map(input=>input.value.trim());
+function updateAnswers(){
+  const totals={loss:0,win:0,miss:0,both:0,incomplete:0,empty:0};
+  scores=entries().map((row,i)=>{
+    const [expected,full,candidate]=values(row);
+    const a=full===expected,b=candidate===expected;
+    const kind=!(expected||full||candidate)?'empty':!(expected&&full&&candidate)?'incomplete':a?(b?'both':'loss'):(b?'win':'miss');
+    totals[kind]++;
+    row.dataset.kind=kind;
+    row.querySelector('legend').textContent='Case '+pad(i+1);
+    row.querySelector('button').ariaLabel='Remove case '+(i+1);
+    row.querySelector('.caseResult').textContent=matches[kind];
+    return kind;
+  });
+  const {loss,win,miss,both,incomplete}=totals;
+  const n=loss+win+miss+both,a=both+loss,b=both+win;
+  $('matchScore').textContent=n?'Full '+a+'/'+n+'   →   Candidate '+b+'/'+n:'Compare matching answers';
+  $('matchCount').textContent=n+' scored · '+incomplete+' incomplete';
+  $('matchNote').textContent=!n?'Complete a row or load the example to see results.':
+    !a&&!b?'Neither version matched any expected answer. Check your labels and response format.':
+    !b?'The candidate matched no expected answers.':
+    loss&&win?'The candidate fixed '+win+' and lost '+loss+' previously correct '+(loss===1?'answer.':'answers.'):
+    loss?'The candidate lost '+loss+' previously correct '+(loss===1?'answer.':'answers.'):
+    miss?'Both replies missed the expected answer on '+miss+' '+(miss===1?'case.':'cases.'):
+    'The candidate matched every complete case shown here.';
+  $('matchNote').classList.toggle('attention',!!n&&(!b||loss>0||miss>0));
+  if(!totals[filter])filter='';
+  for(const button of $('outcomes').children){
+    const kind=button.dataset.kind;
+    button.querySelector('strong').textContent=totals[kind];
+    button.disabled=!totals[kind];
+    button.setAttribute('aria-pressed',filter===kind);
+  }
+  entries().forEach(row=>row.hidden=!!filter&&row.dataset.kind!==filter);
+  $('allAnswers').hidden=!filter;
+  $('addAnswer').disabled=$('addLast').disabled=scores.length>=maxCases;
+  $('saveAnswers').disabled=!n;
+  $('answerSample').disabled=$('importButton').disabled=!!(n+incomplete);
+  $('answerGuide').textContent=(n?'Select a count to filter. ':'')+(n+incomplete?'Clear all before importing new cases. ':'')+
+    'Export includes row numbers and outcomes for all nonempty rows, without answer text.';
+}
+function changedAnswers(){
+  revision++;
+  $('importNote').textContent='';
+  filter='';
+  updateAnswers();
+}
+function appendAnswer(record=['','','']){
+  const row=document.createElement('fieldset');
+  row.innerHTML='<legend></legend><div class="caseTools"><span class="caseResult"></span><button class="plain">Remove</button></div><div class="answerGrid"></div>';
+  columns.forEach((text,i)=>{
+    const label=document.createElement('label'),box=document.createElement('textarea');
+    box.rows=1;box.spellcheck=false;box.autocomplete='off';
+    box.value=record[i];box.oninput=changedAnswers;
+    label.append(text,box);row.lastElementChild.append(label);
+  });
+  row.querySelector('button').onclick=()=>{
+    row.remove();if(!answerRows.children.length)appendAnswer();
+    changedAnswers();
+  };
+  answerRows.append(row);
+  return row;
+}
+function replaceAnswers(rows){
+  answerRows.replaceChildren();
+  for(const row of rows)appendAnswer(row);
+  changedAnswers();
+}
+function blankAnswers(){replaceAnswers([undefined,undefined])}
+$('compare').onclick=()=>{comparison.showModal();comparison.scrollTop=0};
+$('clearAnswers').onclick=blankAnswers;
+$('answerSample').onclick=()=>replaceAnswers([
+  ['NORTH','NORTH','WEST'],['WEST','SOUTH','WEST'],
+  ['EAST','NORTH','WEST'],['SOUTH','SOUTH','SOUTH']
+]);
+$('addAnswer').onclick=$('addLast').onclick=()=>{
+  if(answerRows.children.length>=maxCases)return;
+  const row=appendAnswer();changedAnswers();inputs(row)[0].focus();
+};
+$('backToScores').onclick=()=>{comparison.scrollTop=0;$('comparisonTitle').focus()};
+$('allAnswers').onclick=()=>{filter='';updateAnswers()};
+for(const button of $('outcomes').children)button.onclick=()=>{
+  filter=filter===button.dataset.kind?'':button.dataset.kind;
+  updateAnswers();
+};
+$('saveAnswers').onclick=()=>{
+  const flags={loss:'1,0,new_error',win:'0,1,fixed',miss:'0,0,still_wrong',both:'1,1,both_correct',incomplete:',,excluded'};
+  const lines=['row,full_correct,candidate_correct,outcome'];
+  scores.forEach((kind,i)=>{if(kind!=='empty')lines.push((i+1)+','+flags[kind])});
+  save('answer-comparison.csv',lines.join('\r\n')+'\r\n','text/csv;charset=utf-8');
+};
+
+// Three-column CSV with quoted newlines and doubled quotes. Validate before replacing any rows.
+function readAnswers(source){
+  const text=source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  if(text.includes('\0'))throw Error('Remove NUL characters from the CSV.');
+  const records=[];
+  let i=0;
+  while(i<text.length){
+    if(text[i]==='\n'){i++;continue}
+    const record=[];
+    const fail=()=>{throw Error('Check the three columns and quotes in CSV record '+(records.length+1)+'.')};
+    while(true){
+      if(record.length===3)fail();
+      let value='';
+      if(text[i]==='"'){
+        i++;
+        while(true){
+          const end=text.indexOf('"',i);
+          if(end<0)fail();
+          value+=text.slice(i,end);i=end+1;
+          if(text[i]!=='"')break;
+          value+='"';i++;
+        }
+        if(i<text.length&&text[i]!==','&&text[i]!=='\n')fail();
+      }else{
+        const start=i;
+        while(i<text.length&&text[i]!==','&&text[i]!=='\n'){
+          if(text[i]==='"')fail();
+          i++;
+        }
+        value=text.slice(start,i);
+      }
+      record.push(value);
+      if(text[i++]!==',')break;
+    }
+    if(record.length!==3)fail();
+    records.push(record);
+    if(records.length>maxCases+1)throw Error('Import up to 200 cases at a time.');
+  }
+  const header=records.shift();
+  if(!header||header.map(value=>value.trim().toLowerCase()).join(',')!=='expected,full,candidate')
+    throw Error('Use the CSV header expected,full,candidate in that order.');
+  if(!records.length)throw Error('Add at least one case below the CSV header.');
+  return records;
+}
+$('importButton').onclick=()=>$('importFile').click();
+$('importFile').onchange=async()=>{
+  const file=$('importFile').files[0];$('importFile').value='';
+  if(!file)return;
+  const stamp=++revision;
+  if(file.size>1048576){$('importNote').textContent='Choose a CSV file no larger than 1 MiB.';return}
+  let text;
+  try{text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}
+  catch{if(stamp===revision)$('importNote').textContent='Choose a readable UTF-8 CSV file.';return}
+  if(stamp!==revision)return;
+  try{replaceAnswers(readAnswers(text))}
+  catch(error){$('importNote').textContent=error.message}
+};
+blankAnswers();preview();choose('01');
+// Two explicit, shareable entry points. Never read answers from the URL.
+function openSection(){
+  const id=location.hash==='#compare'?'compare':location.hash==='#start'?'own':'';
+  if(id&&!document.querySelector('dialog[open]'))$(id).click();
+}
+window.addEventListener('hashchange',openSection);
+openSection();
 </script>
 </body>
 </html>

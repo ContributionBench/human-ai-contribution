@@ -1,0 +1,3 @@
+Classify a fictional event registration. Reply with exactly two lines. Line one must be the admission code (ASH, ELM or OAK). Line two must be the badge color (RED or BLUE). If a rule is absent, use ASH for admission and RED for the color.
+Admission: use ELM for a confirmed booking with fewer than 4 guests, OAK for a confirmed booking with 4 guests or more. An unconfirmed or cancelled booking always uses ASH.
+Badge color: use BLUE for a workshop and RED for a lecture, regardless of registration status.

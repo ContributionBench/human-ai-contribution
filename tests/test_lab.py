@@ -194,7 +194,7 @@ class LabTests(unittest.TestCase):
         with (
             TemporaryDirectory() as tmp,
             patch(
-                "contributionbench.optimize_cli.OpenAI",
+                "contributionbench.optimize_cli.client_for",
                 side_effect=AssertionError("Replay must stay offline"),
             ),
         ):

@@ -44,8 +44,12 @@ def validate_cases(cases: list[dict]) -> None:
         if split not in ("dev", "verify"):
             raise ValueError("Each split must be dev or verify.")
         _text(case["input"], "case input")
-        if inputs.setdefault(case["input"].strip(), split) != split:
-            raise ValueError("A case input occurs in both dev and verify.")
+        text = case["input"].strip()
+        if text in inputs:
+            if inputs[text] != split:
+                raise ValueError("A case input occurs in both dev and verify.")
+            raise ValueError("Duplicate case input. Use repeats for repeated trials.")
+        inputs[text] = split
         _check_expected(case["expected"])
         names = list(case["expected"])
         if checks is not None and names != checks:
@@ -157,11 +161,12 @@ def _interval(changes, total):
     return [draws[49] / total, draws[1949] / total]
 
 
-def _compare(cases, rows, fields, mask, cost, tolerance, *, detail=False):
+def _compare(cases, rows, fields, mask, cost, tolerance, floor, *, detail=False):
     baseline = rows["1" * len(fields)]
     dropped = [key for key, bit in zip(fields, mask, strict=True) if bit == "0"]
     regressions, failures, unstable, changes, records = [], [], [], [], []
-    before_total = total = 0
+    before_total = total = persistent_protected = 0
+    passed_checks = set()
     for case in cases:
         name, checks = case["id"], case["expected"]
         before, after = baseline[name], rows[mask][name]
@@ -179,7 +184,11 @@ def _compare(cases, rows, fields, mask, cost, tolerance, *, detail=False):
         protected = set(case["protected"])
         for i, (old, new) in enumerate(zip(before, after, strict=True), 1):
             for key, a, b in zip(checks, old, new, strict=True):
+                if detail and b:
+                    passed_checks.add(key)
                 if a == b:
+                    if detail and not b and key in protected:
+                        persistent_protected += 1
                     continue
                 event = {"check": key, "repeat": i}
                 if a and key in protected:
@@ -201,13 +210,15 @@ def _compare(cases, rows, fields, mask, cost, tolerance, *, detail=False):
             )
 
     delta = sum(changes)
+    passed = before_total + delta
+    meets_floor = passed > 0 and passed >= floor * total
     result = {
         "mask": mask,
         "drop": dropped,
         "cost": cost,
-        "score": (before_total + delta) / total,
+        "score": passed / total,
         "delta": delta / total,
-        "eligible": not failures and delta >= -tolerance * total,
+        "eligible": meets_floor and not failures and delta >= -tolerance * total,
         "regressed": regressions,
         "protected_failures": failures,
         "unstable": unstable,
@@ -215,6 +226,12 @@ def _compare(cases, rows, fields, mask, cost, tolerance, *, detail=False):
     if detail:
         result.update(
             full_score=before_total / total,
+            passed=passed,
+            full_passed=before_total,
+            total=total,
+            persistent_protected=persistent_protected,
+            zero_checks=[k for k in cases[0]["expected"] if k not in passed_checks],
+            meets_floor=meets_floor,
             case_count=len(cases),
             ci95=_interval(changes, total),
             cases=records,
@@ -230,11 +247,12 @@ def optimize(
     repeats: int = 1,
     max_masks: int = 32,
     max_drop: float = 0.0,
+    min_score: float = 0.0,
     workers: int = 1,
     costs: dict[str, int] | None = None,
     on_freeze: Callable[[str], None] | None = None,
 ) -> dict:
-    """Minimize tested cost on dev. Freeze one mask before any verify calls."""
+    """Minimize cost on dev and verify once. Require a positive score on each split."""
     if isinstance(fields, tuple):
         fields = list(fields)
     validate_schema(fields, {"score": 1})
@@ -247,7 +265,10 @@ def optimize(
         raise ValueError("workers must be an integer from 1 to 32.")
     if type(max_drop) not in (int, float) or not 0 <= max_drop <= 1:
         raise ValueError("max_drop must be a fraction in [0, 1].")
+    if type(min_score) not in (int, float) or not 0 <= min_score <= 1:
+        raise ValueError("min_score must be a fraction in [0, 1].")
     tolerance = Fraction(str(max_drop))
+    floor = Fraction(str(min_score))
     fields = fields.copy()
     masks = plan_masks(len(fields), max_masks=max_masks)
     full = masks[0]
@@ -271,7 +292,9 @@ def optimize(
         )
 
     rows = _measure(dev, masks, repeats, workers, evaluate)
-    candidates = [_compare(dev, rows, fields, m, costs[m], tolerance) for m in masks]
+    candidates = [
+        _compare(dev, rows, fields, m, costs[m], tolerance, floor) for m in masks
+    ]
     passing = [c for c in candidates if c["eligible"]]
     singles = {c["drop"][0] for c in passing if len(c["drop"]) == 1}
     interactions = [
@@ -279,22 +302,30 @@ def optimize(
         for c in candidates
         if not c["eligible"] and len(c["drop"]) > 1 and singles.issuperset(c["drop"])
     ]
+    # With no passing mask, measure only the original on verification for
+    # diagnostics. Its development failure still forces a rejected result.
     chosen = min(
-        passing, key=lambda c: (c["cost"], -c["score"], len(c["drop"]), c["mask"])
+        passing,
+        key=lambda c: (c["cost"], -c["score"], len(c["drop"]), c["mask"]),
+        default=candidates[0],
     )
     mask = chosen["mask"]
-    development = _compare(dev, rows, fields, mask, costs[mask], tolerance, detail=True)
+    development = _compare(
+        dev, rows, fields, mask, costs[mask], tolerance, floor, detail=True
+    )
 
     if on_freeze is not None:
         on_freeze(mask)
     frozen = [full] if mask == full else [full, mask]
     validation = _measure(verify, frozen, repeats, workers, evaluate)
     verification = _compare(
-        verify, validation, fields, mask, costs[mask], tolerance, detail=True
+        verify, validation, fields, mask, costs[mask], tolerance, floor, detail=True
     )
-    status = "verified" if verification["eligible"] else "rejected"
+    status = "rejected"
+    if development["eligible"] and verification["eligible"]:
+        status = "unchanged" if mask == full else "verified"
     return {
-        "status": "unchanged" if mask == full else status,
+        "status": status,
         "fields": fields,
         "mask": mask,
         "keep": [key for key, flag in zip(fields, mask, strict=True) if flag == "1"],
@@ -303,6 +334,7 @@ def optimize(
         "selected_cost": costs[mask],
         "repeats": repeats,
         "max_drop": max_drop,
+        "min_score": min_score,
         "tested": len(masks),
         "complete": len(masks) == 2 ** len(fields),
         "evaluations": repeats * (len(dev) * len(masks) + len(verify) * len(frozen)),

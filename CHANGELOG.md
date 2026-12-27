@@ -1,5 +1,16 @@
 # ContributionBench changes
 
+## 0.3.1
+
+- Reject zero passing checks on either split. Set `--min-score` to require a stronger absolute floor. Reports show counts, persistent protected failures, tests with no successes and pair coverage for partial searches.
+- Use `--require-cut` for a verified reduction. Cost previews reject both check flags. The [GitHub Action](docs/action.md) verifies a checked-in template against saved evidence offline.
+- Preserve the frozen choice, thresholds and known model settings in new traces. Reject discarded repeats, changed search budgets, duplicate inputs and conflicting replay policies. Read legacy traces and fix JSONL round trips.
+- [Compare saved answers](docs/lab.md) locally in the browser. Import a CSV, see individual losses and gains and download scores without the answer text.
+- [Import Promptfoo cases](docs/promptfoo.md) with a single input and one literal equality assertion. Connect a text predictor with `optimize_prompt`.
+- Add opt-in Anthropic and Google Gemini text adapters alongside OpenAI. The new adapters have offline protocol tests. Live provider validation is still pending.
+
+**Upgrade note.** Remove check flags from cost previews. Use `--repeats` for repeated inputs. A version 1 trace cannot supply a missing nondefault policy. Check your saved run settings before replay.
+
 ## 0.3.0
 
 - Explore [Prompt Lab](https://contributionbench.github.io/human-ai-contribution/) in a browser or download it for offline use. Toggle prompt blocks, compare four models, inspect individual failures and export CSV.
