@@ -225,3 +225,7 @@ The standard toolkit runs locally. The field audit report contains IDs and numbe
 Run `python -B -S -m unittest discover -s tests` for the toolkit tests. Node.js enables the JavaScript estimator tests. [CI](.github/workflows/tests.yml) also checks the installed package, Chromium interactions and research replay. The [native CPU tests](docs/local-models.md#run-the-optional-cpu-tests) require a local checkpoint. See [changes in 0.4.1](CHANGELOG.md). The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
 
 The toolkit code is [MIT licensed](contributionbench/LICENSE). The grant excludes data files, third-party models, and the archived research. [License scope](LICENSING.md)
+
+## Contributors
+
+[@Richardlu-321](https://github.com/Richardlu-321)
