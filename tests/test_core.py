@@ -128,7 +128,9 @@ class ScoresTests(unittest.TestCase):
                 ],
             }
             if method == "sample":
-                expected.update(samples=128, seed=42)
+                expected.update(
+                    method="exact", requested_method="sample", samples=128, seed=42
+                )
             self.assertEqual(json.loads(json.dumps(value, allow_nan=False)), expected)
 
     def test_screening_and_renormalization(self):
@@ -214,7 +216,7 @@ class AttributionTests(unittest.TestCase):
             rng = random.Random(73)
             paths = list(itertools.permutations(range(4)))
             if method == "sample":
-                paths = [list(range(4)) for _ in range(13)]
+                paths = [list(range(4)) for _ in range(5)]
                 for order in paths:
                     rng.shuffle(order)
             weights = [3, 2, 0]
@@ -239,7 +241,7 @@ class AttributionTests(unittest.TestCase):
                 losses,
                 method=method,
                 seed=73,
-                samples=13,
+                samples=5,
             )
             for row, target in zip(out["attributions"], expected, strict=True):
                 actual = [*row["units"], row["weighted"], row["pooled"]]

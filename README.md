@@ -2,15 +2,17 @@
 
 **Paste your prompt and the AI's answer to estimate how much the prompt influenced the wording.** See which passages account for the change. You can also compare two prompts against the same answer or give key passages more weight.
 
-[**Download the offline calculator**](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.2.0/ContributionBench-Calculator.html) · [How the score works](docs/calculator.md) · [Run a local model](docs/local-models.md)
+[**Download the offline calculator**](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.2.1/ContributionBench-Calculator.html) · [How the score works](docs/calculator.md) · [Run a local model](docs/local-models.md)
 
 Open the downloaded HTML in your browser, choose **Clear both**, paste the two texts and click **Measure influence**. No installation, API key or uploads. The built-in estimate uses character patterns and can miss ideas expressed in different words.
 
 ![Prompt influence calculator with two input boxes and a passage breakdown of a train notice](docs/calculator.png)
 
-**What does +57.8% mean?** In this example, the wording model's surprise at the exact output fell by 57.8% when it could use the prompt. The copied departure details account for almost the whole change. A factual error can still share most of the wording. This score cannot establish a person's share of authorship, effort or ownership.
+**What does +57.8% mean?** In this example, the wording model's surprise at the exact output fell by 57.8% when it could use the prompt. The copied departure details account for almost the whole change. Change only "platform 6" to "platform 8" in the answer and measure again. The notice gives passengers the wrong platform and still scores +54.9%. This score cannot establish a person's share of authorship, effort or ownership.
 
 Choose **Compare** on a built-in example to see actual recorded results from Qwen2.5, Qwen3 and SmolLM2. Editing either text clears the saved results. To evaluate your own texts with a language model, use the local model option below.
+
+**Try a case where the score can mislead.** The calculation example gives the correct answer, 323, to 17 × 19. The wording estimate is 0%. The three saved model scores range from −23.2% to +45.0%. To test whether a prompt improves correctness, [grade actual answers](#evaluate-a-function).
 
 ## Install the Python toolkit
 
@@ -116,12 +118,12 @@ To collect your own responses, start with `contributionbench init case.json`, ed
 - **Actual outcomes** measure the change in correctness or your own task scores. Use these when you care whether a system makes better decisions.
 - **Fixed-answer likelihood** measures how much easier a particular answer becomes to predict. H_TR weights output units by your priorities. Pooling weights them by baseline information, including zero-priority units. Neither measure estimates a person's percentage of authorship.
 
-Start with `--method loo` to remove one field at a time. Use `--method exact` to allocate interactions across fields, or `--method sample` for a reproducible approximation. Use `plan` first to check the number of evaluations. [Scoring rules and limits](docs/methods.md)
+Start with `--method loo` to remove one field at a time. Use `--method exact` to allocate interactions across fields, or `--method sample` for a reproducible approximation. Use `plan` first to check the number of evaluations. A sample covering every subset now gives an exact result at the same cost. Partial samples show standard errors for variation across field orders. [Scoring rules and limits](docs/methods.md)
 
 ## Privacy and development
 
 The standard toolkit runs locally. The field audit report contains IDs and numbers. The calculator displays your pasted text locally and offers a numeric export without the text. Prompt export writes the original text, and a callback you supply can send data elsewhere. Choose anonymous IDs if sharing a report. Keep input files and traces private.
 
-Run `python -B -S -m unittest discover -s tests` for the toolkit tests. Node.js enables the browser estimator tests. The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
+Run `python -B -S -m unittest discover -s tests` for the toolkit tests. Node.js enables the JavaScript estimator tests. [CI](.github/workflows/tests.yml) also checks the installed package, Chromium interactions and research replay. The [native CPU tests](docs/local-models.md#run-the-optional-cpu-tests) require a local checkpoint. See [changes in 0.2.1](CHANGELOG.md). The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
 
 The toolkit code is [MIT licensed](contributionbench/LICENSE). The grant excludes data files, third-party models, and the archived research. [License scope](LICENSING.md)

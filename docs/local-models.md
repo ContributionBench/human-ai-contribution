@@ -107,6 +107,21 @@ Greedy generation chooses the highest logit from the full vocabulary at each ste
 
 ## Reproducibility
 
-Tests used Q4_K_M checkpoints, Python 3.12, `llama-cpp-python` 0.3.38 and NumPy 2.3.5. The [study registry](../research/study/unit_archive.py) lists the exact revisions and checkpoint hashes. Record your checkpoint hash, template, runtime versions, hardware, context and thread count with your results. The numeric trace identifies the case and stores per-mask losses or scores. Save model settings separately.
+The `gguf` extra pins `llama-cpp-python` to 0.3.38 because the scorer accesses model internals and low-level decoding functions that can change between releases. It accepts NumPy 1.26 through 2.x. CPU tests used Python 3.12.16 and NumPy 2.3.5 with all three Q4_K_M checkpoints in the [study registry](../research/study/unit_archive.py).
 
-The [original study](../research/study/SCORING.md) shared prefixes across prompts and rounded individual token losses to eight decimal places. This scorer evaluates one prompt at a time and sums unrounded token losses. Batch layout, quantization, hardware and rounding can all affect the last digits or change close rankings. Treat small differences cautiously.
+Record the checkpoint hash, template, runtime versions, hardware, context and thread count separately. A numeric trace identifies the case and stores per-mask losses or scores. Replay it to reproduce the calculation without running the model again.
+
+Fresh inference can vary with hardware, quantized CPU kernels and batch layout. In a CPU rerun of the [eight example prompts](../contributionbench/fixtures/case.json) with two threads and a 512-token context, individual unit losses differed from the saved demos by up to 1.73 nats across the three checkpoints. Small differences can reverse close rankings.
+
+The [original study](../research/study/SCORING.md) also shared prefixes across prompts and rounded token losses to eight decimal places. This scorer evaluates one prompt at a time and sums unrounded losses.
+
+### Run the optional CPU tests
+
+After installing `.[gguf]`, run this command from a source checkout with one trusted checkpoint from the registry. The tests verify its SHA-256 before loading it and select the matching chat template. They download nothing and skip when the variable is unset.
+
+```sh
+CONTRIBUTIONBENCH_TEST_GGUF="/path/to/model.gguf" \
+    python -B -m unittest discover -s tests -p 'test_native_gguf.py' -v
+```
+
+The [integration tests](../tests/test_native_gguf.py) compare each unit's loss with the high-level `Llama.eval` API using the same runtime and checkpoint. The tolerance is 0.01 nats per unit on a 132-token case that crosses a batch boundary. The tests also check UTF-8 token alignment, context overflow, greedy generation and exact replay of the eight live example measurements. They check that including the dispatch code consistently lowers its loss, allowing individual losses to vary across machines.

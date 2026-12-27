@@ -4,7 +4,7 @@ The calculator asks a narrow question. **How much easier is this exact answer to
 
 ## Start with two texts
 
-1. [Download the calculator](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.2.0/ContributionBench-Calculator.html) and open it locally in a browser with JavaScript enabled. Or run `python -m contributionbench calculator` in a checkout.
+1. [Download the calculator](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.2.1/ContributionBench-Calculator.html) and open it locally in a browser with JavaScript enabled. Or run `python -m contributionbench calculator` in a checkout.
 2. Choose **Clear both**. Paste the prompt and AI output. If the prompt contains source material, leave it in place to measure its effect.
 3. Select **Measure influence**. The bars show how much surprise remains under each condition. Lower loss means the answer was easier to predict.
 4. Use **Set priorities** to see how much the result depends on including copied facts, boilerplate or other passages. **Save scores** exports numeric JSON without the pasted text.
@@ -82,7 +82,11 @@ For a custom model, supply a callable `scorer(prompt, units)` returning one summ
 
 A passage with baseline loss b and prompt loss c contributes `(b - c) / B` to the whole score. Multiply by 100 for percentage points. The contributions sum to the whole score before rounding. Sentence and line boundaries are approximate. Long answers are grouped into at most 64 passages. A token crossing a boundary belongs to the passage containing its last byte. If that leaves a passage empty, adjacent passages are merged.
 
+Periods in "Dr. Lee", "U.S. President", "e.g. a sample" and "Jan. 12" usually stay inside a passage. A line break after an abbreviation still starts a new passage. Ambiguous cases such as "She returned to the U.S. Markets closed early." may join two sentences. Check the displayed boundaries before weighting. Use [explicit output units](inputs.md) when you need a specific split.
+
 **Set priorities** computes a separate H_TR score. The calculator averages the individual passage gains `(b - c) / b` with weights 0, 1 or 3. It applies the [same coverage rule](methods.md#choose-a-measurement) as the toolkit. A passage's influence on later text remains in the model context even if its weight is zero. Changing weights changes the question. Choose weights before comparing prompts if you want a consistent evaluation.
+
+Keep the output fixed and edit the prompt, comparison or evaluator to reuse priorities. The calculator checks each passage in order. Editing the output or receiving a different split resets the choices and displays a notice. **Clear both** and reloading the page clear the choices too. **Save scores** includes the weights, coverage and H_TR when priorities are active. Keep your own private copy of the text and evaluator settings for a repeat run.
 
 ## Reproduce the built-in examples
 

@@ -267,7 +267,10 @@ const methods = {
 };
 const [method, description] = methods[data.method];
 const metadata = [method, data.evaluations.toLocaleString("en-US") + " evaluations"];
-if (data.method === "sample") {
+if (data.requested_method === "sample") {
+  metadata.push("Sample plan covered all combinations");
+}
+if (data.method === "sample" || data.requested_method === "sample") {
   if (data.samples != null) metadata.push(data.samples + " permutations");
   // Display the original integer, including seeds beyond JS safe precision.
   const seed = byId("data").textContent.match(/"seed":(-?\d+)\b/);
@@ -282,7 +285,17 @@ show("control", control + " gain");
 show("controlCol", control);
 show("original", signed(data.weighted));
 show("pooled", signed(data.pooled));
-show("explanation", description);
+const hasErrors = data.method === "sample" && fields.every(f => f.permutation_se);
+show("explanation", description + (hasErrors
+  ? " SE describes order sampling with model responses held fixed. It applies to the original and control columns only. At least two sampled orders are required."
+  : ""));
+function originalScore(row, value, error) {
+  const cell = score(row, value);
+  if (!hasErrors) return;
+  const display = error == null ? "N/A" : signed(error).replace(/^\+/, "");
+  add(cell, "br");
+  add(cell, "small", "SE " + display);
+}
 show("rules", loss
   ? "For each output unit, gain equals 1 − (loss with all fields supplied / loss with all fields hidden). The pooled score uses that same formula on the sums of losses, including every unit regardless of weight."
   : "For each output unit, gain equals the task score with all fields supplied minus its score with all fields hidden. Scores range from 0 to 1. The uniform gain averages the differences across every unit regardless of weight.");
@@ -456,8 +469,8 @@ function refresh() {
       bar.style.width = Math.abs(value) / limit * 50 + "%";
     }
     score(row, value, true);
-    score(row, f.weighted);
-    score(row, f.pooled);
+    originalScore(row, f.weighted, f.permutation_se?.weighted);
+    originalScore(row, f.pooled, f.permutation_se?.pooled);
     byId("cells").appendChild(matrix[i]);
   });
 }

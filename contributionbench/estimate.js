@@ -12,6 +12,14 @@
   const EPSILON = 1e-8;
   // Match the whitespace recognized by the Python passage splitter.
   const NONBLANK = /[^\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/u;
+  // Keep these English period heuristics in sync with pair.py.
+  const PREFIXES = new Set("mr mrs ms dr prof rev st e.g i.e vs cf fig figs eq".split(" "));
+  const ABBREVIATIONS = new Set("etc jr sr inc ltd co a.m p.m approx".split(" "));
+  const NUMBER_PREFIXES = new Set(
+    "no nos p pp vol jan feb mar apr jun jul aug sep sept oct nov dec".split(" ")
+  );
+  const INITIALS = /^(?:[A-Z]\.)*[A-Z]$/u;
+  const SENTENCE_START = /^(?:["'“‘「『]|(?:A|An|The|This|That|These|Those|I|It|He|She|We|They|You|But|And|Then|Next|However)\b(?!\.))/u;
 
   function check(value, name) {
     if (typeof value !== "string") throw new TypeError(name + " must be a string.");
@@ -32,12 +40,25 @@
     }
   }
 
+  function internalPeriod(output, match, end) {
+    if (match[0] === ".") return true; // Decimals, domains and other unspaced text.
+    if (/[\r\n\v\f\x85\u2028\u2029]/u.test(match[0])) return false;
+    let start = match.index;
+    while (start && /[\w.]/u.test(output[start - 1])) start--;
+    const word = output.slice(start, match.index);
+    const lower = word.toLowerCase();
+    if (PREFIXES.has(lower)) return true;
+    if (ABBREVIATIONS.has(lower)) return /[a-z0-9]/u.test(output[end]);
+    if (INITIALS.test(word)) return !SENTENCE_START.test(output.slice(end));
+    return NUMBER_PREFIXES.has(lower) && /[0-9]/u.test(output[end]);
+  }
+
   function split(output) {
-    const boundary = /(?:[.!?。！？…]+["')\]}\u2019\u201d」』】》）]*|[\r\n\v\f\x85\u2028\u2029])[\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*/gu;
+    const boundary = /([.!?。！？…]+["')\]}\u2019\u201d」』】》）]*|[\r\n\v\f\x85\u2028\u2029])[\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*/gu;
     const cuts = [0];
     for (const match of output.matchAll(boundary)) {
       const end = match.index + match[0].length;
-      if (match[0] === "." && end < output.length) continue;
+      if (match[1] === "." && end < output.length && internalPeriod(output, match, end)) continue;
       if (NONBLANK.test(output.slice(cuts[cuts.length - 1], end))) cuts.push(end);
     }
     if (cuts[cuts.length - 1] < output.length) cuts.push(output.length);

@@ -82,7 +82,7 @@ Reusing the same observations for selection and evaluation can exaggerate gains.
 
 ### Reproduce the gate example
 
-[lookup.json](../examples/lookup.json) asks for the gate of train F5. [gates.json](../examples/gates.json) records exact-match scores from one greedy generation per mask on SmolLM2-360M-Instruct Q4_K_M. The fixed key stays 17 for all four prompts, so the two masks that omit the timetable measure guesses against that same target. All four responses were one line and stopped before the token cap. Only the prompt with the timetable alone received credit. With the local inference extra installed, run this with your checkpoint.
+[lookup.json](../examples/lookup.json) asks for the gate of train F5. [gates.json](../examples/gates.json) records exact-match scores from one greedy generation per mask on SmolLM2-360M-Instruct Q4_K_M. The fixed key stays 17 for all four prompts, so the two masks that omit the timetable measure guesses against that same target. A reply of 0 when the gate is absent follows the fallback instruction but earns no retrieval credit. To measure instruction following, provide a separate score with a mask-specific answer key. All four responses were one line and stopped before the token cap. Only the prompt with the timetable alone received credit. With the local inference extra installed, run this with your checkpoint.
 
 ```sh
 contributionbench run examples/lookup.json --model /path/to/model.gguf --template chatml --context 512 --threads 2 --generate --max-tokens 24 --method exact --trace fresh.trace.json

@@ -53,7 +53,19 @@ The result records the original `baseline` and `full` vectors. Its `gains`, `wei
 
 The baseline stays fixed when taking differences. Leave-one-out effects can double count shared benefits or miss interchangeable fields. For either Shapley method, the effects sum to the full gain up to rounding wherever all values are available. Each sampled order begins with no fields and ends with all fields. Repeated steps retain their frequency even though the engine reuses evaluations.
 
-Sampling uses 128 permutations and seed 42 by default. The seed controls field order only. For noisy models, repeat evaluations outside the engine, average the per-unit measurements for each mask and check robustness across runs. Record the evaluator, decoding settings, field order, weights and sampled seed. These effects depend on the reference and measurement. They cannot establish a person's share of authorship.
+### How much does sampling matter?
+
+Sampling defaults to 128 orders and seed 42. When the sampled plan covers **every subset**, the engine uses exact Shapley weights on those same observations. The callback order and number of calls stay unchanged. The result records `method="exact"`, `requested_method="sample"`, `samples` and `seed`. This removes order sampling error. A single observation of a stochastic model can still be noisy.
+
+With partial coverage, each field has a `permutation_se` object with `weighted` and `pooled` standard errors. For each order, take the score after adding the field minus the score just before it. The standard error is the sample standard deviation of those differences divided by the square root of the number of orders. The engine aggregates units before taking differences so the calculation accounts for their covariance. A missing score or fewer than two orders gives `null`. The report shows these errors for the original priorities and control only.
+
+An observed SE of zero means the sampled differences were identical. Unseen orders can still differ. These errors describe order sampling with the model responses held fixed. They exclude variation across generations, prompts, models and grading rules. For stochastic systems, repeat the entire comparison with independent generations. Report that variation separately and record the evaluator, decoding settings, field order, weights and seed.
+
+### Check whether the field boundaries matter
+
+Suppose a decision succeeds only when **all three** fields A, B and C appear. Each is equally likely to be added last, so each receives 1/3 of the exact gain. Group A and B into a single field and the two remaining players, AB and C, now receive 1/2 each. The prompt text can stay identical while the allocation changes.
+
+Choose the smallest meaningful edits before looking at the rankings. If a conclusion matters, repeat the audit with another plausible grouping and reference prompt. Report any ranking reversals. These effects cannot establish a person's share of authorship.
 
 ## Check costs before running
 

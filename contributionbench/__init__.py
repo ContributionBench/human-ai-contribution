@@ -6,4 +6,4 @@ from .pair import influence
 from .select import select_prompt
 
 __all__ = ["Case", "analyze", "audit", "influence", "plan", "replay", "select_prompt"]
-__version__ = "0.2.0"
+__version__ = "0.2.1"

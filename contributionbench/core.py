@@ -148,7 +148,7 @@ def _float_or_none(number):
     return value if value else 0.0
 
 
-def _summarize(delta, baseline, weights, loss):
+def _components(delta, baseline, weights, loss):
     """Normalize signed changes with one fixed baseline and support."""
     if loss:
         gains = [d / b if b > _EPSILON else None for d, b in zip(delta, baseline)]
@@ -163,12 +163,39 @@ def _summarize(delta, baseline, weights, loss):
     weighted = None
     if coverage >= _MIN_COVERAGE:
         weighted = sum(w * g for w, g in kept) / retained
+    return gains, weighted, pooled, coverage
+
+
+def _summarize(delta, baseline, weights, loss):
+    gains, weighted, pooled, coverage = _components(delta, baseline, weights, loss)
     return {
         "gains": list(map(_float_or_none, gains)),
         "weighted": _float_or_none(weighted),
         "pooled": _float_or_none(pooled),
         "coverage": float(coverage),
     }
+
+
+def _permutation_se(n, i, counts, scores, samples):
+    """Standard errors over iid random orders, conditional on the fixed mask table."""
+    bit = 1 << (n - i - 1)
+    errors = {}
+    for col, label in enumerate(("weighted", "pooled")):
+        if samples < 2 or scores[0][col] is None:
+            errors[label] = None
+            continue
+        # Welford's recurrence with predecessor multiplicities. Aggregate the
+        # output units *before* taking variance so their covariance is retained.
+        k = 0
+        mean = ss = Decimal(0)
+        for before, count in counts[i].items():
+            x = scores[before | bit][col] - scores[before][col]
+            diff = x - mean
+            ss += diff * diff * k * count / (k + count)
+            k += count
+            mean += diff * count / k
+        errors[label] = _float_or_none((ss / (k * (k - 1))).sqrt())
+    return errors
 
 
 def analyze(
@@ -223,6 +250,11 @@ def analyze(
     }
     if method == "sample":
         result.update(samples=samples, seed=seed)
+        # A complete sampled plan already paid for every coalition. Recover
+        # exact Shapley values from it while keeping the callback order intact.
+        if len(rows) == 1 << n:
+            method = "exact"
+            result.update(method=method, requested_method="sample")
 
     # Decimal intermediates avoid overflow in sums and products of finite floats.
     # Normalization is linear because the baseline and the retained set are fixed.
@@ -232,6 +264,11 @@ def analyze(
     with localcontext(Context(prec=660)):
         change = [sign * (y - x) for x, y in zip(baseline, full)]
         result.update(_summarize(change, baseline, weights, loss))
+        if method == "sample":
+            scores = {}
+            for mask, row in rows.items():
+                diff = [sign * (y - x) for x, y in zip(baseline, row)]
+                scores[mask] = _components(diff, baseline, weights, loss)[1:3]
         for i, field in enumerate(names):
             totals = [Decimal(0)] * m
             paths = 0
@@ -241,12 +278,13 @@ def analyze(
                     totals[j] += count * (after[j] - before[j])
             delta = [sign * t / paths for t in totals]
             score = _summarize(delta, baseline, weights, loss)
-            result["attributions"].append(
-                {
-                    "field": field,
-                    "weighted": score["weighted"],
-                    "pooled": score["pooled"],
-                    "units": score["gains"],
-                }
-            )
+            row = {
+                "field": field,
+                "weighted": score["weighted"],
+                "pooled": score["pooled"],
+                "units": score["gains"],
+            }
+            if method == "sample":
+                row["permutation_se"] = _permutation_se(n, i, counts, scores, samples)
+            result["attributions"].append(row)
     return result

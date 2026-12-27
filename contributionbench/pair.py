@@ -7,6 +7,7 @@ import re
 from collections.abc import Sequence
 from inspect import getattr_static
 from itertools import pairwise
+from string import ascii_letters, ascii_lowercase, digits
 
 from .core import validate_value
 
@@ -16,7 +17,22 @@ _EPSILON = 1e-8
 
 # Preserve closers and whitespace after each sentence, including CRLF pairs.
 _BOUNDARY = re.compile(
-    r"""(?:[.!?。！？…]+["')\]}\u2019\u201d」』】》）]*|[\r\n\v\f\x85\u2028\u2029])\s*"""
+    r"""([.!?。！？…]+["')\]}\u2019\u201d」』】》）]*|[\r\n\v\f\x85\u2028\u2029])\s*"""
+)
+_LINE_BREAK = re.compile(r"[\r\n\v\f\x85\u2028\u2029]")
+
+# English period heuristics, mirrored in estimate.js. A title can precede a
+# capitalized name, while "etc." or "p.m." often ends a sentence there.
+_PREFIXES = frozenset("mr mrs ms dr prof rev st e.g i.e vs cf fig figs eq".split())
+_ABBREVIATIONS = frozenset("etc jr sr inc ltd co a.m p.m approx".split())
+_NUMBER_PREFIXES = frozenset(
+    "no nos p pp vol jan feb mar apr jun jul aug sep sept oct nov dec".split()
+)
+_WORD_CHARS = ascii_letters + digits + "_."
+_INITIALS = re.compile(r"(?:[A-Z]\.)*[A-Z]")
+_SENTENCE_START = re.compile(
+    r"""["'“‘「『]|(?:A|An|The|This|That|These|Those|I|It|He|She|We|They|You|But|And|Then|Next|However)\b(?!\.)""",
+    re.ASCII,
 )
 
 
@@ -33,14 +49,36 @@ def _check_text(text, name):
         raise ValueError(f"{name} contains invalid Unicode.") from None
 
 
+def _internal_period(output, match):
+    """Check a single period with more text following it."""
+    if match[0] == ".":
+        return True  # Within a decimal, domain or other unspaced text.
+    if _LINE_BREAK.search(match[0]):
+        return False
+    # Scan just the preceding token, never across a previous space.
+    start = match.start()
+    while start and output[start - 1] in _WORD_CHARS:
+        start -= 1
+    word = output[start : match.start()]
+    lower = word.lower()
+    if lower in _PREFIXES:
+        return True
+    end = match.end()
+    if lower in _ABBREVIATIONS:
+        return output[end] in ascii_lowercase + digits
+    # Keep "U.S. President" and "J. A. Lee" together, but split "U.S. They".
+    if _INITIALS.fullmatch(word):
+        return not _SENTENCE_START.match(output, end)
+    return lower in _NUMBER_PREFIXES and output[end] in digits
+
+
 def _passages(output):
     """Keep every character, combining neighboring sentences in long outputs."""
     parts = []
     start = 0
     for match in _BOUNDARY.finditer(output):
         end = match.end()
-        # Ignore periods inside decimal numbers, domains and abbreviations.
-        if match[0] == "." and end < len(output):
+        if match[1] == "." and end < len(output) and _internal_period(output, match):
             continue
         if output[start:end].strip():
             parts.append(output[start:end])

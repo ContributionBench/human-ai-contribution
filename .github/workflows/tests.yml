@@ -1,0 +1,82 @@
+name: Tests
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Standard library and Node tests
+        run: python -B -S -m unittest discover -s tests
+      - name: Reproduce research checks
+        if: matrix.python == '3.12'
+        run: python -B -S research/check.py
+      - name: Build the wheel from the source distribution and test the installed CLI
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install "setuptools>=77.0.3" wheel
+          work=$(mktemp -d)
+          cp -R . "$work/source"
+          cd "$work/source"
+          python -c 'from setuptools.build_meta import build_sdist; build_sdist("../dist")'
+          cd "$work"
+          python -m pip wheel --no-index --no-deps --no-build-isolation -w dist dist/*.tar.gz
+          python -m venv smoke
+          smoke/bin/python -m pip install --no-index --no-deps dist/*.whl
+          smoke/bin/python -I - <<'PY'
+          from importlib.metadata import distribution
+          from pathlib import Path
+          import contributionbench
+
+          installed = distribution("contributionbench")
+          assert installed.version == contributionbench.__version__
+          for name in ("LICENSING.md", "contributionbench/LICENSE"):
+              assert installed.read_text("licenses/" + name) == Path("source", name).read_text(), name
+          PY
+          smoke/bin/contributionbench --version
+          smoke/bin/contributionbench calculator --html calculator.html
+          grep -q 'globalThis.estimateInfluence' calculator.html
+          smoke/bin/contributionbench demo --json demo.json
+          test -s demo.json
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run calculator tests and reject missing or skipped tests
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/browser.log"
+          python -m unittest discover -s tests -p 'test_priorities.py' -v 2>&1 | tee "$log"
+          grep -Eq '^Ran [1-9][0-9]* tests? in ' "$log"
+          grep -Fxq OK "$log"

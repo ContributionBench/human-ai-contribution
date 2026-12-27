@@ -53,6 +53,46 @@ class PairTests(unittest.TestCase):
         self.assertEqual([row["text"] for row in result["passages"]], parts)
         self.assertEqual(result["score"], 0)
 
+    def test_periods_inside_and_after_abbreviations(self):
+        for parts in [
+            ["The U.S. President spoke. ", "Markets closed early."],
+            ["Use this, e.g. this example. ", "Keep it brief, i.e. one line."],
+            ["Dr. Lee met Prof. J. K. Bell. ", "Ms. Li joined them."],
+            ["On Jan. 12, J. A. Bell read p. 4. ", "I. Lee read pp. 5-6."],
+            ["See Fig. 3 in vol. 2. ", "No. 5 refers to example.org."],
+            ["We flew to the U.S. ", "They stayed in the U.K. ", "It rained."],
+            ["We met at 7 p.m. sharp. ", "We left at 9 p.m. ", "Dinner was over."],
+            ["Bring paper, pens, etc. ", "Leave early."],
+            ["No. ", "This is plan A. ", "The next option is plan B."],
+            ["“Dr. Lee is in the U.S.” ", "现在呢？", "No... ", "Next!"],
+            ["Dr. \r\n\n ", "Lee\n", "e.g.\u2028", "this example."],
+        ]:
+            output = "".join(parts)
+            with self.subTest(output=output):
+                result = influence("test", output, _lengths)
+                self.assertEqual([p["text"] for p in result["passages"]], parts)
+
+    def test_regrouping_preserves_fixed_answer_token_losses(self):
+        pieces = [b"The U.S. ", b"President spoke. ", b"Dr. ", b"Lee replied."]
+        output = b"".join(pieces).decode()
+
+        def scorer(prompt, units):
+            self.assertEqual("".join(units), output)
+            owners, counts, _ = _align(units, pieces)
+            scorer.unit_token_counts = counts
+            losses = [0] * len(units)
+            per_token = [1, 2, 5, 3] if prompt else [3, 4, 2, 1]
+            for index, loss in zip(owners, per_token, strict=True):
+                losses[index] += loss
+            return losses
+
+        result = influence("test", output, scorer)
+        self.assertEqual([p["tokens"] for p in result["passages"]], [2, 2])
+        self.assertEqual(result["baseline_nats"], 10)
+        self.assertEqual(result["prompt_nats"], 11)
+        self.assertAlmostEqual(result["score"], -0.1)
+        self.assertAlmostEqual(sum(p["impact"] for p in result["passages"]), -0.1)
+
     def test_dense_text_and_maximum_unicode_length(self):
         output = "🤔！" * (MAX_CHARS // 2)
         rows = influence("中" * MAX_CHARS, output, _lengths)["passages"]
@@ -64,12 +104,14 @@ class PairTests(unittest.TestCase):
         def scorer(prompt, units):
             # The first token ends in the second sentence, leaving the first
             # sentence without a token. The third sentence stays separate.
-            _, counts, _ = _align(units, [b"A. B. ", b"C."])
+            _, counts, _ = _align(units, [b"One. Two. ", b"Three."])
             scorer.unit_token_counts = counts
             return [2, 4] if prompt == "" else [1, 2]
 
-        result = influence("x", "A. B. C.", scorer)
-        self.assertEqual([p["text"] for p in result["passages"]], ["A. B. ", "C."])
+        result = influence("x", "One. Two. Three.", scorer)
+        self.assertEqual(
+            [p["text"] for p in result["passages"]], ["One. Two. ", "Three."]
+        )
         self.assertEqual([p["tokens"] for p in result["passages"]], [1, 1])
         self.assertEqual(result["tokens"], 2)
         self.assertEqual(result["score"], 0.5)

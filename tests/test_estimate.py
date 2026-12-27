@@ -8,6 +8,8 @@ import unittest
 from itertools import pairwise
 from pathlib import Path
 
+from contributionbench.pair import _passages
+
 NODE = shutil.which("node")
 SCRIPT = Path(__file__).resolve().parents[1] / "contributionbench" / "estimate.js"
 DRIVER = r"""
@@ -59,6 +61,11 @@ class EstimateTests(unittest.TestCase):
             ("甲方每天送两次。", "每天送两次。\n甲方三次。", "乙方每月送一次。"),
             ("🙂abc🙂", "🙂🙂. abc! 🙂", "🙂a🙂"),
             ("aaaaabaaaaaa", "aaaaaa? aaaaaaaa. aaa", ""),
+            (
+                "The U.S. President met Dr. Lee.",
+                "The U.S. President met Dr. Lee. Use this, e.g. this example.",
+                "Use an example.",
+            ),
         ]
         for (prompt, output, baseline), actual in zip(
             pairs, evaluate(*pairs), strict=True
@@ -134,6 +141,11 @@ class EstimateTests(unittest.TestCase):
         by_name = {e["name"]: r for e, r in zip(examples, results, strict=True)}
         train = by_name["Train notice"]
         self.assertGreater(train["passages"][0]["score"], 0.8)
+        notice = next(e for e in examples if e["name"] == "Train notice")
+        wrong = notice["output"].replace("platform 6", "platform 8")
+        changed = evaluate([notice["prompt"], wrong])[0]
+        self.assertEqual(f"{train['score']:+.1%}", "+57.8%")
+        self.assertEqual(f"{changed['score']:+.1%}", "+54.9%")
         self.assertEqual(by_name["Calculation"]["score"], 0)
         self.assertGreater(by_name["Revised brief"]["score"], 0)
         self.assertGreater(by_name["中文示例"]["score"], 0)
@@ -178,8 +190,7 @@ class EstimateTests(unittest.TestCase):
         expected = [
             "\n  价格 3.14。\r\n",
             "“是！？” ",
-            "e.g. ",
-            "next...\t",
+            "e.g. next...\t",
             "🙂\n",
             "最后",
         ]
@@ -190,6 +201,27 @@ class EstimateTests(unittest.TestCase):
         grouped = ["".join(many[i:j]) for i, j in pairwise(cuts)]
         self.assertEqual([p["text"] for p in b["passages"]], grouped)
         self.assertAlmostEqual(sum(p["impact"] for p in b["passages"]), b["score"])
+
+    def test_python_and_browser_passage_parity(self):
+        outputs = [
+            "The U.S. President spoke. Markets closed early.",
+            "Use this, e.g. this example. Use one line, i.e. keep it short.",
+            "Dr. Lee met Prof. J. K. Bell at 4 p.m. sharp. They left at 5 p.m. It rained.",
+            "On Jan. 12, J. A. Bell read p. 4. I. Lee read pp. 5-6.",
+            "Visit the U.S. Then go to the U.K. Next, see Fig. 3 in vol. 2.",
+            "🙂 Mr.\u00a0Lee read v2.1 at example.org. Prices fell 3.14%.\r\n",
+            "“她说，‘好！’”\t“Dr. 李说好了。” 结束……\n\nLast line.",
+            "etc. More? “U.S.” Yes! See No. 2... Done.",
+            "".join("Dr." + br + "Lee. " for br in "\r\n\v\f\x85\u2028\u2029"),
+            "Dr. Lee visited the U.S. They returned.\n" * 70,
+        ]
+        results = evaluate(*[("test", output) for output in outputs])
+        for output, result in zip(outputs, results, strict=True):
+            with self.subTest(output=output):
+                parts = [p["text"] for p in result["passages"]]
+                self.assertEqual(parts, _passages(output))
+                self.assertEqual("".join(parts), output)
+                self.assertLessEqual(len(parts), 64)
 
     def test_invalid_inputs_and_codepoint_limits(self):
         over = "😀" * 20_001

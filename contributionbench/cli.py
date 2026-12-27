@@ -37,7 +37,10 @@ def _strategy(parser, default):
         help="Remove one field at a time, exact Shapley, or sampled Shapley.",
     )
     parser.add_argument(
-        "--samples", type=int, default=128, help="Permutations for sample."
+        "--samples",
+        type=int,
+        default=128,
+        help="Random orders to sample. Complete coverage uses exact Shapley.",
     )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
@@ -148,8 +151,12 @@ def _records(path):
 
 
 def _summary(result):
-    def fmt(x):
-        return "n/a" if x is None else f"{x:+.4f}"
+    def fmt(x, *, error=False):
+        if x is None:
+            return "n/a"
+        if error:
+            return f"{x:.2e}" if 0 < x < 0.00005 else f"{x:.4f}"
+        return f"{x:+.4f}"
 
     title, control = (
         ("H_TR", "Pooled") if result["mode"] == "loss" else ("Weighted", "Uniform")
@@ -162,10 +169,24 @@ def _summary(result):
         f"{result['mode']} / {result['method']}  ·  {result['evaluations']} evaluations"
         f"  ·  {display} weight coverage"
     )
-    print(f"{'Field':<{width}} {title:>12} {control:>12}")
+    if result.get("requested_method") == "sample":
+        print(
+            "All combinations measured. Using exact Shapley without extra evaluations."
+        )
+    sampled = result["method"] == "sample"
+    suffix = f" {'Weighted SE':>12} {'Control SE':>12}" if sampled else ""
+    print(f"{'Field':<{width}} {title:>12} {control:>12}" + suffix)
     for row in sorted(rows, key=lambda r: -abs(r["weighted"] or 0)):
+        if sampled:
+            se = row["permutation_se"]
+            suffix = f" {fmt(se['weighted'], error=True):>12} {fmt(se['pooled'], error=True):>12}"
         print(
             f"{row['field']:<{width}} {fmt(row['weighted']):>12} {fmt(row['pooled']):>12}"
+            + suffix
+        )
+    if sampled:
+        print(
+            "SE measures order sampling only, holding observed model responses fixed."
         )
     print(
         f"{'Full gain':<{width}} {fmt(result['weighted']):>12} {fmt(result['pooled']):>12}"

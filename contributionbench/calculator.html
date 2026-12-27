@@ -50,6 +50,7 @@ summary span{font-size:13px;color:var(--dim);font-weight:400;margin-left:5px}det
 .track div{height:100%;background:#879b9f;border-radius:4px}
 #conditioned{background:#13947c}
 .callout{background:#eff6f4;color:#315952;font-size:13px;padding:10px 13px;border-radius:9px}
+#priorityNotice{margin-bottom:14px}
 .block{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
 #passages{list-style:none;padding:0;margin:10px 0}.passage{display:grid;grid-template-columns:1fr auto;gap:13px;padding:9px 0;align-items:baseline;font-size:14px}.passage+.passage{border-top:1px solid #ebf0ef}
 .passage span{overflow-wrap:anywhere;white-space:pre-wrap;padding-left:10px;border-left:3px solid #bbccca}
@@ -102,6 +103,7 @@ textarea{font-size:16px;line-height:1.45}#engine{max-width:100%}.passage{gap:8px
 <p class="note" id="modelNote"></p>
 </section>
 <section class="panel" aria-label="Influence results" tabindex="-1" id="panel">
+<p class="callout" id="priorityNotice" role="status" hidden></p>
 <div id="blank"><strong id="waiting">Ready to measure</strong><p id="hint">Paste both texts and choose Measure influence.</p></div>
 <div id="result" hidden>
 <div class="row"><h2 id="headline">Estimated influence</h2><button id="download" title="Numeric JSON without the input text">Save scores ↓</button></div>
@@ -111,13 +113,13 @@ textarea{font-size:16px;line-height:1.45}#engine{max-width:100%}.passage{gap:8px
 <div class="measure"><span id="reference">Without prompt</span><div class="track"><div id="unconditional"></div></div><b id="bLoss"></b></div>
 <div class="measure"><span>With prompt</span><div class="track"><div id="conditioned"></div></div><b id="cLoss"></b></div>
 </div>
-<div class="callout" id="reading"></div>
+<div class="callout" id="reading"><strong>Similar wording can score highly even when the facts are wrong.</strong> <span id="readingDetails"></span></div>
 <div id="watch" hidden><label for="replay">Compare</label><select id="replay"></select></div>
 <div class="block">
 <div class="row"><h3>Which passages changed most?</h3><button id="weights" aria-pressed="false">Set priorities</button></div>
 <p class="note" id="units">Each value adds to the total in percentage points.</p>
 <ol id="passages"></ol>
-<div id="weighted" hidden><h3>Priority score · H_TR</h3><strong id="focus"></strong></div>
+<div id="weighted" hidden><h3>Priority score · H_TR</h3><strong id="focus" aria-live="polite"></strong></div>
 <p class="tip" id="tips"></p></div>
 </div>
 </section></div>
@@ -133,7 +135,8 @@ textarea{font-size:16px;line-height:1.45}#engine{max-width:100%}.passage{gap:8px
 <p>The examples include saved scores from three local language models. They apply only to the exact example texts. For your own language model comparison, run the toolkit with a trusted local model.</p>
 <p><code>contributionbench calculator --model model.gguf</code></p>
 <h3>Give important passages more weight</h3>
-<p>Each passage adds a signed number of percentage points to the overall score. Set priorities to see H_TR, a separate weighted average of passage scores. Earlier passages remain in context even when ignored.</p>
+<p>Each passage adds a signed number of percentage points to the overall score. H_TR averages passage scores using the weights you choose. Ignored passages stay in context.</p>
+<p>To compare prompts or evaluators, keep the output fixed. This page reuses your priorities only when every passage matches exactly. Changing the output or its passage boundaries resets them. Clear both also clears priorities.</p>
 <p>The calculator cannot test correctness, prove the prompt caused the output, or divide credit between a human and AI. Check a range of examples before drawing conclusions.</p>
 </dialog>
 <script>
@@ -155,7 +158,17 @@ const signed=(n,suffix="%")=>{
 };
 const color=n=>n>0?"plus":n<0?"minus":"";
 const match=()=>examples.find(x=>fields.every(k=>(x[k]||"")===el(k).value));
-let result=null,method="",priorities=[],editing=false,revision=0,pending=false, controller=null;
+let result=null,method="",revision=0,pending=false,controller=null;
+// Keep the ordered passage strings and choices only for the current output.
+let passageTexts=[],priorities=[],editing=false;
+const hasPriorities=()=>editing || priorities.some(n=>n!==1);
+function setPriorityNotice(message){
+  set("priorityNotice",message);show("priorityNotice",!!message);
+}
+function forgetPriorities(reason=""){
+  setPriorityNotice(hasPriorities()?reason:"");
+  passageTexts=[];priorities=[];editing=false;
+}
 const needsBase=()=>live && template==="plain" && el("engine").value==="model";
 function refreshInputs(){
   for (const [field,label] of [["prompt","pCount"],["output","oCount"]]){
@@ -177,12 +190,21 @@ function refreshInputs(){
 function reset(){
   if(controller)controller.abort();
   controller=null;pending=false;el("go").disabled=false;
-  revision++;result=null;method="";editing=false;priorities=[];
+  if(result)setPriorityNotice("");
+  if(passageTexts.length && passageTexts.join("")!==el("output").value)
+    forgetPriorities("Priorities reset because the AI output changed. Each new passage starts at Normal.");
+  revision++;result=null;method="";
   show("status",false);show("result",false);show("blank",true);
+  show("watch",false);show("weighted",false);
+  for(const id of ["status","score","focus","bLoss","cLoss","explanation","readingDetails","tips","headline","reference","units"])set(id,"");
+  for(const id of ["unconditional","conditioned"])el(id).removeAttribute("style");
+  set("weights","Set priorities");
+  el("weights").setAttribute("aria-pressed","false");
   el("passages").replaceChildren();
   el("replay").replaceChildren();
   set("waiting","Ready to measure");
-  set("hint","Paste both texts and choose Measure influence.");
+  set("hint",hasPriorities()?"Measure again to reuse your priorities if the passages still match.":
+      "Paste both texts and choose Measure influence.");
   refreshInputs();
 }
 function reportError(msg){set("status",msg);show("status",true)}
@@ -196,20 +218,25 @@ function computePriority(){
   return {weighted,coverage:total?valid/total:0,total};
 }
 function priority(){
+  if(!hasPriorities()){
+    set("focus","");
+    set("tips","Set priorities to give key passages more weight. Ignored text stays in context.");
+    return;
+  }
   const {weighted,coverage,total}=computePriority();
   set("focus",signed(weighted));el("focus").className=color(weighted);
-  set("tips",!editing?"Select priorities to give key passages more weight. Ignored text stays in context.":
-      !total?"Choose at least one passage to include.":
+  set("tips",!total?"Choose at least one passage to include.":
       weighted===null?"Less than 99% of the selected weight has usable baseline loss.":
-      "Weighted average of passage scores. The whole-output score above stays fixed."+
+      "H_TR averages passage scores using your chosen weights. The whole-output score stays fixed."+
         (coverage<1?" Weight coverage "+(100*coverage).toFixed(2)+"%.":""));
 }
 function breakdown(){
   show("weights",result.passages.length>1);
   set("weights",editing?"Show impact":"Set priorities");
   el("weights").setAttribute("aria-pressed",String(editing));
-  show("weighted",editing);
-  set("units",editing?"Each percentage measures the change within that passage.":"Signed effects add to the total in percentage points, before rounding.");
+  show("weighted",hasPriorities());
+  set("units",editing?"Each percentage measures the change within one passage. Priorities carry over when all passages match exactly.":
+      "Signed effects add to the total in percentage points, before rounding.");
   const list=el("passages");list.replaceChildren();
   result.passages.forEach((p,i)=>{
     const li=document.createElement("li"),text=document.createElement("span");
@@ -235,7 +262,21 @@ function breakdown(){
   if(result.passages.length===1)set("tips","This output contains one scoring unit.");
 }
 function display(data,mode){
-  result=data;method=mode;editing=false;priorities=data.passages.map(()=>1);
+  const validLoss=n=>Number.isFinite(n) && n>=0;
+  if(!Number.isFinite(data?.score) || !validLoss(data.baseline_nats) || data.baseline_nats<=1e-8 ||
+     !validLoss(data.prompt_nats) || !Array.isArray(data.passages) ||
+     !data.passages.every(p=>typeof p?.text==="string" && p.text.length &&
+       validLoss(p.baseline_nats) && validLoss(p.prompt_nats) && Number.isFinite(p.impact) &&
+       (p.score===null || Number.isFinite(p.score))))
+    throw new Error("The evaluator returned invalid scores. Measure again.");
+  const next=data.passages.map(p=>p.text);
+  if(next.join("")!==el("output").value)
+    throw new Error("The evaluator returned passages for a different output. Measure again.");
+  if(passageTexts.length!==next.length || next.some((text,i)=>text!==passageTexts[i])){
+    if(passageTexts.length)forgetPriorities("Priorities reset because passage boundaries changed. Each new passage starts at Normal.");
+    passageTexts=next;priorities=next.map(()=>1);
+  }
+  result=data;method=mode;
   if(live && (mode==="text" || mode==="model")){
     el("engine").value=mode;refreshInputs();
   }
@@ -255,7 +296,7 @@ function display(data,mode){
   el("conditioned").style.width=(c/largest*100)+"%";
   el("conditioned").style.background=n<0?"#c46348":"#13947c";
   const short=count(el("output").value)<15;
-  set("reading",(word?"Shared wording can score highly even when the facts are wrong. This estimate cannot measure idea ownership.":local?
+  set("readingDetails",(word?"The wording estimate can miss paraphrases and reasoning.":local?
      "This score uses the language model running on your computer. It depends on the chosen model and comparison.":"Saved "+mode+" result for this exact example. No inference runs when you replay it.")+
      (short?" Treat very short answers with caution.":""));
   const x=match();
@@ -270,10 +311,10 @@ function display(data,mode){
 }
 async function measure(mode,scroll){
   if(pending)return;
+  reset();
   const pair=values();
-  const id=++revision;
+  const id=revision;
   const x=match();
-  show("status",false);
   try{
     for(const key of fields){
       const s=pair[key];
@@ -288,7 +329,6 @@ async function measure(mode,scroll){
     if(mode==="text")data=estimateInfluence(pair.prompt,pair.output,pair.baseline);
     else if(mode==="model" && live){
       pending=true;el("go").disabled=true;controller=new AbortController();
-      show("result",false);show("blank",true);
       set("waiting","Scoring the same output twice…");set("hint","Running on your local model.");
       const res=await fetch("/score",{signal:controller.signal,method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pair),credentials:"omit",cache:"no-store"});
       data=await res.json();
@@ -305,6 +345,7 @@ async function measure(mode,scroll){
   }finally{if(id===revision){pending=false;controller=null;el("go").disabled=false}}
 }
 function populate(x){
+  if(!x)forgetPriorities();
   for(const k of fields)el(k).value=x?.[k]||"";
   el("baseBox").open=!!x?.baseline;
   reset();
@@ -315,8 +356,15 @@ el("download").onclick=()=>{
   if(!result)return;
   const save={method,template:method==="model"?template:undefined,comparison:el("baseline").value?"alternative":"empty",
     score:result.score,baseline_nats:result.baseline_nats,prompt_nats:result.prompt_nats,
-    passages:result.passages.map(({text,...rest})=>rest)};
-  if(editing||priorities.some(n=>n!==1)){save.weights=priorities;save.h_tr=computePriority().weighted;save.coverage=computePriority().coverage}
+    passages:result.passages.map(p=>({
+      baseline_nats:p.baseline_nats,prompt_nats:p.prompt_nats,score:p.score,impact:p.impact,
+      delta_nats:Number.isFinite(p.delta_nats)?p.delta_nats:undefined,
+      tokens:Number.isInteger(p.tokens) || p.tokens===null?p.tokens:undefined
+    }))};
+  if(hasPriorities()){
+    const {weighted,coverage}=computePriority();
+    save.weights=priorities;save.h_tr=weighted;save.coverage=coverage;
+  }
   const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)+"\n"],{type:"application/json"}));
   const a=document.createElement("a");a.href=url;a.download="influence.json";a.click();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -330,7 +378,7 @@ for(const f of fields)el(f).addEventListener("input",reset);
 el("engine").onchange=reset;
 el("go").onclick=()=>measure(el("engine").value,true);
 el("clear").onclick=()=>{populate(null);el("prompt").focus()};
-el("weights").onclick=()=>{editing=!editing;breakdown()};
+el("weights").onclick=()=>{if(result){setPriorityNotice("");editing=!editing;breakdown()}};
 el("replay").onchange=()=>measure(el("replay").value,false);
 el("help").onclick=()=>el("about").showModal();
 el("close").onclick=()=>el("about").close();
