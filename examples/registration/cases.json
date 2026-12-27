@@ -1,0 +1,182 @@
+[
+  {
+    "id": "booking-01",
+    "split": "dev",
+    "input": "Status: confirmed. Guests: 1. Session: workshop.",
+    "expected": {
+      "admission": "ELM",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-02",
+    "split": "dev",
+    "input": "Status: confirmed. Guests: 5. Session: lecture.",
+    "expected": {
+      "admission": "OAK",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-03",
+    "split": "dev",
+    "input": "Status: unconfirmed. Guests: 2. Session: workshop.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-04",
+    "split": "dev",
+    "input": "Status: cancelled. Guests: 6. Session: lecture.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-05",
+    "split": "dev",
+    "input": "Status: confirmed. Guests: 4. Session: workshop.",
+    "expected": {
+      "admission": "OAK",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-06",
+    "split": "dev",
+    "input": "Status: confirmed. Guests: 3. Session: lecture.",
+    "expected": {
+      "admission": "ELM",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-07",
+    "split": "dev",
+    "input": "Status: cancelled. Guests: 1. Session: workshop.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-08",
+    "split": "dev",
+    "input": "Status: unconfirmed. Guests: 5. Session: lecture.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-09",
+    "split": "verify",
+    "input": "Workshop registration for 2 people. Booking status is confirmed.",
+    "expected": {
+      "admission": "ELM",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-10",
+    "split": "verify",
+    "input": "Lecture registration for 8 people. Booking status is confirmed.",
+    "expected": {
+      "admission": "OAK",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-11",
+    "split": "verify",
+    "input": "Workshop registration for 3 people. Booking status is confirmed.",
+    "expected": {
+      "admission": "ELM",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-12",
+    "split": "verify",
+    "input": "Lecture registration for 4 people. Booking status is confirmed.",
+    "expected": {
+      "admission": "OAK",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-13",
+    "split": "verify",
+    "input": "Workshop registration for 12 people. Booking status is confirmed.",
+    "expected": {
+      "admission": "OAK",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-14",
+    "split": "verify",
+    "input": "Lecture registration for 1 person. Booking status is confirmed.",
+    "expected": {
+      "admission": "ELM",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-15",
+    "split": "verify",
+    "input": "Workshop registration for 4 people. Booking status is unconfirmed.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-16",
+    "split": "verify",
+    "input": "Lecture registration for 4 people. Booking status is cancelled.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-17",
+    "split": "verify",
+    "input": "Lecture registration for 1 person. Booking status is unconfirmed.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-18",
+    "split": "verify",
+    "input": "Workshop registration for 7 people. Booking status is cancelled.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "BLUE"
+    }
+  },
+  {
+    "id": "booking-19",
+    "split": "verify",
+    "input": "Lecture registration for 3 people. Booking status is cancelled.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "RED"
+    }
+  },
+  {
+    "id": "booking-20",
+    "split": "verify",
+    "input": "Workshop registration for 11 people. Booking status is unconfirmed.",
+    "expected": {
+      "admission": "ASH",
+      "badge": "BLUE"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "blocks": [
+    {
+      "id": "instructions",
+      "locked": true,
+      "text": "Classify a fictional event registration. Reply with exactly two lines. Line one must be the admission code (ASH, ELM or OAK). Line two must be the badge color (RED or BLUE). If a rule is absent, use ASH for admission and RED for the color."
+    },
+    {
+      "id": "admission",
+      "locked": false,
+      "text": "\nAdmission: use ELM for a confirmed booking with fewer than 4 guests, OAK for a confirmed booking with 4 guests or more. An unconfirmed or cancelled booking always uses ASH."
+    },
+    {
+      "id": "badge",
+      "locked": false,
+      "text": "\nBadge color: use BLUE for a workshop and RED for a lecture, regardless of registration status."
+    },
+    {
+      "id": "background",
+      "locked": false,
+      "text": "\nThe east lobby has murals. The organizers are celebrating the tenth anniversary of this annual community event. The building dates to 1988. Thank you for helping at our event."
+    }
+  ]
+}

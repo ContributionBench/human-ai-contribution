@@ -56,6 +56,21 @@ jobs:
           smoke/bin/contributionbench --version
           smoke/bin/contributionbench calculator --html calculator.html
           grep -q 'globalThis.estimateInfluence' calculator.html
+          smoke/bin/contributionbench lab --html index.html
+          cmp calculator.html source/docs/calculator.html
+          cmp index.html source/docs/index.html
+          smoke/bin/contributionbench lab --init pilot
+          smoke/bin/contributionbench optimize pilot/blocks.json --tests pilot/cases.jsonl \
+            --observations pilot/gpt-6.3-astra.json --json result.json --html report.html
+          test -s report.html
+          smoke/bin/python -I - <<'PY'
+          import json
+          from pathlib import Path
+
+          result = json.loads(Path("result.json").read_text(encoding="utf-8"))
+          assert result["status"] == "rejected" and result["mask"] == "01"
+          assert result["verify"]["case_count"] == 12
+          PY
           smoke/bin/contributionbench demo --json demo.json
           test -s demo.json
 
@@ -73,10 +88,19 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Run calculator tests and reject missing or skipped tests
-        shell: bash
+      - name: Run browser tests and reject missing or skipped tests
         run: |
-          log="$RUNNER_TEMP/browser.log"
-          python -m unittest discover -s tests -p 'test_priorities.py' -v 2>&1 | tee "$log"
-          grep -Eq '^Ran [1-9][0-9]* tests? in ' "$log"
-          grep -Fxq OK "$log"
+          python -B - <<'PY'
+          import unittest
+          from pathlib import Path
+
+          tests = Path("tests")
+          browser_files = sorted(tests.glob("test_*browser.py"))
+          if not browser_files:
+              raise SystemExit("No browser test files found.")
+          for path in [tests / "test_priorities.py", *browser_files]:
+              suite = unittest.defaultTestLoader.discover(str(tests), pattern=path.name)
+              result = unittest.TextTestRunner(verbosity=2).run(suite)
+              if not result.testsRun or result.skipped or not result.wasSuccessful():
+                  raise SystemExit(f"Missing, skipped or failed browser tests in {path}")
+          PY

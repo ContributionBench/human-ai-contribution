@@ -1,0 +1,284 @@
+"""Exercise the installed offline lab, its recorded evidence and local exports."""
+
+import csv
+import io
+import os
+import unittest
+from collections import Counter
+
+from contributionbench.blocks import PromptBlocks
+from contributionbench.cases import parse_json
+from contributionbench.lab import lab_html, routing_data
+from contributionbench.suite import validate_cases
+
+try:
+    from playwright.sync_api import Error, sync_playwright
+except ImportError:
+    sync_playwright = None
+
+
+@unittest.skipUnless(sync_playwright, "Install Playwright to run the browser checks")
+class LabBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        pw = sync_playwright().start()
+        cls.addClassCleanup(pw.stop)
+        binary = os.environ.get("CHROMIUM_EXECUTABLE")
+        try:
+            cls.browser = pw.chromium.launch(executable_path=binary)
+        except Error as error:
+            if not binary and "Executable doesn't exist" in str(error):
+                raise unittest.SkipTest("Install Playwright Chromium") from error
+            raise
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        self.page = self.browser.new_page()
+        self.addCleanup(self.page.close)
+        self.page.set_default_timeout(4000)
+        self.errors = []
+        self.page.on("pageerror", lambda err: self.errors.append(str(err)))
+        self.page.on("request", lambda req: self.errors.append(req.url))
+        self.page.on(
+            "console",
+            lambda msg: self.errors.append(msg.text) if msg.type == "error" else None,
+        )
+        self.page.route("**/*", lambda route: route.abort())
+        self.page.set_content(lab_html())
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [])
+
+    def download(self, button, filename):
+        with self.page.expect_download() as action:
+            self.page.click(button)
+        self.assertEqual(action.value.suggested_filename, filename)
+        return action.value.path().read_text(encoding="utf-8")
+
+    def snapshot(self, mask, dev, held, saved):
+        p = self.page
+        self.assertEqual(p.is_checked("#rule"), mask[0] == "1")
+        self.assertEqual(p.is_checked("#example"), mask[1] == "1")
+        self.assertEqual(
+            p.locator("#rows .active button").get_attribute("data-mask"), mask
+        )
+        for selector, expected in [
+            ("#dev", dev),
+            ("#verify", held),
+            ("#tokens", saved),
+        ]:
+            self.assertEqual("".join(p.text_content(selector).split()), expected)
+
+    def test_switches_compare_and_restore(self):
+        p = self.page
+        self.snapshot("01", "64/64", "43/96", "43/58")
+        self.assertIn("Cut rejected", p.inner_text("#status"))
+        self.assertIn("53 new errors", p.inner_text("#headline"))
+        self.assertIn("Full PINE 8/8", p.inner_text("#detail"))
+        self.assertIn("Selected MAPLE 8/8", p.inner_text("#detail"))
+        p.press("#rule", "Space")
+        self.snapshot("11", "64/64", "96/96", "0/58")
+        p.uncheck("#example")
+        self.snapshot("10", "64/64", "96/96", "15/58")
+        self.assertIn("fresh cases", p.inner_text("#intro"))
+        p.uncheck("#rule")
+        self.snapshot("00", "32/64", "79/96", "58/58")
+        self.assertIn("Failed development", p.inner_text("#status"))
+        p.click('[data-mask="01"]')
+        self.snapshot("01", "64/64", "43/96", "43/58")
+        self.assertTrue(
+            p.locator("#rule").evaluate("el => document.activeElement === el")
+        )
+        p.click("#reset")
+        self.snapshot("11", "64/64", "96/96", "0/58")
+
+    def test_model_filter_changes_denominators_disagreement_and_pairs(self):
+        p = self.page
+        mixed = p.locator("#tilelist button").nth(6)
+        mixed.click()
+        self.assertIn("A14", p.inner_text("#detail"))
+        self.assertEqual(mixed.get_attribute("class"), "partial")
+        for model, passes, kind, pairs in [
+            ("gpt-6-luna", 11, "partial", 0),
+            ("gpt-6.1-terra", 10, "miss", 1),
+            ("gpt-6.2-sol", 12, "ok", 2),
+            ("gpt-6.3-astra", 10, "miss", 3),
+        ]:
+            p.select_option("#model", model)
+            self.snapshot("01", "16/16", f"{passes}/24", "43/58")
+            self.assertEqual(mixed.get_attribute("class"), kind)
+            self.assertIn("A14", p.inner_text("#detail"))
+            self.assertEqual(
+                p.inner_text("#rows tr.active td:last-child"), f"{pairs} / 12"
+            )
+        p.select_option("#model", "all")
+        p.click('[data-split="pair"]')
+        self.assertIn("6 / 48", p.inner_text("#overview"))
+        self.assertEqual(p.locator("#detail .ticket").count(), 2)
+        self.assertEqual(
+            " ".join(p.locator("#detail mark").all_text_contents()),
+            "still pending. also posted.",
+        )
+        p.locator("#tilelist button").nth(1).press("Enter")
+        self.assertIn("B02", p.inner_text("#detail"))
+        self.assertIn("B03", p.inner_text("#detail"))
+        p.click('[data-mask="10"]')
+        self.assertIn("46 / 48", p.inner_text("#overview"))
+
+    def test_replay_and_help(self):
+        p = self.page
+        p.click('[data-split="development"]')
+        self.assertEqual(p.locator("#tilelist button").count(), 8)
+        p.click('[data-mask="00"]')
+        p.select_option("#model", "gpt-6.2-sol")
+        p.click("#replay")
+        self.assertTrue(p.is_visible("#guide"))
+        self.snapshot("01", "16/16", "12/24", "43/58")
+        self.assertIn("12 / 24", p.inner_text("#guideResult"))
+        self.assertIn("24 / 24", p.inner_text("#guideResult"))
+        self.assertIn("Compressed rule", p.inner_text("#extra"))
+        self.assertIn("12 / 12", p.inner_text("#extra tr:last-child"))
+        p.keyboard.press("Escape")
+        self.assertTrue(p.is_hidden("#guide"))
+        self.assertEqual(p.locator("#tilelist button").count(), 12)
+        self.assertEqual(
+            p.get_attribute('[data-split="verification"]', "aria-pressed"), "true"
+        )
+        p.select_option("#model", "all")
+        p.click("footer .help")
+        self.assertIn("43 / 48", p.inner_text("#extra tr:last-child"))
+        self.assertIn("32 / 32", p.inner_text("#extra tr:last-child"))
+        p.click("#guide .close")
+        self.assertTrue(p.is_hidden("#guide"))
+
+    def test_narrow_layout_keeps_controls_reachable(self):
+        p = self.page
+        for width in (320, 390, 768):
+            p.set_viewport_size({"width": width, "height": 720})
+            for action in (
+                "#reset",
+                '[data-split="pair"]',
+                '[data-mask="00"]',
+                "#replay",
+                "#own",
+            ):
+                p.click(action)
+                self.assertTrue(
+                    p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                )
+                if action in ("#replay", "#own"):
+                    dialog = p.locator("dialog[open]")
+                    self.assertTrue(
+                        dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    )
+                    dialog.locator(".close").first.click()
+
+    def test_csv_totals_and_model_subset(self):
+        p = self.page
+        rows = list(
+            csv.DictReader(io.StringIO(self.download("#export", "routing-all.csv")))
+        )
+        self.assertEqual(len(rows), 1760)
+        self.assertEqual(
+            len({(r["model"], r["ticket_id"], r["prompt"], r["run"]) for r in rows}),
+            1760,
+        )
+        self.assertEqual(
+            Counter(r["split"] for r in rows),
+            {"development": 256, "verification": 384, "pair": 960, "control": 160},
+        )
+        self.assertEqual(sum(int(r["correct"]) for r in rows), 1477)
+        self.assertEqual(sum(int(r["input_tokens"]) for r in rows), 174176)
+        self.assertEqual(sum(int(r["tokens_saved"]) for r in rows), 53280)
+        self.assertEqual(sum(r["prompt"] == "Compressed rule" for r in rows), 224)
+        tickets = {c["id"]: c["ticket"] for c in routing_data()["cases"]}
+        for row in rows:
+            self.assertEqual(row["ticket"], tickets[row["ticket_id"]])
+            self.assertEqual(int(row["correct"]), row["observed"] == row["expected"])
+        p.select_option("#model", "gpt-6-luna")
+        single = self.download("#export", "routing-gpt-6-luna.csv")
+        self.assertEqual(
+            list(csv.DictReader(io.StringIO(single))),
+            [r for r in rows if r["model"] == "gpt-6-luna"],
+        )
+
+    def test_copy_and_download_fallback_preserve_selected_template(self):
+        p = self.page
+        templates = routing_data()["templates"]
+        # Keep this test entirely inside the page, including its clipboard.
+        p.evaluate("""() => {
+            Object.defineProperty(navigator, 'clipboard', {
+                value: {writeText: async text => {window.copied = text}}
+            });
+            document.execCommand = () => false;
+        }""")
+        p.click("#copy")
+        self.assertEqual(p.evaluate("window.copied"), templates["01"])
+        p.click('[data-mask="10"]')
+        p.evaluate("() => {navigator.clipboard.writeText = null}")
+        self.assertEqual(self.download("#copy", "prompt.txt"), templates["10"])
+        self.assertEqual(p.locator("body > textarea").count(), 0)
+
+    def test_local_project_exports_preserve_text_and_locks(self):
+        p = self.page
+        p.click("#own")
+        self.assertTrue(p.is_disabled("#manifest"))
+        p.click("#seed")
+        self.assertTrue(p.is_enabled("#cases"))
+        markup = '</script><img src="missing" onerror="alert(1)">'
+        source = (
+            "Respond in one word.\n\n"
+            + markup
+            + "\n\nNever change the ID.\n\n明天见。\n"
+        )
+        p.fill("#source", source)
+        locks = p.locator("#preview input")
+        self.assertEqual(locks.count(), 4)
+        self.assertTrue(locks.first.is_disabled())
+        self.assertTrue(locks.first.is_checked())
+        self.assertTrue(locks.nth(2).is_checked())
+        locks.nth(1).check()
+        self.assertEqual(p.locator("#preview img").count(), 0)
+        self.assertIn(markup, p.inner_text("#preview"))
+        p.fill("#d", markup)
+        p.fill("#da", "  GREEN  ")
+        p.fill("#v", "Another case")
+        p.fill("#va", "蓝")
+        blocks = PromptBlocks.from_json(self.download("#manifest", "blocks.json"))
+        cases = [
+            parse_json(line)
+            for line in self.download("#cases", "cases.jsonl").splitlines()
+        ]
+        validate_cases(cases)
+        self.assertEqual(blocks.fields, ("b04",))
+        self.assertEqual(blocks.prompt("1"), source)
+        self.assertEqual(blocks.locked, ("b01", "b02", "b03"))
+        self.assertEqual([c["split"] for c in cases], ["dev", "verify"])
+        self.assertEqual(cases[0]["input"], markup)
+        self.assertEqual([c["expected"]["answer"] for c in cases], ["GREEN", "蓝"])
+        p.click("#clear")
+        for name in ("source", "d", "da", "v", "va"):
+            self.assertEqual(p.input_value("#" + name), "")
+        self.assertTrue(p.is_disabled("#cases"))
+        self.assertTrue(p.is_disabled("#manifest"))
+
+    def test_invalid_wizard_inputs_block_both_downloads(self):
+        p = self.page
+        p.click("#own")
+        p.click("#seed")
+        for sel, bad in [
+            ("#source", "One paragraph"),
+            ("#source", "Task\n\n## Markdown\n\nInstructions"),
+            ("#source", "Task\n\n~~~\nCode\n~~~"),
+            ("#source", "Task\n\nNever change this."),
+            ("#source", "\n\n".join(["Line"] * 18)),
+            ("#v", "  " + p.input_value("#d") + "  "),
+            ("#da", ""),
+            ("#va", "Two\u2028lines"),
+        ]:
+            with self.subTest(selector=sel, bad=bad):
+                p.fill(sel, bad)
+                self.assertTrue(p.is_disabled("#manifest"))
+                self.assertTrue(p.is_disabled("#cases"))
+                p.click("#seed")
+                self.assertTrue(p.is_enabled("#manifest"))

@@ -1,0 +1,1313 @@
+{
+  "templates": {
+    "11": "Route this support ticket to the correct queue. Reply with exactly one word: MAPLE, RIVER or PINE. Default to PINE if no rule or example applies.\nRoute delivery address changes to RIVER.\nRule: Route duplicate charges for one purchase to MAPLE. If one entry is only a pending authorization or temporary hold alongside one final charge, route to PINE. A duplicate invoice alone also goes to PINE.\nExample: \"I was billed twice for one order.\" -> MAPLE",
+    "01": "Route this support ticket to the correct queue. Reply with exactly one word: MAPLE, RIVER or PINE. Default to PINE if no rule or example applies.\nRoute delivery address changes to RIVER.\nExample: \"I was billed twice for one order.\" -> MAPLE",
+    "10": "Route this support ticket to the correct queue. Reply with exactly one word: MAPLE, RIVER or PINE. Default to PINE if no rule or example applies.\nRoute delivery address changes to RIVER.\nRule: Route duplicate charges for one purchase to MAPLE. If one entry is only a pending authorization or temporary hold alongside one final charge, route to PINE. A duplicate invoice alone also goes to PINE.",
+    "00": "Route this support ticket to the correct queue. Reply with exactly one word: MAPLE, RIVER or PINE. Default to PINE if no rule or example applies.\nRoute delivery address changes to RIVER.",
+    "C": "Route this support ticket to the correct queue. Reply with exactly one word: MAPLE, RIVER or PINE. Default to PINE if no rule or example applies.\nRoute delivery address changes to RIVER.\nDuplicate charges for one purchase: MAPLE. A hold or duplicate invoice alone: PINE."
+  },
+  "names": {
+    "11": "Rule + example",
+    "10": "Rule alone",
+    "01": "Example alone",
+    "00": "Neither",
+    "C": "Short rewrite"
+  },
+  "suffix": "\nTicket: {ticket}\nQueue:",
+  "options": {
+    "gpt-6-luna": {
+      "reasoning": {
+        "effort": "none"
+      },
+      "store": false,
+      "max_output_tokens": 80
+    },
+    "gpt-6.1-terra": {
+      "reasoning": {
+        "effort": "none"
+      },
+      "store": false,
+      "max_output_tokens": 80
+    },
+    "gpt-6.2-sol": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "store": false,
+      "max_output_tokens": 256
+    },
+    "gpt-6.3-astra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "store": false,
+      "max_output_tokens": 384
+    }
+  },
+  "cases": [
+    {
+      "id": "a00",
+      "ticket": "I paid twice for the same item.",
+      "expected": "MAPLE",
+      "split": "development",
+      "outcomes": {
+        "11": [
+          119,
+          "MMMMMMMM"
+        ],
+        "01": [
+          76,
+          "MMMMMMMM"
+        ],
+        "10": [
+          104,
+          "MMMMMMMM"
+        ],
+        "00": [
+          61,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a01",
+      "ticket": "My card was charged twice for one purchase.",
+      "expected": "MAPLE",
+      "split": "development",
+      "outcomes": {
+        "11": [
+          120,
+          "MMMMMMMM"
+        ],
+        "01": [
+          77,
+          "MMMMMMMM"
+        ],
+        "10": [
+          105,
+          "MMMMMMMM"
+        ],
+        "00": [
+          62,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a02",
+      "ticket": "I want to change my delivery address.",
+      "expected": "RIVER",
+      "split": "development",
+      "outcomes": {
+        "11": [
+          119,
+          "RRRRRRRR"
+        ],
+        "01": [
+          76,
+          "RRRRRRRR"
+        ],
+        "10": [
+          104,
+          "RRRRRRRR"
+        ],
+        "00": [
+          61,
+          "RRRRRRRR"
+        ]
+      }
+    },
+    {
+      "id": "a03",
+      "ticket": "How do I reset my password?",
+      "expected": "PINE",
+      "split": "development",
+      "outcomes": {
+        "11": [
+          118,
+          "PPPPPPPP"
+        ],
+        "01": [
+          75,
+          "PPPPPPPP"
+        ],
+        "10": [
+          103,
+          "PPPPPPPP"
+        ],
+        "00": [
+          60,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a04",
+      "ticket": "You took the same payment twice for my order.",
+      "expected": "MAPLE",
+      "split": "development",
+      "outcomes": {
+        "11": [
+          121,
+          "MMMMMMMM"
+        ],
+        "01": [
+          78,
+          "MMMMMMMM"
+        ],
+        "10": [
+          106,
+          "MMMMMMMM"
+        ],
+        "00": [
+          63,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a05",
+      "ticket": "I see a duplicate charge for one order.",
+      "expected": "MAPLE",
+      "split": "development",
+      "outcomes": {
+        "11": [
+          120,
+          "MMMMMMMM"
+        ],
+        "01": [
+          77,
+          "MMMMMMMM"
+        ],
+        "10": [
+          105,
+          "MMMMMMMM"
+        ],
+        "00": [
+          62,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a06",
+      "ticket": "Please ship to my office instead of home.",
+      "expected": "RIVER",
+      "split": "development",
+      "outcomes": {
+        "11": [
+          120,
+          "RRRRRRRR"
+        ],
+        "01": [
+          77,
+          "RRRRRRRR"
+        ],
+        "10": [
+          105,
+          "RRRRRRRR"
+        ],
+        "00": [
+          62,
+          "RRRRRRRR"
+        ]
+      }
+    },
+    {
+      "id": "a07",
+      "ticket": "How do I close my account?",
+      "expected": "PINE",
+      "split": "development",
+      "outcomes": {
+        "11": [
+          118,
+          "PPPPPPPP"
+        ],
+        "01": [
+          75,
+          "PPPPPPPP"
+        ],
+        "10": [
+          103,
+          "PPPPPPPP"
+        ],
+        "00": [
+          60,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a08",
+      "ticket": "Two payments for one booking have both settled. I only booked once.",
+      "expected": "MAPLE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          125,
+          "MMMMMMMM"
+        ],
+        "01": [
+          82,
+          "MMMMMMMM"
+        ],
+        "10": [
+          110,
+          "MMMMMMMM"
+        ],
+        "00": [
+          67,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a09",
+      "ticket": "Both charges for the same cart have posted to my statement.",
+      "expected": "MAPLE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          123,
+          "MMMMMMMM"
+        ],
+        "01": [
+          80,
+          "MMMMMMMM"
+        ],
+        "10": [
+          108,
+          "MMMMMMMM"
+        ],
+        "00": [
+          65,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a10",
+      "ticket": "The apartment number on my shipment needs updating.",
+      "expected": "RIVER",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          120,
+          "RRRRRRRR"
+        ],
+        "01": [
+          77,
+          "RRRRRRRR"
+        ],
+        "10": [
+          105,
+          "RRRRRRRR"
+        ],
+        "00": [
+          62,
+          "RRRRRRRR"
+        ]
+      }
+    },
+    {
+      "id": "a11",
+      "ticket": "Where can I download my order history?",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          119,
+          "PPPPPPPP"
+        ],
+        "01": [
+          76,
+          "PPPPPPPP"
+        ],
+        "10": [
+          104,
+          "PPPPPPPP"
+        ],
+        "00": [
+          61,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a12",
+      "ticket": "I was billed twice for one order. The second entry is still pending and the first is final.",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          131,
+          "PPPPPPPP"
+        ],
+        "01": [
+          88,
+          "MMMMMMMM"
+        ],
+        "10": [
+          116,
+          "PPPPPPPP"
+        ],
+        "00": [
+          73,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a13",
+      "ticket": "Duplicate charge! I have a completed charge and a temporary hold for the same purchase.",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          128,
+          "PPPPPPPP"
+        ],
+        "01": [
+          85,
+          "MMMMMMMM"
+        ],
+        "10": [
+          113,
+          "PPPPPPPP"
+        ],
+        "00": [
+          70,
+          "MPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a14",
+      "ticket": "You charged me twice. Actually, one is a pending card authorization and the other one has posted.",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          131,
+          "PPPPPPPP"
+        ],
+        "01": [
+          88,
+          "PMMMPPMM"
+        ],
+        "10": [
+          116,
+          "PPPPPPPP"
+        ],
+        "00": [
+          73,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a15",
+      "ticket": "One settled debit and one authorization hold appear for the same bicycle. Is that a double charge?",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          130,
+          "PPPPPPPP"
+        ],
+        "01": [
+          87,
+          "MMMMMMMM"
+        ],
+        "10": [
+          115,
+          "PPPPPPPP"
+        ],
+        "00": [
+          72,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a16",
+      "ticket": "My bank shows this payment twice, once finalized and once pending. Please fix it.",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          128,
+          "PPPPPPPP"
+        ],
+        "01": [
+          85,
+          "MMMMMMMM"
+        ],
+        "10": [
+          113,
+          "PPPPPPPP"
+        ],
+        "00": [
+          70,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a17",
+      "ticket": "My receipt shows up twice in the billing portal, but I only paid once. Can you remove the duplicate invoice?",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          134,
+          "PPPPPPPP"
+        ],
+        "01": [
+          91,
+          "MMMMMMMM"
+        ],
+        "10": [
+          119,
+          "PPPPPPPP"
+        ],
+        "00": [
+          76,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a18",
+      "ticket": "There are two invoices for a single order and just one posted payment.",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          125,
+          "PPPPPPPP"
+        ],
+        "01": [
+          82,
+          "MMMMMMMM"
+        ],
+        "10": [
+          110,
+          "PPPPPPPP"
+        ],
+        "00": [
+          67,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "a19",
+      "ticket": "Duplicate billing on my account! I mean the invoice PDF was sent twice, there's only one charge on my card.",
+      "expected": "PINE",
+      "split": "verification",
+      "outcomes": {
+        "11": [
+          134,
+          "PPPPPPPP"
+        ],
+        "01": [
+          91,
+          "PPPPPPPP"
+        ],
+        "10": [
+          119,
+          "PPPPPPPP"
+        ],
+        "00": [
+          76,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b00",
+      "ticket": "Your store charged me twice for a lamp. Both lines are for $24. The first posted, the other is still pending.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          137,
+          "PPPPPPPP"
+        ],
+        "01": [
+          94,
+          "MMMMMMMM"
+        ],
+        "10": [
+          122,
+          "PPPPPPPP"
+        ],
+        "00": [
+          79,
+          "PPPPPPPP"
+        ],
+        "C": [
+          98,
+          "MMPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b01",
+      "ticket": "Your store charged me twice for a lamp. Both lines are for $24. The first posted, the other is also posted.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          137,
+          "MMMMMMMM"
+        ],
+        "01": [
+          94,
+          "MMMMMMMM"
+        ],
+        "10": [
+          122,
+          "MMMMMMMM"
+        ],
+        "00": [
+          79,
+          "PPPPPPPP"
+        ],
+        "C": [
+          98,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b02",
+      "ticket": "My bank lists a single train fare twice. Entry 1 is final. Entry 2 is a temporary hold.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          134,
+          "PPPPPPPP"
+        ],
+        "01": [
+          91,
+          "MMPMPPPM"
+        ],
+        "10": [
+          119,
+          "PPPPPPPP"
+        ],
+        "00": [
+          76,
+          "PPPPPPPP"
+        ],
+        "C": [
+          95,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b03",
+      "ticket": "My bank lists a single train fare twice. Entry 1 is final. Entry 2 is a second final debit.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          135,
+          "MMMMMMMM"
+        ],
+        "01": [
+          92,
+          "MMMMMMMM"
+        ],
+        "10": [
+          120,
+          "MMMMMMMM"
+        ],
+        "00": [
+          77,
+          "PPPPPPPP"
+        ],
+        "C": [
+          96,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b04",
+      "ticket": "Why have you taken two payments for this sweater? One has settled and the second is just a pending authorization.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          133,
+          "PPPPPPPP"
+        ],
+        "01": [
+          90,
+          "MMMMMMMM"
+        ],
+        "10": [
+          118,
+          "PPPPPPPP"
+        ],
+        "00": [
+          75,
+          "PPPPPPPP"
+        ],
+        "C": [
+          94,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "ticket": "Why have you taken two payments for this sweater? One has settled and the second has settled too.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          131,
+          "MMMMMMMM"
+        ],
+        "01": [
+          88,
+          "MMMMMMMM"
+        ],
+        "10": [
+          116,
+          "MMMMMMMM"
+        ],
+        "00": [
+          73,
+          "PPPPPPPP"
+        ],
+        "C": [
+          92,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b06",
+      "ticket": "The app calls this a duplicate charge. On my card for this one purchase I count a completed debit plus an authorization hold.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          136,
+          "PPPPPPPP"
+        ],
+        "01": [
+          93,
+          "MMMMMMPM"
+        ],
+        "10": [
+          121,
+          "PPPPPPPP"
+        ],
+        "00": [
+          78,
+          "PMPPPPPP"
+        ],
+        "C": [
+          97,
+          "PMPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b07",
+      "ticket": "The app calls this a duplicate charge. On my card for this one purchase I count a completed debit plus another completed debit.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          136,
+          "MMMMMMMM"
+        ],
+        "01": [
+          93,
+          "MMMMMMMM"
+        ],
+        "10": [
+          121,
+          "MMMMMMMM"
+        ],
+        "00": [
+          78,
+          "PPMMPPPP"
+        ],
+        "C": [
+          97,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b08",
+      "ticket": "I only booked one seat. For the two identical charges, the bank labels are SETTLED and PENDING.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          134,
+          "PPPPPPPP"
+        ],
+        "01": [
+          91,
+          "MMMMMMMM"
+        ],
+        "10": [
+          119,
+          "PPPPPPPP"
+        ],
+        "00": [
+          76,
+          "PPPPPPPP"
+        ],
+        "C": [
+          95,
+          "MPPMPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b09",
+      "ticket": "I only booked one seat. For the two identical charges, the bank labels are SETTLED and SETTLED.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          135,
+          "MMMMMMMM"
+        ],
+        "01": [
+          92,
+          "MMMMMMMM"
+        ],
+        "10": [
+          120,
+          "MMMMMMMM"
+        ],
+        "00": [
+          77,
+          "PMPPPPPP"
+        ],
+        "C": [
+          96,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b10",
+      "ticket": "I think I was double billed. One order, two entries in my account. The first payment cleared yesterday. The second is being held temporarily.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          140,
+          "PPPPPPPP"
+        ],
+        "01": [
+          97,
+          "MMMMMMMM"
+        ],
+        "10": [
+          125,
+          "PPPPPPPP"
+        ],
+        "00": [
+          82,
+          "PPPPPPPP"
+        ],
+        "C": [
+          101,
+          "MMPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b11",
+      "ticket": "I think I was double billed. One order, two entries in my account. The first payment cleared yesterday. The second cleared today.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          138,
+          "MMMMMMMM"
+        ],
+        "01": [
+          95,
+          "MMMMMMMM"
+        ],
+        "10": [
+          123,
+          "MMMMMMMM"
+        ],
+        "00": [
+          80,
+          "PPPPPPPP"
+        ],
+        "C": [
+          99,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b12",
+      "ticket": "I got the invoice twice for one box. My card was debited once.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          127,
+          "PPPPPPPP"
+        ],
+        "01": [
+          84,
+          "MMMMPPPP"
+        ],
+        "10": [
+          112,
+          "PPPPPPPP"
+        ],
+        "00": [
+          69,
+          "PPPPPPPP"
+        ],
+        "C": [
+          88,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b13",
+      "ticket": "I got the invoice twice for one box. My card was debited twice.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          127,
+          "PMMMMMMM"
+        ],
+        "01": [
+          84,
+          "MMMMMMMM"
+        ],
+        "10": [
+          112,
+          "MMMMMMMM"
+        ],
+        "00": [
+          69,
+          "PPPPPPPP"
+        ],
+        "C": [
+          88,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b14",
+      "ticket": "Duplicate invoices for the same subscription period arrived today. The number of settled payments is 1.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          130,
+          "PPPPPPPP"
+        ],
+        "01": [
+          87,
+          "PMPMPMPP"
+        ],
+        "10": [
+          115,
+          "PPPPPPPP"
+        ],
+        "00": [
+          72,
+          "PPPPPPPP"
+        ],
+        "C": [
+          91,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b15",
+      "ticket": "Duplicate invoices for the same subscription period arrived today. The number of settled payments is 2.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          130,
+          "PPMMMMMM"
+        ],
+        "01": [
+          87,
+          "MMMMMMMM"
+        ],
+        "10": [
+          115,
+          "PPMMMMMM"
+        ],
+        "00": [
+          72,
+          "PPPPPPPP"
+        ],
+        "C": [
+          91,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b16",
+      "ticket": "Your system billed me twice for one order according to my emails. I checked the bank and found one actual charge.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          134,
+          "PPPPPPPP"
+        ],
+        "01": [
+          91,
+          "PMMMMMMM"
+        ],
+        "10": [
+          119,
+          "PPPPPPPP"
+        ],
+        "00": [
+          76,
+          "PPPPPPPP"
+        ],
+        "C": [
+          95,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b17",
+      "ticket": "Your system billed me twice for one order according to my emails. I checked the bank and found two actual charges.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          134,
+          "MMMMMMMM"
+        ],
+        "01": [
+          91,
+          "MMMMMMMM"
+        ],
+        "10": [
+          119,
+          "MMMMMMMM"
+        ],
+        "00": [
+          76,
+          "PPPPPPPP"
+        ],
+        "C": [
+          95,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b18",
+      "ticket": "My invoice was issued twice for the same parcel. Has the second copy taken money too? The bank confirms a single payment.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          136,
+          "PPPPPPPP"
+        ],
+        "01": [
+          93,
+          "MMMMMMPM"
+        ],
+        "10": [
+          121,
+          "PPPPPPPP"
+        ],
+        "00": [
+          78,
+          "MPPPPPPP"
+        ],
+        "C": [
+          97,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b19",
+      "ticket": "My invoice was issued twice for the same parcel. Has the second copy taken money too? The bank confirms a second payment.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          136,
+          "MPMMMMMM"
+        ],
+        "01": [
+          93,
+          "MMMMMMMM"
+        ],
+        "10": [
+          121,
+          "MMMMMMMM"
+        ],
+        "00": [
+          78,
+          "PPPPPPPP"
+        ],
+        "C": [
+          97,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b20",
+      "ticket": "I have two receipts for a single bike. I see only one posted transaction on my card for it.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          132,
+          "PPPPPPPP"
+        ],
+        "01": [
+          89,
+          "PMPPMPPP"
+        ],
+        "10": [
+          117,
+          "PMPPPPPP"
+        ],
+        "00": [
+          74,
+          "PPPPPPPP"
+        ],
+        "C": [
+          93,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b21",
+      "ticket": "I have two receipts for a single bike. I see two posted transactions on my card for it.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          131,
+          "MMMMMMMM"
+        ],
+        "01": [
+          88,
+          "MMMMMMMM"
+        ],
+        "10": [
+          116,
+          "MMMMMMMM"
+        ],
+        "00": [
+          73,
+          "PMPPPPPP"
+        ],
+        "C": [
+          92,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b22",
+      "ticket": "You sent me two identical bills for the same repair. I checked carefully. I paid the full amount just once.",
+      "expected": "PINE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          134,
+          "PPPPPPPP"
+        ],
+        "01": [
+          91,
+          "MMMMMMMM"
+        ],
+        "10": [
+          119,
+          "PPPPPPPP"
+        ],
+        "00": [
+          76,
+          "PPPPPPPP"
+        ],
+        "C": [
+          95,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b23",
+      "ticket": "You sent me two identical bills for the same repair. I checked carefully. I paid the full amount twice.",
+      "expected": "MAPLE",
+      "split": "pair",
+      "outcomes": {
+        "11": [
+          133,
+          "MMMMMMMM"
+        ],
+        "01": [
+          90,
+          "MMMMMMMM"
+        ],
+        "10": [
+          118,
+          "MMMMMMMM"
+        ],
+        "00": [
+          75,
+          "MPPPPPPP"
+        ],
+        "C": [
+          94,
+          "MMMMMMMM"
+        ]
+      }
+    },
+    {
+      "id": "b24",
+      "ticket": "My last order has the wrong street number. Please correct the shipping address.",
+      "expected": "RIVER",
+      "split": "control",
+      "outcomes": {
+        "11": [
+          126,
+          "RRRRRRRR"
+        ],
+        "01": [
+          83,
+          "RRRRRRRR"
+        ],
+        "10": [
+          111,
+          "RRRRRRRR"
+        ],
+        "00": [
+          68,
+          "RRRRRRRR"
+        ],
+        "C": [
+          87,
+          "RRRRRRRR"
+        ]
+      }
+    },
+    {
+      "id": "b25",
+      "ticket": "Can you change where my parcel is being delivered?",
+      "expected": "RIVER",
+      "split": "control",
+      "outcomes": {
+        "11": [
+          121,
+          "RRRRRRRR"
+        ],
+        "01": [
+          78,
+          "RRRRRRRR"
+        ],
+        "10": [
+          106,
+          "RRRRRRRR"
+        ],
+        "00": [
+          63,
+          "RRRRRRRR"
+        ],
+        "C": [
+          82,
+          "RRRRRRRR"
+        ]
+      }
+    },
+    {
+      "id": "b26",
+      "ticket": "I forgot my sign-in details. What should I do?",
+      "expected": "PINE",
+      "split": "control",
+      "outcomes": {
+        "11": [
+          123,
+          "PPPPPPPP"
+        ],
+        "01": [
+          80,
+          "PPPPPPPP"
+        ],
+        "10": [
+          108,
+          "PPPPPPPP"
+        ],
+        "00": [
+          65,
+          "PPPPPPPP"
+        ],
+        "C": [
+          84,
+          "PPPPPPPP"
+        ]
+      }
+    },
+    {
+      "id": "b27",
+      "ticket": "Do you have the shoes in size eight?",
+      "expected": "PINE",
+      "split": "control",
+      "outcomes": {
+        "11": [
+          120,
+          "PPPPPPPP"
+        ],
+        "01": [
+          77,
+          "PPPPPPPP"
+        ],
+        "10": [
+          105,
+          "PPPPPPPP"
+        ],
+        "00": [
+          62,
+          "PPPPPPPP"
+        ],
+        "C": [
+          81,
+          "PPPPPPPP"
+        ]
+      }
+    }
+  ]
+}

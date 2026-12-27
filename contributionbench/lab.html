@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%230e353a'/%3E%3Cpath fill='%2377e4b8' d='M9 22h6v12H9zM19 10h6v24h-6zM29 16h6v18h-6z'/%3E%3C/svg%3E">
+<title>Prompt lab · ContributionBench</title>
+<style>
+:root{--ink:#102e34;--sub:#50676a;--soft:#edf3ef;--line:#d7e1dd;--green:#006d5b;--mint:#cefae9;--pale:#ebf8f1;--coral:#a43821;--peach:#fff0e7;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--card:#fff;--shadow:0 1px 2px #10372a06,0 6px 18px #10372a05}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;background:#f5f7f3;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,ol,dl,dd,blockquote{margin:0}
+a{color:var(--green);text-underline-offset:3px}button,select,input,textarea{font:inherit;color:inherit}button,select,a{touch-action:manipulation}
+button,select,.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);cursor:pointer;padding:8px 13px;background:white;border-radius:9px;line-height:1.35;font-size:13px;font-weight:600;text-decoration:none;min-height:37px;transition:background .14s,border-color .14s}
+button:hover,.button:hover,select:hover{border-color:#8caba5;background:var(--soft)}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #008b74;outline-offset:3px}
+.btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:hover{color:white;background:#205359;border-color:#205359}
+.plain{background:transparent;border-color:transparent;color:var(--sub);padding:6px 8px}
+.plain:hover{background:var(--soft);border-color:transparent;color:var(--ink)}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex-shrink:0;vertical-align:middle}
+.flex,.spread,.titlebar,.brand,.controls,.tag,.inline{display:flex;align-items:center;gap:10px}
+.flex,.controls,.spread{flex-wrap:wrap}
+.spread,.titlebar{justify-content:space-between}
+main,.nav,footer{width:min(1180px,calc(100% - 72px));margin:auto}
+header{border-bottom:1px solid var(--line);background:white}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:720;letter-spacing:-.85px;font-size:21px;gap:9px}
+.logo{display:flex;gap:3px;align-items:end;justify-content:center;padding:8px;border-radius:10px;width:35px;height:35px;background:var(--ink)}
+.logo i{height:11px;width:4px;background:#a4f2cc;border-radius:1px}
+.logo i:nth-child(2){height:19px}.logo i:nth-child(3){height:15px;background:#fbad72}
+.release{border-left:1px solid var(--line);margin-left:4px;padding-left:13px;font:13px var(--mono);letter-spacing:0;color:var(--sub)}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:34px 0 26px}
+h1{font-size:clamp(33px,3.35vw,46px);line-height:1.1;letter-spacing:-.052em;font-weight:680}
+h1 span{color:var(--green)}
+.hero p{margin-top:11px;color:var(--sub);max-width:690px}
+.micro,.chip{font:600 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.micro{color:var(--green)}
+.hero .micro{margin-bottom:9px;display:flex;gap:8px;align-items:center}
+.dot{height:7px;width:7px;border-radius:50%;display:inline-block;background:#12a07d}
+.selector{display:flex;flex-direction:column;gap:6px}
+.selector select{font-size:14px;box-shadow:var(--shadow);padding:10px 34px 10px 12px;min-width:209px;background:#fff}
+.sub,small,.hint{color:var(--sub);font-size:13px}
+.small{font-size:12px}
+h2{font-size:18px;letter-spacing:-.45px;line-height:1.3}
+h3{font-size:15px;line-height:1.45;letter-spacing:-.15px}
+.grid{display:grid;grid-template-columns: minmax(0,.9fr) minmax(0,1.13fr);gap:20px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:17px;min-width:0}
+#editor{display:flex;flex-direction:column}
+.titlebar{padding:16px 21px;border-bottom:1px solid var(--line);gap:8px;min-height:66px;flex-wrap:wrap}
+#editor .titlebar{padding:13px 16px 13px 22px}
+#blocks{padding:9px 22px 2px;flex:1}
+.block{line-height:1.52;padding:15px 0 17px;font-size:14px}
+.block+.block{border-top:1px dashed #d2dedb}
+.block p{color:#3c5558;margin-top:8px;white-space:pre-wrap}
+.block .spread{gap:5px}
+.block strong{font-weight:650;letter-spacing:-.2px}
+.ordinal{font:12px var(--mono);color:#667a7d;min-width:19px}
+.locked{display:flex;align-items:center;gap:4px;color:var(--sub);font-size:12px}
+.locked svg{width:14px;height:14px}
+.mark{font-size:12px;display:flex;gap:8px;align-items:center;color:var(--green);font-weight:560}
+.toggle{position:relative;cursor:pointer;padding:3px 0}
+.toggle input{appearance:none;margin:0;width:36px;height:21px;border-radius:20px;background:#9aaba9;position:relative;cursor:pointer;transition:background .18s}
+.toggle input:checked{background:#007760}
+.toggle input:after{content:"";width:15px;height:15px;background:white;border-radius:50%;position:absolute;left:3px;top:3px;transition:transform .18s;box-shadow:0 1px 4px #0b303633}
+.toggle input:checked:after{transform:translateX(15px)}
+.block.removed p{color:#6a7172;text-decoration:line-through;text-decoration-color:#aa867d99}
+.block.removed .mark{color:var(--coral)}
+.promptfoot{border-top:1px solid var(--line);padding:14px 19px;background:#fafbf9;border-radius:0 0 17px 17px}
+.promptfoot .plain{padding:5px 6px}
+#evidence{display:flex;flex-direction:column;gap:15px;min-width:0}
+#snapshot{border-radius:17px;color:white;background:radial-gradient(ellipse at 95% 10%,#1b5151,transparent 75%),#0e3136;padding:20px 23px 21px}
+#snapshot .micro{color:#b4ddd7}
+#snapshot h2{font-size:21px;letter-spacing:-.5px;font-weight:600}
+#snapshot .status{border-radius:6px;background:#f9d5c4;color:#813014;font-size:12px;padding:4px 8px;font-weight:650;display:flex;align-items:center;gap:6px}
+#snapshot .status.ok{color:#075749;background:#b8f3d5}
+#snapshot .status.check{background:#fff3cd;color:#73520e}
+#snapshot .status svg{height:15px;width:15px}
+#snapshot .intro{font-size:13px;color:#c3d7d8;margin:7px 0 20px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:18px}
+.statgrid .value{font-size:30px;line-height:1.2;letter-spacing:-1.2px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:5px;font-weight:610}
+.value span{color:#c5dbdc;font-size:15px;font-weight:400;letter-spacing:-.4px}
+.statgrid .cap{color:#d3e3e2;font-size:13px}
+.rail{margin-top:9px;height:5px;border-radius:6px;background:#ffffff22;overflow:hidden}
+.rail i{display:block;height:100%;width:0%;border-radius:6px;background:#85efc3;transition:width .32s ease}
+.rail i.bad{background:#ffa984}
+#snapshot .rail.note i{background:#88c9f0}
+.statgrid .context{font-size:12px;color:#c2d8d8;margin-top:8px}
+#inspect{flex:1;display:flex;flex-direction:column;padding:17px 22px 18px}
+nav{display:flex;gap:19px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:15px}
+nav button{background:transparent;border:0;border-radius:0;font-size:14px;padding:0 1px 10px;min-height:34px;border-bottom:2px solid transparent;color:var(--sub)}
+nav button:hover{background:transparent;color:var(--ink)}
+nav button[aria-pressed=true]{color:var(--green);border-color:var(--green);font-weight:650}
+nav button span{font:11px var(--mono)}
+#tilelist{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+#tilelist button{font:12px var(--mono);background:#dff3e9;color:#076251;display:flex;flex-direction:column;gap:3px;padding:7px 1px;border:none;border-radius:7px;min-height:49px}
+#tilelist .miss{background:#ffebe0;color:#993717}
+#tilelist .partial{background:#fff0ca;color:#7b5000}
+#tilelist button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+#tilelist button:hover{transform:translateY(-2px)}
+#tilelist svg{width:14px;height:14px;stroke-width:2.4}
+#evidence .small svg{width:14px;height:14px}
+#detail{background:#f5f8f6;border:1px solid #e4ebe7;border-radius:10px;padding:13px 15px;flex:1}
+blockquote{font-size:14px;line-height:1.46;margin:7px 0 10px}
+.data{font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--sub)}
+.data b,.route{font:600 13px var(--mono);color:var(--ink)}
+.data b.bad,.bad{color:var(--coral)}
+.data b.good,.good{color:var(--green)}
+.ticket+.ticket{margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+#explainer{margin-top:10px}
+#matrix{margin-top:20px;overflow:hidden}
+#matrix .titlebar{padding:18px 22px;align-items:center}
+#matrix .sub{margin-top:4px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}
+th,td{padding:13px 20px;border-bottom:1px solid #e1e8e5}
+thead th{font-size:12px;color:var(--sub);font-weight:500;background:#f9fbfa}
+tbody tr:last-child>*{border:0}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:540}
+tr.active{background:#ebf8f1}
+tr.active th{box-shadow:inset 3px 0 0 var(--green)}
+tr button{font-size:14px;border:none;padding:0;background:transparent;text-align:left;min-height:26px}
+tr button:hover{color:var(--green);background:transparent;text-decoration:underline}
+tr small{font-weight:400;margin-left:8px}
+#methodline{padding:15px 22px;border-top:1px solid var(--line);background:#fcfdfa}
+footer{padding:24px 0 42px;font-size:13px;color:var(--sub)}
+footer a{color:var(--sub)}
+#detail mark{background:#ffe3b8;color:#623500;border-radius:4px;padding:0 2px}
+dialog{width:min(670px,95vw);border:0;border-radius:16px;box-shadow:0 20px 100px #0f353a4d;padding:0;color:var(--ink);max-height:88vh;background:white}
+dialog::backdrop{background:#08262b85;backdrop-filter:blur(3px)}
+dialog .titlebar{position:sticky;top:0;background:white;z-index:1}
+.inside{padding:18px 22px 24px;display:grid;gap:14px;overflow-wrap:anywhere}
+.inside p{font-size:14px;color:var(--sub)}
+.inside h3{margin-bottom:4px}
+pre,code{font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre{border-radius:10px;background:var(--soft);padding:15px;margin:0}
+textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-size:13px;border:1px solid #bbcfca;border-radius:8px;padding:10px;margin-top:5px}
+#config .item{padding:9px 12px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere;font-size:13px}
+#config .item+.item{margin-top:7px}
+#config .item label{display:flex;gap:7px;align-items:center}
+#config .item p{white-space:pre-wrap;font-size:13px;padding-top:4px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#122d32;color:white;border-radius:12px;padding:11px 18px;box-shadow:var(--shadow);z-index:5;text-align:center;pointer-events:none;max-width:92%}
+#toast:empty{display:none}
+@media(max-width:1060px){main,.nav,footer{width:calc(100% - 40px)}.grid{grid-template-columns:1fr 1.15fr;gap:14px}#tilelist{gap:4px}.statgrid{gap:10px}#snapshot,#inspect{padding:16px}.block{font-size:13px}#blocks{padding:7px 16px}.titlebar{padding:12px 14px}.nav .plain span{display:none}th,td{padding:11px}}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.hero{margin:26px 0 17px}.selector{flex-direction:row;align-items:center}.selector select{min-width:0}.block{font-size:14px}.nav .release{display:none}#blocks{padding:3px 18px}.block{padding:12px 0}.statgrid{gap:20px}#tilelist{gap:7px}#snapshot,#inspect{padding:19px}.controls{gap:5px}#editor .titlebar{min-height:auto}}
+@media(max-width:640px){main,.nav,footer{width:calc(100% - 24px)}.nav{height:62px}.brand{font-size:17px;gap:6px}.logo{width:29px;height:29px;padding:6px}.logo i:nth-child(2){height:17px}.nav .button,.nav button{padding:6px 8px}.nav .button span,.nav .btn svg{display:none}.nav .btn{font-size:12px}.nav{gap:6px}.nav .plain{display:none}.hero{margin:22px 3px 14px;gap:12px}.hero p{font-size:14px}.selector{width:100%;justify-content:space-between}#editor .titlebar,#matrix .titlebar{padding:12px 14px}.block{font-size:13px}#blocks{padding:1px 14px}.promptfoot{padding:10px 14px}.promptfoot .plain{font-size:12px;padding:6px 2px}#snapshot,#inspect{padding:15px}.statgrid{gap:10px}.statgrid .value{font-size:25px}.statgrid .cap,.statgrid .context{font-size:11px}#snapshot h2{font-size:18px}.value span{font-size:13px}nav{gap:15px}nav button{font-size:13px}#tilelist{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#tilelist button{min-height:42px;padding:4px}#detail{padding:11px}.titlebar h2{font-size:16px}#matrix{margin-top:14px}table{font-size:13px}.controls{gap:6px}.toggle{padding:8px 0}.inside{padding:15px}textarea,input[type=text],select{font-size:16px}.nav .btn{min-width:0}#methodline{padding:13px}#matrix tr small{display:none}#matrix table{white-space:normal}#matrix th,#matrix td{padding:10px 8px}#matrix th:nth-child(3),#matrix td:nth-child(3){display:none}#matrix tr button{text-align:left;font-size:13px}#matrix thead th{font-size:11px}}
+@media(max-width:370px){.nav .button{display:none}#snapshot .statgrid .context{display:none}.brand{font-size:16px}.titlebar{gap:4px}.titlebar .plain{font-size:12px}nav{gap:11px}.statgrid .value{font-size:21px}#snapshot h2{font-size:17px}#matrix th,#matrix td{padding:8px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
+<symbol id="restore" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 0 6M4 4v5h5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="miss" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="partial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 0 0 16z"/></symbol>
+<symbol id="repo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></symbol>
+</svg>
+<header><div class="nav">
+<div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ContributionBench<span class="release">v0.3.0</span></div>
+<div class="controls">
+<button class="plain help">How it works</button>
+<a class="button" aria-label="GitHub repository" href="https://github.com/ContributionBench/human-ai-contribution"><svg aria-hidden="true"><use href="#repo"/></svg><span>GitHub</span></a>
+<button class="btn" id="own">Use your prompt <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</div></div></header>
+<main>
+<div class="hero">
+<div><div class="micro"><i class="dot"></i>Prompt lab &nbsp;/&nbsp; Recorded API runs</div>
+<h1>Which instructions <span>matter?</span></h1>
+<p>Toggle a rule or example to see how it changes support ticket routing. Replay 1,760 real model responses on fictional tickets, right in your browser.</p></div>
+<label class="selector"><span class="micro">Model</span><select id="model"><option value="all">All four models</option></select></label>
+</div>
+<noscript>This page needs JavaScript to replay the recorded responses.</noscript>
+<div class="grid">
+<section id="editor" class="panel">
+<div class="titlebar"><h2>Prompt blocks</h2><button class="plain" id="reset"><svg aria-hidden="true"><use href="#restore"/></svg>Restore full prompt</button></div>
+<div id="blocks">
+<div class="block"><div class="spread"><div class="inline"><span class="ordinal">01</span><strong>Core instructions</strong></div><span class="locked"><svg aria-hidden="true"><use href="#lock"/></svg>Locked</span></div><p id="base"></p></div>
+<div class="block" id="ruleBlock"><div class="spread"><div class="inline"><span class="ordinal">02</span><strong>Billing rule</strong></div><label class="toggle mark"><span></span><input type="checkbox" role="switch" aria-label="Keep billing rule" id="rule"></label></div><p id="billing"></p></div>
+<div class="block" id="exampleBlock"><div class="spread"><div class="inline"><span class="ordinal">03</span><strong>Example</strong></div><label class="toggle mark"><span></span><input type="checkbox" role="switch" aria-label="Keep example" id="example" checked></label></div><p id="sample"></p></div>
+</div>
+<div class="promptfoot spread"><button class="plain" id="copy"><svg aria-hidden="true"><use href="#copyIcon"/></svg>Copy prompt</button><button class="btn" id="replay"><svg aria-hidden="true"><use href="#play"/></svg>Replay search</button></div>
+</section>
+<div id="evidence">
+<section id="snapshot" aria-live="polite">
+<div class="spread"><h2 id="headline"></h2><span id="status" class="status"></span></div>
+<p class="intro" id="intro"></p>
+<div class="statgrid">
+<div><div class="cap">Development</div><div class="value" id="dev"></div><div class="rail"><i></i></div><div class="context">8 tickets</div></div>
+<div><div class="cap">Held-out</div><div class="value" id="verify"></div><div class="rail"><i></i></div><div class="context">12 new tickets</div></div>
+<div><div class="cap">Tokens saved</div><div class="value" id="tokens"></div><div class="rail note"><i></i></div><div class="context">Per API request</div></div>
+</div>
+</section>
+<section id="inspect" class="panel" aria-label="Ticket explorer">
+<nav aria-label="Inspect records"><button data-split="verification">Held-out</button><button data-split="development">Development</button><button data-split="pair">Fact pairs</button></nav>
+<div class="spread"><h3 id="overview"></h3><span class="sub small" id="key"></span></div>
+<div id="tilelist"></div><div id="detail" aria-live="polite"></div>
+<p id="explainer" class="sub small"></p>
+</section>
+</div></div>
+<section id="matrix" class="panel">
+<div class="titlebar"><div><h2>Compare all four prompts</h2><p class="sub">Pick a row to load that prompt. Each model answered each ticket twice.</p></div>
+<button id="export"><svg aria-hidden="true"><use href="#down"/></svg>Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Keep</th><th>Tokens saved</th><th>Development</th><th>Held-out</th><th>Fact pairs</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="methodline" class="sub"></p>
+</section>
+</main>
+<footer class="spread">
+<div class="controls"><button class="plain help">How it works</button><a href="https://github.com/ContributionBench/human-ai-contribution/blob/main/docs/lab.md">Data &amp; methods</a><a href="https://contributionbench.github.io/human-ai-contribution/calculator.html">Influence calculator</a></div>
+<div class="controls"><a href="https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.3.0/ContributionBench-Lab.html">Download offline lab</a><a href="https://github.com/ContributionBench/human-ai-contribution">GitHub</a></div>
+</footer>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="titlebar"><h2 id="guideTitle">How this replay works</h2><button class="close">Close</button></div>
+<div class="inside">
+<div><h3>1. Choose on eight development tickets</h3><p>The full prompt, the rule alone and the example alone all get every route right. Removing both loses half the correct answers. The optimizer chooses the shortest passing prompt in characters, keeping only the example alongside the locked instructions.</p></div>
+<div><h3>2. Freeze the choice, then test on twelve new tickets</h3><p id="guideResult"></p><p>The other cuts are available here for inspection. Picking one after seeing these results requires a fresh verification set.</p></div>
+<div><h3>3. Change a fact and look for a change in the answer</h3><p>In a separate follow-up, each pair differs in a billing detail. A model passes a pair only if it routes both tickets correctly on both runs. The total counts model and pair combinations. A fifth, compressed rule and four extra control tickets appear in the CSV and the table below.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Follow-up</th><th>Fact pairs</th><th>Control answers</th></tr></thead><tbody id="extra"></tbody></table></div>
+<p>Compressed rule used with the core instructions</p><pre id="compressed"></pre>
+<p>Green checks mean every run passed, split circles mean mixed results and crosses mean every run failed. Token savings use the API's reported input counts for the same ticket. These small, constructed examples illustrate one workflow. They cannot establish general model quality or human authorship.</p>
+<button class="btn close">Explore the tickets</button></div></dialog>
+<dialog id="config" aria-labelledby="configTitle">
+<div class="titlebar"><h2 id="configTitle">Build a test for your prompt</h2><button class="close">Close</button></div>
+<div class="inside">
+<p>Prepare a local project for the Python CLI. The browser keeps your text on this page. It makes no model calls. This starter supports plain paragraphs and one exact answer per input.</p>
+<label><strong>1. Paste your reusable instructions</strong><textarea id="source" rows="5" maxlength="24000" autocomplete="off" spellcheck="false" placeholder="Separate removable sections with a blank line."></textarea></label>
+<div class="spread"><button id="seed">Load sample</button><button class="plain" id="clear">Clear all</button></div>
+<div><h3>2. Lock required paragraphs</h3><p id="blockHint"></p><div id="preview"></div></div>
+<div><h3>3. Add two different test cases</h3><p>The CLI appends each input on a new line. Keep the answer out of the input. Add more cases to the downloaded file before relying on results.</p></div>
+<label>Development input<input id="d" type="text" autocomplete="off" maxlength="4000"></label>
+<label>Expected answer<input id="da" type="text" autocomplete="off" maxlength="1000"></label>
+<label>Held-out input<input id="v" type="text" autocomplete="off" maxlength="4000"></label>
+<label>Expected held-out answer<input id="va" type="text" autocomplete="off" maxlength="1000"></label>
+<div class="flex"><button id="manifest" class="btn">Save blocks.json</button><button id="cases">Save cases.jsonl</button></div>
+<p id="warning" role="status"></p>
+<div><h3>4. Preview the cost locally</h3><p>After <a href="https://github.com/ContributionBench/human-ai-contribution#install-the-python-toolkit" target="_blank" rel="noopener">installing ContributionBench</a>, run this in the folder with both files.</p></div>
+<pre>contributionbench optimize blocks.json --tests cases.jsonl --model gpt-6.3-astra --budget 5 --html report.html</pre>
+<p>For live testing, set OPENAI_API_KEY in your terminal and add <code>--execute</code>. That sends the selected prompt variants and inputs to OpenAI and can incur charges. Review the preview first. For Markdown, use <code>contributionbench split</code>.</p>
+</div></dialog>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const data=__ROUTING__;
+const $=id=>document.getElementById(id);
+const tpl=data.templates, models=Object.keys(data.options), names=['GPT-6 Luna','GPT-6.1 Terra','GPT-6.2 Sol','GPT-6.3 Astra'];
+const labels={'11':'Rule + example','01':'Example only','10':'Rule only','00':'Core only','C':'Compressed rule'};
+const route={P:'PINE',R:'RIVER',M:'MAPLE'}, masks=['11','01','10','00'];
+const splitBy=name=>data.cases.filter(c=>c.split===name);
+const dev=splitBy('development'), held=splitBy('verification'), pairs=splitBy('pair'), controls=splitBy('control');
+const batches={development:dev.map(c=>[c]),verification:held.map(c=>[c]),pair:pairs.filter((_,i)=>i%2===0).map((c,i)=>[c,pairs[i*2+1]])};
+let split='verification',selected=4,mask='01',modelIndices=[0,1,2,3],timer;
+const icon=s=>'<svg aria-hidden="true"><use href="#'+s+'"/></svg>';
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pad=n=>String(n).padStart(2,'0');
+const fraction=([ok,n])=>ok+' / '+n;
+function notify(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',2600)}
+function get(c,m){return modelIndices.flatMap(i=>[...c.outcomes[m][1].slice(2*i,2*i+2)]).map(k=>route[k])}
+function score(cases,m){
+  const n=cases.length*modelIndices.length*2;
+  return [cases.reduce((sum,c)=>sum+get(c,m).filter(x=>x===c.expected).length,0),n];
+}
+function pairScore(m){
+  return [batches.pair.reduce((n,b)=>n+modelIndices.filter(i=>b.every(c=>c.outcomes[m][1].slice(i*2,2*i+2)===c.expected[0].repeat(2))).length,0),12*modelIndices.length];
+}
+const saved=m=>dev[0].outcomes['11'][0]-dev[0].outcomes[m][0];
+function meter(id,[n,total],suffix){
+  const x=$(id),bar=x.nextElementSibling.firstElementChild;
+  x.innerHTML=n+'<span>'+(suffix||'/ '+total)+'</span>';
+  bar.style.width=(n/total*100)+'%';
+  bar.classList.toggle('bad',n<total&&id!=='tokens');
+}
+function summary(){
+  const d=score(dev,mask),h=score(held,mask),errors=h[1]-h[0];
+  $('headline').textContent=errors?errors+' new '+(errors===1?'error':'errors'):'No new errors';
+  $('status').className='status'+(errors?'':' ok');
+  $('status').innerHTML=icon(errors?'miss':'ok')+({'11':'Full prompt','01':'Cut rejected','10':'Matches full','00':'Failed development'})[mask];
+  $('intro').textContent=({
+   '11':'The full prompt got every held-out route right. Try removing the billing rule.',
+   '01':'The example passed development, then missed exceptions on new tickets.',
+   '10':'Every held-out route matches. Retest this alternative on fresh cases before use.',
+   '00':'Cutting both blocks already loses correct answers on development tickets.'
+  })[mask];
+  meter('dev',d);meter('verify',h);meter('tokens',[saved(mask),saved('00')],'/ '+saved('00'));
+  $('tokens').nextElementSibling.title='Share of the 58 removable input tokens';
+  $('guideResult').textContent='With this model selection the example-only prompt gets '+fraction(score(held,'01'))+' held-out responses right. The full prompt gets '+fraction(score(held,'11'))+'. With every check protected, a single new failure rejects a cut.';
+}
+function ticketText(c,other){
+  if(!other)return esc(c.ticket);
+  const a=c.ticket.split(' '),b=other.ticket.split(' ');
+  let start=0,end=0;
+  while(start<Math.min(a.length,b.length)&&a[start]===b[start])start++;
+  while(end<Math.min(a.length,b.length)-start&&a[a.length-1-end]===b[b.length-1-end])end++;
+  return a.map((s,i)=>i>=start&&i<a.length-end?'<mark>'+esc(s)+'</mark>':esc(s)).join(' ');
+}
+function distribution(c,m){
+  const runs=get(c,m),counts={};
+  for(const x of runs)counts[x]=(counts[x]||0)+1;
+  return Object.entries(counts).map(([name,n])=>'<b class="'+(name===c.expected?'good':'bad')+'">'+name+' '+n+'/'+runs.length+'</b>').join(' · ');
+}
+function ticket(c,other){
+  return '<div class="ticket"><div class="data"><span>Ticket '+esc(c.id.toUpperCase())+'</span><span>Expected <b>'+esc(c.expected)+'</b></span></div><blockquote>'+ticketText(c,other)+'</blockquote><div class="data"><span>Full '+distribution(c,'11')+'</span><span>Selected '+distribution(c,mask)+'</span></div></div>';
+}
+function inspect(index){
+  selected=index;
+  const batch=batches[split][index];
+  [...$('tilelist').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===selected));
+  $('detail').innerHTML=batch.map((c,i)=>ticket(c,batch[1-i])).join('');
+  $('explainer').textContent=split==='pair'?'Highlighted words change the correct route. Each model must get both tickets right twice to pass a pair.':(split==='verification'?'These tickets were held back from selection. ':'Only these eight tickets decided the proposed cut. ')+'Select a tile to compare answers.';
+}
+function explorer(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.split===split));
+  const groups=batches[split],scores=groups.map(g=>score(g,mask));
+  const failures=scores.filter(([n,t])=>n<t).length;
+  $('key').textContent=2*modelIndices.length+' responses per ticket';
+  $('overview').textContent=(split==='pair'?fraction(pairScore(mask))+' model-pairs passed':(failures?failures+' of '+groups.length+' tickets with errors':'All '+groups.length+' tickets correct'));
+  $('tilelist').replaceChildren(...scores.map(([n,t],i)=>{
+    const el=document.createElement('button'),kind=n===0?'miss':n===t?'ok':'partial';
+    el.innerHTML=icon(kind)+pad(i+1);
+    el.className=kind;el.title=el.ariaLabel=(split==='pair'?'Pair ':'Ticket ')+(i+1)+', '+n+' of '+t+' correct';
+    el.onclick=()=>inspect(i);return el;
+  }));
+  if(selected<0)selected=Math.max(0,scores.findIndex(([n,t])=>n<t));
+  inspect(selected);
+}
+function table(){
+  $('rows').innerHTML=masks.map(m=>'<tr class="'+(m===mask?'active':'')+'"><th scope="row"><button data-mask="'+m+'" aria-pressed="'+(m===mask)+'">'+labels[m]+(m===mask?icon('ok'):'')+'</button>'+(m==='01'?'<small>Dev pick</small>':'')+'</th><td>'+saved(m)+'</td><td>'+fraction(score(dev,m))+'</td><td class="'+(score(held,m)[0]===score(held,'11')[0]?'good':'bad')+'">'+fraction(score(held,m))+'</td><td>'+fraction(pairScore(m))+'</td></tr>').join('');
+  $('extra').innerHTML=[...masks,'C'].map(m=>'<tr><th scope="row">'+labels[m]+'</th><td>'+fraction(pairScore(m))+'</td><td>'+fraction(score(controls,m))+'</td></tr>').join('');
+  document.querySelectorAll('[data-mask]').forEach(b=>b.onclick=()=>{
+    choose(b.dataset.mask);
+    $('editor').scrollIntoView({block:'start'});$('rule').focus({preventScroll:true});
+  });
+  $('methodline').textContent='Both single cuts passed development. Removing both lost '+(score(dev,'11')[0]-score(dev,'00')[0])+' correct answers. The example can stand in for the rule on simple cases, but misses the difference between a hold and a settled charge.';
+}
+function choose(m){
+  mask=m;
+  ['rule','example'].forEach((id,i)=>{
+    const keep=m[i]==='1';
+    $(id).checked=keep;
+    $(id).previousElementSibling.textContent=keep?'Kept':'Removed';
+    $(id+'Block').classList.toggle('removed',!keep);
+  });
+  summary();explorer();table();
+}
+function save(name,content,type){
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function showHelp(){$('guide').showModal();$('guide').scrollTop=0}
+$('base').textContent=tpl['00'];
+$('billing').textContent=tpl['10'].slice(tpl['00'].length).trim();
+$('sample').textContent=tpl['01'].slice(tpl['00'].length).trim();
+$('compressed').textContent=tpl.C.slice(tpl['00'].length).trim();
+names.forEach((s,i)=>$('model').add(new Option(s,models[i])));
+$('model').onchange=()=>{
+  modelIndices=$('model').value==='all'?[0,1,2,3]:[models.indexOf($('model').value)];
+  choose(mask);
+};
+for(const id of ['rule','example'])$(id).onchange=()=>choose(String(+$('rule').checked)+String(+$('example').checked));
+$('reset').onclick=()=>choose('11');
+$('replay').onclick=()=>{
+  split='verification';selected=-1;
+  choose(masks.filter(m=>score(dev,m)[0]===score(dev,'11')[0]).sort((a,b)=>tpl[a].length-tpl[b].length)[0]);
+  showHelp();
+};
+document.querySelectorAll('.help').forEach(el=>el.onclick=showHelp);
+document.querySelectorAll('.close').forEach(el=>el.onclick=()=>el.closest('dialog').close());
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{split=b.dataset.split;selected=-1;explorer()});
+$('copy').onclick=async()=>{
+  const text=tpl[mask];
+  try{await navigator.clipboard.writeText(text);notify('Selected prompt copied.')}
+  catch{
+    const box=document.createElement('textarea');box.value=text;box.style.position='fixed';box.style.top='0';document.body.append(box);box.select();
+    try{if(!document.execCommand('copy'))throw Error();notify('Selected prompt copied.')}
+    catch{save('prompt.txt',text,'text/plain');notify('Saved the selected prompt as a text file.')}
+    finally{box.remove();$('copy').focus()}
+  }
+};
+$('export').onclick=()=>{
+  const lines=[['model','ticket_id','split','prompt','run','expected','observed','correct','input_tokens','tokens_saved','ticket']];
+  for(const c of data.cases)for(const m of Object.keys(c.outcomes))for(const i of modelIndices)for(let j=0;j<2;j++){
+    const [tokens,observed]=c.outcomes[m],result=route[observed[i*2+j]];
+    lines.push([models[i],c.id,c.split,labels[m],j+1,c.expected,result,Number(c.expected===result),tokens,c.outcomes['11'][0]-tokens,c.ticket]);
+  }
+  save('routing-'+$('model').value+'.csv',lines.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
+  notify('Exported '+(lines.length-1).toLocaleString('en-US')+' recorded responses.');
+};
+let blocks=[];
+const answerCases=()=>['d','v'].map(id=>({id:id+'1',split:id==='d'?'dev':'verify',input:$(id).value,expected:{answer:$(id+'a').value.trim()}}));
+function validate(){
+  const [d,v]=answerCases(),optional=blocks.filter(b=>!b.locked).length;
+  const invalidAnswer=[d,v].some(c=>/[\0\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/.test(c.expected.answer));
+  const issue=invalidAnswer?'Enter one line per expected answer.':d.input.includes('\0')||v.input.includes('\0')?'Remove NUL characters from the inputs.':!optional?'Unlock at least one removable paragraph.':optional>16?'Keep at most 16 paragraphs optional for this starter.':!d.input.trim()||!v.input.trim()||!d.expected.answer||!v.expected.answer?'Fill both inputs and answers to export.':d.input.trim()===v.input.trim()?'Use different inputs for development and verification.':'';
+  $('warning').textContent=issue||'Ready. Save both files in the same folder. They contain your text.';
+  $('manifest').disabled=$('cases').disabled=!!issue;
+}
+function preview(){
+  const raw=$('source').value;
+  $('preview').replaceChildren();blocks=[];
+  const fence=/^[ \t]*(?:\x60{3}|~{3}|#{1,6}\s)/m.test(raw);
+  const starts=[];
+  for(const m of raw.matchAll(/\n(?:[ \t]*\n)+(?=[ \t]*\S)/g)){
+    if(starts.length||raw.slice(0,m.index).trim())starts.push(m.index);
+    if(starts.length>=64)break;
+  }
+  if(fence||!starts.length||starts.length>=64||raw.includes('\0')){
+    $('blockHint').textContent=fence?'Use the CLI splitter for Markdown headings or code fences.':'Use 2 to 64 plain paragraphs separated by blank lines. The first stays locked.';validate();return;
+  }
+  const edges=[0,...starts,raw.length];
+  $('blockHint').textContent='The first stays locked. Check each paragraph that must remain. Editing the prompt resets these locks.';
+  for(let i=0;i<edges.length-1;i++){
+    const text=raw.slice(edges[i],edges[i+1]),id='b'+pad(i+1);
+    const block={id,text,locked:!i||/\b(must|required|never|always|do not|output format)\b|必须|不得|务必|禁止|输出格式/i.test(text)};
+    blocks.push(block);
+    const item=document.createElement('div'),label=document.createElement('label'),box=document.createElement('input'),p=document.createElement('p');
+    item.className='item';box.type='checkbox';box.checked=block.locked;box.disabled=!i;
+    box.onchange=()=>{block.locked=box.checked;validate()};
+    label.append(box,'Lock paragraph '+(i+1));p.textContent=text.trim();item.append(label,p);$('preview').append(item);
+  }
+  validate();
+}
+$('own').onclick=()=>{$('config').showModal();$('config').scrollTop=0};
+$('source').oninput=preview;
+for(const id of ['d','da','v','va'])$(id).oninput=validate;
+$('seed').onclick=()=>{
+  $('source').value=[tpl['00'],$('billing').textContent,$('sample').textContent].join('\n\n');
+  for(const [id,c] of [['d',dev[0]],['v',held[4]]]){
+    $(id).value='Ticket: '+c.ticket;$(id+'a').value=c.expected;
+  }
+  preview();
+};
+$('clear').onclick=()=>{for(const id of ['source','d','da','v','va'])$(id).value='';preview();$('source').focus()};
+$('manifest').onclick=()=>save('blocks.json',JSON.stringify({blocks},null,2)+'\n','application/json');
+$('cases').onclick=()=>save('cases.jsonl',answerCases().map(c=>JSON.stringify(c)).join('\n')+'\n','application/x-ndjson');
+preview();choose('01');
+</script>
+</body>
+</html>

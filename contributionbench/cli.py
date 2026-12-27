@@ -1,4 +1,4 @@
-"""Command line for offline attribution, local GGUF inference and replay."""
+"""Debug prompt changes on test cases, measure influence and replay model runs."""
 
 from __future__ import annotations
 
@@ -62,6 +62,9 @@ def _parser():
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     actions = p.add_subparsers(dest="action", required=True)
     add_commands(actions)
+    from .optimize_cli import add_commands as add_optimizer
+
+    add_optimizer(actions)
     demo = actions.add_parser(
         "demo", help="Explore a saved model trace, entirely offline."
     )
@@ -376,6 +379,10 @@ def main(argv=None):
     parser = _parser()
     args = parser.parse_args(argv)
     try:
+        if args.action in ("split", "optimize", "lab"):
+            from .optimize_cli import run
+
+            return run(args)
         _run(args)
     except (ValueError, OSError, ImportError, RuntimeError, RecursionError) as err:
         print(f"contributionbench: {err}", file=sys.stderr)

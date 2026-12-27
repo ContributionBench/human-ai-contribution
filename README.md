@@ -1,8 +1,56 @@
 # ContributionBench
 
+**Which parts of your prompt can you remove without breaking the answer?** Lock the instructions you need, test the rest in combinations, then check the shortest passing version on fresh cases.
+
+[**Try Prompt Lab**](https://contributionbench.github.io/human-ai-contribution/) · [Download the offline demo](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.3.0/ContributionBench-Lab.html) · [Use your own prompt](#test-your-own-prompt) · [Influence calculator](https://contributionbench.github.io/human-ai-contribution/calculator.html)
+
+[![Prompt Lab shows a billing rule crossed out. Development still scores 64 of 64, but the cut fails on 53 held-out responses.](docs/lab.webp)](https://contributionbench.github.io/human-ai-contribution/)
+
+**Try it in 30 seconds.** Open the lab and look at ticket 05. The customer sees one settled charge and one pending hold. With only the example to guide them, all eight responses send the ticket to the wrong queue. Turn **Billing rule** back on. All eight now get it right. Under **Fact pairs**, see what happens when the second payment actually settles.
+
+The demo replays 1,760 recorded API responses from GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra. It works without a key or installation. The page sends no prompts to a server.
+
+| Task | What the search removed | Held-out result |
+| --- | --- | --- |
+| [Support tickets](docs/lab.md) | A billing rule worth 43 input tokens per request | **Rejected**. Correct responses fell from 96/96 to 43/96. |
+| [Event registration](examples/registration/README.md) | A venue description, 25.8% of the fixed prompt's characters | **Verified**. Both versions passed 192/192 checks. |
+
+Each example uses 8 fictional development cases, 12 verification cases and two runs per model. Registration checks two decisions per response. These are small, reproducible examples. A passing result applies to the checks and cases you supplied.
+
+## Install the Python toolkit
+
+Use Python 3.10 or newer. The core toolkit and OpenAI adapter use the standard library. From a checkout, you can also run `python -m contributionbench` in place of `contributionbench` without installing.
+
+```sh
+python -m pip install https://github.com/ContributionBench/human-ai-contribution/archive/refs/tags/v0.3.0.zip
+contributionbench lab --init routing
+contributionbench optimize routing/blocks.json --tests routing/cases.jsonl \
+    --observations routing/gpt-6.3-astra.json --html report.html
+```
+
+Open `report.html` to inspect the rejected change offline. For Astra, the proposed prompt passed 16/16 development checks, then fell from 24/24 to 10/24 on verification. Use new output paths on subsequent runs. Run `contributionbench lab` to open a local copy of the interactive demo.
+
+## Test your own prompt
+
+1. Choose **Use your prompt** in the [lab](https://contributionbench.github.io/human-ai-contribution/) to create `blocks.json` and `cases.jsonl`. For Markdown, use `contributionbench split prompt.md --json blocks.json`. Review the [block boundaries and locks](docs/blocks.md).
+2. Add [test cases](docs/suites.md). Use exact answers, one line per check. Include realistic exceptions and keep related cases in the same split. For your own grader, use the [Python callback](docs/suites.md#run-an-offline-example-in-python).
+3. Preview the request count and estimated cost locally. This command needs no key.
+
+```sh
+contributionbench optimize blocks.json --tests cases.jsonl --model gpt-6.3-astra \
+    --budget 5 --repeats 2 --html results.html --markdown review.md \
+    --trace scores.json --write-prompt shorter.txt --check
+```
+
+For a paid run, [review the data sent and budget assumptions](docs/hosted.md), set `OPENAI_API_KEY` in your environment and add `--execute`. The CLI sends prompt variants and inputs to OpenAI. Expected answers stay local. Keep your files private.
+
+The search evaluates a bounded set of combinations, picks the shortest eligible template by character count, then tests that one choice against the original. By default, losing any previously correct check rejects the cut. `--check` exits with code 1 on rejection. Only a verified reduction writes `shorter.txt`. Reuse the numeric trace offline with `--observations scores.json` in place of the model, budget and execution flags. Reusing a trace does not create a fresh verification set.
+
+## Measure influence on an existing answer
+
 **Paste your prompt and the AI's answer to estimate how much the prompt influenced the wording.** See which passages account for the change. You can also compare two prompts against the same answer or give key passages more weight.
 
-[**Download the offline calculator**](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.2.1/ContributionBench-Calculator.html) · [How the score works](docs/calculator.md) · [Run a local model](docs/local-models.md)
+[**Download the offline calculator**](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.3.0/ContributionBench-Calculator.html) · [How the score works](docs/calculator.md) · [Run a local model](docs/local-models.md)
 
 Open the downloaded HTML in your browser, choose **Clear both**, paste the two texts and click **Measure influence**. No installation, API key or uploads. The built-in estimate uses character patterns and can miss ideas expressed in different words.
 
@@ -14,16 +62,7 @@ Choose **Compare** on a built-in example to see actual recorded results from Qwe
 
 **Try a case where the score can mislead.** The calculation example gives the correct answer, 323, to 17 × 19. The wording estimate is 0%. The three saved model scores range from −23.2% to +45.0%. To test whether a prompt improves correctness, [grade actual answers](#evaluate-a-function).
 
-## Install the Python toolkit
-
-Python 3.10 or newer is required. The basic toolkit uses the standard library.
-
-```sh
-python -m pip install https://github.com/ContributionBench/human-ai-contribution/archive/refs/heads/main.zip
-contributionbench calculator
-```
-
-From a source checkout, use `python -m contributionbench calculator` without installing anything. Save a copy with `contributionbench calculator --html influence.html`.
+Run `contributionbench calculator` to open a local copy, or save it with `contributionbench calculator --html influence.html`.
 
 ### Score your own text with a language model
 
@@ -124,6 +163,6 @@ Start with `--method loo` to remove one field at a time. Use `--method exact` to
 
 The standard toolkit runs locally. The field audit report contains IDs and numbers. The calculator displays your pasted text locally and offers a numeric export without the text. Prompt export writes the original text, and a callback you supply can send data elsewhere. Choose anonymous IDs if sharing a report. Keep input files and traces private.
 
-Run `python -B -S -m unittest discover -s tests` for the toolkit tests. Node.js enables the JavaScript estimator tests. [CI](.github/workflows/tests.yml) also checks the installed package, Chromium interactions and research replay. The [native CPU tests](docs/local-models.md#run-the-optional-cpu-tests) require a local checkpoint. See [changes in 0.2.1](CHANGELOG.md). The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
+Run `python -B -S -m unittest discover -s tests` for the toolkit tests. Node.js enables the JavaScript estimator tests. [CI](.github/workflows/tests.yml) also checks the installed package, Chromium interactions and research replay. The [native CPU tests](docs/local-models.md#run-the-optional-cpu-tests) require a local checkpoint. See [changes in 0.3.0](CHANGELOG.md). The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
 
 The toolkit code is [MIT licensed](contributionbench/LICENSE). The grant excludes data files, third-party models, and the archived research. [License scope](LICENSING.md)

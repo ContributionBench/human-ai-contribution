@@ -1,0 +1,1593 @@
+{
+  "schema": "contributionbench.suite.v1",
+  "fingerprint": "f269606d2e5126ab55060d059027f503e9277c4eb49b3749a57f588cb9d548b4",
+  "model": "gpt-6-luna",
+  "repeats": 2,
+  "max_masks": 32,
+  "rows": [
+    {
+      "id": "booking-01",
+      "mask": "000",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "000",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "001",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "001",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "010",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "010",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "011",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "011",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "100",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "100",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "101",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "101",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-01",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "000",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "000",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "001",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "001",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "010",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "010",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "011",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "011",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "100",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "100",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "101",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "101",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-02",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "000",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "000",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "001",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "001",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "010",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "010",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "011",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "011",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "100",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "100",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "101",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "101",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-03",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "000",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "000",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "001",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "001",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "010",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "010",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "011",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "011",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "100",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "100",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "101",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "101",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-04",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "000",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "000",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "001",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "001",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "010",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "010",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "011",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "011",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "100",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "100",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "101",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "101",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-05",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "000",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "000",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "001",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "001",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "010",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "010",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "011",
+      "repeat": 1,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "011",
+      "repeat": 2,
+      "scores": {
+        "admission": 0,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "100",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "100",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "101",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "101",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-06",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "000",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "000",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "001",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "001",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "010",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "010",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "011",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "011",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "100",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "100",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "101",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "101",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 0
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-07",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "000",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "000",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "001",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "001",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "010",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "010",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "011",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "011",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "100",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "100",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "101",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "101",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-08",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-09",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-09",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-09",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-09",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-10",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-10",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-10",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-10",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-11",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-11",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-11",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-11",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-12",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-12",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-12",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-12",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-13",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-13",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-13",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-13",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-14",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-14",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-14",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-14",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-15",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-15",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-15",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-15",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-16",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-16",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-16",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-16",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-17",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-17",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-17",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-17",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-18",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-18",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-18",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-18",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-19",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-19",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-19",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-19",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-20",
+      "mask": "110",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-20",
+      "mask": "110",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-20",
+      "mask": "111",
+      "repeat": 1,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    },
+    {
+      "id": "booking-20",
+      "mask": "111",
+      "repeat": 2,
+      "scores": {
+        "admission": 1,
+        "badge": 1
+      }
+    }
+  ]
+}

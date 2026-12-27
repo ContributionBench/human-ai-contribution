@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Prompt influence · ContributionBench</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#142b32;--dim:#52686b;--line:#d9e3e1;--teal:#006b59;--pos:#006a55;--neg:#a13c26;--mono:ui-monospace,'Cascadia Code','Liberation Mono',monospace}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+header{border-bottom:1px solid var(--line);background:#fff}
+nav,main{width:min(1120px,92vw);margin:auto}
+nav,.row,.brand,.small,.chips,.end{display:flex;align-items:center;gap:12px}
+nav,.row{justify-content:space-between}nav{height:65px}.brand{font-weight:740;letter-spacing:-.6px;font-size:19px;gap:9px}.brand svg{width:31px}
+.small{gap:7px;color:var(--teal);font-size:13px;font-weight:550}.end{gap:21px}
+main{padding:31px 0 42px}.lead{align-items:flex-end;margin-bottom:24px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,3.5vw,42px);line-height:1.15;letter-spacing:-1.75px;font-weight:650}h2{font-size:19px;letter-spacing:-.48px}h3{font-size:15px}
+.lead p{color:var(--dim);font-size:16px;margin-top:6px}
+button,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}
+button{background:transparent;border:0;padding:0;color:var(--teal);font-weight:600;font-size:14px}
+button:disabled{cursor:default;opacity:.55}
+button:hover:not(:disabled){text-decoration:underline}
+:focus-visible{outline:3px solid #247dab;outline-offset:3px}
+select,.quiet{padding:8px 11px;background:white;border:1px solid #cddbd7;border-radius:8px;font-size:14px;max-width:100%}
+select:hover,.quiet:hover{border-color:var(--teal)}.quiet{color:var(--ink)}
+.chips{gap:9px;color:var(--dim);font-size:14px}.chips select{color:var(--ink)}
+.layout{display:grid;grid-template-columns:1fr 1.04fr;gap:21px;align-items:start}
+.panel,dialog{padding:24px;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 8px #142b3204}
+.panel{min-width:0}.input .row:first-child{margin-bottom:16px}
+label{font-weight:640}.counter,.note,.tip{font-size:13px;color:var(--dim);font-weight:400}
+.counter,.num{font-variant-numeric:tabular-nums}
+textarea{display:block;width:100%;resize:vertical;min-height:90px;height:127px;border:1px solid #cbd8d5;border-radius:10px;line-height:1.55;padding:13px 14px;color:#1a3237;background:#fcfdfd;margin:7px 0 17px}
+#output{height:146px}textarea:focus{outline:2px solid #3b9285;outline-offset:0;background:#fff}textarea::placeholder{color:#788988}
+summary{font-weight:600;color:var(--teal);font-size:14px}summary:hover{text-decoration:underline}
+summary span{font-size:13px;color:var(--dim);font-weight:400;margin-left:5px}details p{margin:9px 0}
+#baseBox{margin-bottom:17px}#baseBox[open]{margin-bottom:2px}
+#go{display:flex;align-items:center;justify-content:center;width:100%;gap:12px;background:var(--teal);color:white;border-radius:10px;padding:13px;margin-bottom:11px;font-size:16px;font-weight:620}
+#go:hover:not(:disabled){background:#005244;text-decoration:none}
+#engine{font-size:13px;min-height:33px;padding:6px 8px;max-width:65%}
+#blank{min-height:315px;display:grid;align-content:center;text-align:center;gap:8px;color:var(--dim);padding:22px}
+#blank strong{font-size:19px;color:var(--ink)}
+#status{margin:0 0 13px;padding:10px 12px;border-radius:7px;background:#fff0e8;color:#873820;overflow-wrap:anywhere}
+.big{font-size:clamp(52px,5vw,69px);line-height:1.1;letter-spacing:-3.2px;font-weight:600;margin:13px 0 5px;overflow-wrap:anywhere}
+.plus{color:var(--pos)}.minus{color:var(--neg)}
+#explanation{color:var(--dim);font-size:15px}
+.measures{padding:17px 0;display:grid;gap:10px}
+.measure{display:grid;grid-template-columns:117px 1fr 102px;gap:10px;align-items:center;font-size:13px;color:var(--dim)}
+.measure b{text-align:right;font:13px var(--mono);color:var(--ink)}.track{background:#edf2f1;height:9px;border-radius:4px;overflow:hidden}
+.track div{height:100%;background:#879b9f;border-radius:4px}
+#conditioned{background:#13947c}
+.callout{background:#eff6f4;color:#315952;font-size:13px;padding:10px 13px;border-radius:9px}
+#priorityNotice{margin-bottom:14px}
+.block{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+#passages{list-style:none;padding:0;margin:10px 0}.passage{display:grid;grid-template-columns:1fr auto;gap:13px;padding:9px 0;align-items:baseline;font-size:14px}.passage+.passage{border-top:1px solid #ebf0ef}
+.passage span{overflow-wrap:anywhere;white-space:pre-wrap;padding-left:10px;border-left:3px solid #bbccca}
+.passage b{font:600 13px var(--mono);text-align:right;min-width:68px;overflow-wrap:anywhere}
+.passage select{font-size:13px;padding:5px 6px}.passage span.up{border-color:#33a08b}.passage span.down{border-color:#d57a60}
+#weighted{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px}#weighted strong{font-size:23px}
+#download{display:flex;align-items:center;gap:6px}
+#modelNote{margin-top:13px}.privacy{padding-top:17px;text-align:center;color:var(--dim);font-size:13px}
+dialog{max-width:min(92vw,585px);color:var(--ink);max-height:84vh;overflow:auto}
+dialog::backdrop{background:#081c2475}dialog h3{margin-top:17px}dialog p{color:var(--dim);margin:6px 0;font-size:14px}
+code{font:13px/1.6 var(--mono);overflow-wrap:anywhere;background:#ecf2f0;border-radius:5px;padding:3px 6px}
+#watch{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:13px;color:var(--dim)}
+#watch select{max-width:69%;padding:5px 9px;font-size:13px}
+#lock{height:15px;width:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav,main{width:min(92vw,680px)}.lead{align-items:start;flex-direction:column}.small{font-size:12px}.panel{padding:20px}#output,textarea{height:121px}.big{font-size:56px}}
+@media(max-width:520px){.end{gap:8px}.brand{font-size:17px}.brand svg{width:26px}.small{display:none}nav{height:58px}.quiet{padding:6px 9px;font-size:13px}
+main{padding-top:21px}.lead{margin-bottom:15px}.lead p{font-size:15px}.layout{gap:15px}.panel{padding:16px;border-radius:13px}
+.measure{grid-template-columns:103px 1fr 87px;gap:6px;font-size:12px}.measure b{font-size:11px}
+#watch{flex-wrap:wrap}#watch select{max-width:100%}.row{gap:7px;flex-wrap:wrap}.counter{font-size:12px}
+textarea{font-size:16px;line-height:1.45}#engine{max-width:100%}.passage{gap:8px}.big{font-size:49px}.chips{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006b59"/><path d="M8 21V13M16 24V8M24 18V11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="23" r="2" fill="#95efc6"/></svg>ContributionBench</div>
+<div class="end"><span class="small"><svg id="lock" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Runs locally</span>
+<button id="help" class="quiet">How it works</button></div></nav></header>
+<main>
+<div class="row lead">
+<div><h1>Prompt influence</h1><p>How much did your prompt help predict this exact AI output?</p></div>
+<div class="chips"><label for="example">Try an example</label><select id="example"></select></div>
+</div>
+<noscript>This tool needs JavaScript enabled in a local browser.</noscript>
+<div class="layout">
+<section class="panel input" aria-label="Text inputs">
+<div class="row"><h2>Your text</h2><button id="clear">Clear both</button></div>
+<div class="row"><label for="prompt">Your prompt</label><span class="counter" id="pCount"></span></div>
+<textarea autocomplete="off" spellcheck="false" id="prompt" dir="auto" placeholder="Paste the instructions you gave the AI"></textarea>
+<div class="row"><label for="output">AI output</label><span class="counter" id="oCount"></span></div>
+<textarea autocomplete="off" spellcheck="false" id="output" dir="auto" placeholder="Paste the response exactly as you received it"></textarea>
+<details id="baseBox"><summary>Compare with another prompt <span id="baseHint">Optional</span></summary>
+<p class="note" id="baseInfo">Leave blank to compare with no prompt. To isolate one change, paste the original version here and your revised prompt above.</p>
+<label for="baseline">Comparison prompt</label>
+<textarea autocomplete="off" spellcheck="false" id="baseline" dir="auto" placeholder="Original prompt, or just the shared task"></textarea>
+</details>
+<div id="status" role="alert" hidden></div>
+<button id="go">Measure influence <svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9h15m-6-6 6 6-6 6"/></svg></button>
+<div class="row"><label for="engine" class="note">Next measurement</label><select id="engine"><option value="text">Wording estimate</option></select></div>
+<p class="note" id="modelNote"></p>
+</section>
+<section class="panel" aria-label="Influence results" tabindex="-1" id="panel">
+<p class="callout" id="priorityNotice" role="status" hidden></p>
+<div id="blank"><strong id="waiting">Ready to measure</strong><p id="hint">Paste both texts and choose Measure influence.</p></div>
+<div id="result" hidden>
+<div class="row"><h2 id="headline">Estimated influence</h2><button id="download" title="Numeric JSON without the input text">Save scores ↓</button></div>
+<div aria-live="polite"><div class="big num" id="score"></div>
+<p id="explanation"></p></div>
+<div class="measures">
+<div class="measure"><span id="reference">Without prompt</span><div class="track"><div id="unconditional"></div></div><b id="bLoss"></b></div>
+<div class="measure"><span>With prompt</span><div class="track"><div id="conditioned"></div></div><b id="cLoss"></b></div>
+</div>
+<div class="callout" id="reading"><strong>Similar wording can score highly even when the facts are wrong.</strong> <span id="readingDetails"></span></div>
+<div id="watch" hidden><label for="replay">Compare</label><select id="replay"></select></div>
+<div class="block">
+<div class="row"><h3>Which passages changed most?</h3><button id="weights" aria-pressed="false">Set priorities</button></div>
+<p class="note" id="units">Each value adds to the total in percentage points.</p>
+<ol id="passages"></ol>
+<div id="weighted" hidden><h3>Priority score · H_TR</h3><strong id="focus" aria-live="polite"></strong></div>
+<p class="tip" id="tips"></p></div>
+</div>
+</section></div>
+<p class="privacy">Your texts stay on this device. The score measures predictability and cannot establish authorship or ownership.</p>
+</main>
+<dialog id="about"><div class="row"><h2>Reading the score</h2><button id="close" class="quiet">Close</button></div>
+<h3>One output, two measurements</h3>
+<p>The evaluator reads the exact answer from left to right. It first uses an empty or comparison prompt, then your prompt. Each step also sees the earlier answer text.</p>
+<p><code>Influence = (baseline loss − prompt loss) / baseline loss</code></p>
+<p>Loss measures surprise in nats. A score of +30% means that surprise fell by 30%. A negative score means the prompt made the answer harder to predict. Scores can fall below −100%.</p>
+<h3>Choose your evaluator</h3>
+<p>The built-in estimate uses prompt patterns after a match of two to five preceding characters. Texts need at least three characters. A score near zero can mean the answer uses different words for the same idea. Names, familiar phrases and punctuation can dominate. Even unrelated texts can share short patterns. Avoid comparing scores across languages. It misses many paraphrases, inferences and ideas. Very short outputs are particularly sensitive.</p>
+<p>The examples include saved scores from three local language models. They apply only to the exact example texts. For your own language model comparison, run the toolkit with a trusted local model.</p>
+<p><code>contributionbench calculator --model model.gguf</code></p>
+<h3>Give important passages more weight</h3>
+<p>Each passage adds a signed number of percentage points to the overall score. H_TR averages passage scores using the weights you choose. Ignored passages stay in context.</p>
+<p>To compare prompts or evaluators, keep the output fixed. This page reuses your priorities only when every passage matches exactly. Changing the output or its passage boundaries resets them. Clear both also clears priorities.</p>
+<p>The calculator cannot test correctness, prove the prompt caused the output, or divide credit between a human and AI. Check a range of examples before drawing conclusions.</p>
+</dialog>
+<script>
+// A local adaptive character model. Each call owns its counts and reads only
+// the supplied strings. No trained weights, network requests or text storage.
+(() => {
+  "use strict";
+
+  const MAX_CHARS = 20000;
+  const MAX_PASSAGES = 64;
+  const MIN_SOURCE_ORDER = 2;
+  const ORDER = 5;
+  const PRIOR_MASS = 4;
+  const UNIFORM = 1 / (0x110000 - 0x800); // Exclude surrogate code points.
+  const EPSILON = 1e-8;
+  // Match the whitespace recognized by the Python passage splitter.
+  const NONBLANK = /[^\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/u;
+  // Keep these English period heuristics in sync with pair.py.
+  const PREFIXES = new Set("mr mrs ms dr prof rev st e.g i.e vs cf fig figs eq".split(" "));
+  const ABBREVIATIONS = new Set("etc jr sr inc ltd co a.m p.m approx".split(" "));
+  const NUMBER_PREFIXES = new Set(
+    "no nos p pp vol jan feb mar apr jun jul aug sep sept oct nov dec".split(" ")
+  );
+  const INITIALS = /^(?:[A-Z]\.)*[A-Z]$/u;
+  const SENTENCE_START = /^(?:["'“‘「『]|(?:A|An|The|This|That|These|Those|I|It|He|She|We|They|You|But|And|Then|Next|However)\b(?!\.))/u;
+
+  function check(value, name) {
+    if (typeof value !== "string") throw new TypeError(name + " must be a string.");
+    let length = 0;
+    for (const symbol of value) {
+      if (++length > MAX_CHARS) throw new RangeError(name + " exceeds 20,000 Unicode code points.");
+      const point = symbol.codePointAt(0);
+      if (!point) throw new RangeError(name + " contains a NUL byte.");
+      if (point >= 0xd800 && point <= 0xdfff) throw new RangeError(name + " contains invalid Unicode.");
+    }
+    if (name === "baseline" && !length) return;
+    if (length <= MIN_SOURCE_ORDER) {
+      throw new RangeError("The character estimate needs at least 3 characters in the " +
+        name + ". Use a local GGUF model for shorter text.");
+    }
+    if (!NONBLANK.test(value)) {
+      throw new RangeError(name + " must contain nonblank text.");
+    }
+  }
+
+  function internalPeriod(output, match, end) {
+    if (match[0] === ".") return true; // Decimals, domains and other unspaced text.
+    if (/[\r\n\v\f\x85\u2028\u2029]/u.test(match[0])) return false;
+    let start = match.index;
+    while (start && /[\w.]/u.test(output[start - 1])) start--;
+    const word = output.slice(start, match.index);
+    const lower = word.toLowerCase();
+    if (PREFIXES.has(lower)) return true;
+    if (ABBREVIATIONS.has(lower)) return /[a-z0-9]/u.test(output[end]);
+    if (INITIALS.test(word)) return !SENTENCE_START.test(output.slice(end));
+    return NUMBER_PREFIXES.has(lower) && /[0-9]/u.test(output[end]);
+  }
+
+  function split(output) {
+    const boundary = /([.!?。！？…]+["')\]}\u2019\u201d」』】》）]*|[\r\n\v\f\x85\u2028\u2029])[\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*/gu;
+    const cuts = [0];
+    for (const match of output.matchAll(boundary)) {
+      const end = match.index + match[0].length;
+      if (match[1] === "." && end < output.length && internalPeriod(output, match, end)) continue;
+      if (NONBLANK.test(output.slice(cuts[cuts.length - 1], end))) cuts.push(end);
+    }
+    if (cuts[cuts.length - 1] < output.length) cuts.push(output.length);
+    const n = cuts.length - 1;
+    const count = Math.min(n, MAX_PASSAGES);
+    const cut = i => cuts[Math.floor(i * n / count)];
+    return Array.from({length: count}, (_, i) => output.slice(cut(i), cut(i + 1)));
+  }
+
+  function estimateInfluence(prompt, output, baseline = "") {
+    check(prompt, "prompt");
+    check(output, "output");
+    check(baseline, "baseline");
+
+    // For each retained context h and next character x, record(h).used
+    // counts all continuations and record(h+x).seen counts continuations x.
+    const counts = new Map();
+    function record(key) {
+      let row = counts.get(key);
+      if (!row) {
+        row = {seenB: 0, seenC: 0, usedB: 0, usedC: 0};
+        counts.set(key, row);
+      }
+      return row;
+    }
+
+    function read(parts, learnB, learnC) {
+      const scoring = learnB && learnC;
+      const history = [];
+      const passages = [];
+      for (const text of parts) {
+        let b = 0, c = 0;
+        for (const symbol of text) {
+          let pb = UNIFORM, pc = UNIFORM;
+          let context = "";
+          for (let order = 0; order <= history.length; order++) {
+            if (order) context = history[history.length - order] + context;
+            // Single characters and pairs come only from past output.
+            // The two source texts supply transitions after 2 to 5 characters.
+            if (!scoring && order < MIN_SOURCE_ORDER) continue;
+            const prev = record(context);
+            const next = record(context + symbol);
+            if (scoring) {
+              // Start with unigram counts, then interpolate longer contexts.
+              if (prev.usedB) pb = (next.seenB + PRIOR_MASS * pb) / (prev.usedB + PRIOR_MASS);
+              if (prev.usedC) pc = (next.seenC + PRIOR_MASS * pc) / (prev.usedC + PRIOR_MASS);
+            }
+            // Each order reads only its own counts, before adding this symbol.
+            if (learnB) { prev.usedB++; next.seenB++; }
+            if (learnC) { prev.usedC++; next.seenC++; }
+          }
+          if (scoring) {
+            b -= Math.log(pb);
+            c -= Math.log(pc);
+          }
+          history.push(symbol);
+          if (history.length > ORDER) history.shift();
+        }
+        if (scoring) {
+          passages.push({
+            text,
+            baseline_nats: b,
+            prompt_nats: c,
+            score: b > EPSILON ? (b - c) / b : null
+          });
+        }
+      }
+      return passages;
+    }
+
+    // A fresh history at each source boundary prevents cross-text n-grams.
+    // All output passages share one continuous left-to-right history.
+    read([baseline], true, false);
+    read([prompt], false, true);
+    const passages = read(split(output), true, true);
+    const b = passages.reduce((sum, p) => sum + p.baseline_nats, 0);
+    const c = passages.reduce((sum, p) => sum + p.prompt_nats, 0);
+    if (!(b > EPSILON) || !Number.isFinite(b) || !Number.isFinite(c)) {
+      throw new RangeError("The output loss is unavailable or too small for a stable ratio.");
+    }
+    for (const p of passages) p.impact = (p.baseline_nats - p.prompt_nats) / b;
+    return {score: (b - c) / b, baseline_nats: b, prompt_nats: c, passages};
+  }
+
+  globalThis.estimateInfluence = estimateInfluence;
+})();
+
+</script>
+<script>
+"use strict";
+const live=false, template="chatml", examples=[{"name": "Train notice", "prompt": "Write a short travel notice. The night train to Cedar Bay leaves from platform 6 at 9:40 pm. Bicycles travel free.", "output": "The night train to Cedar Bay leaves from platform 6 at 9:40 pm. Bring your bike at no extra cost. Please arrive early to find a seat.", "models": {"Qwen2.5-0.5B-Instruct": {"score": 0.6415479315792855, "baseline_nats": 140.96961606088212, "prompt_nats": 50.53085046149718, "delta_nats": 90.43876559938494, "tokens": 35, "passages": [{"text": "The night train to Cedar Bay leaves from platform 6 at 9:40 pm. ", "baseline_nats": 83.62669660049379, "prompt_nats": 6.0850795846510914, "delta_nats": 77.54161701584269, "score": 0.9272352032064463, "impact": 0.5500590778537265, "tokens": 19}, {"text": "Bring your bike at no extra cost. ", "baseline_nats": 33.938684919033136, "prompt_nats": 21.759696822356307, "delta_nats": 12.178988096676829, "score": 0.35885268170325413, "impact": 0.08639441914502309, "tokens": 8}, {"text": "Please arrive early to find a seat.", "baseline_nats": 23.404234541355194, "prompt_nats": 22.686074054489783, "delta_nats": 0.7181604868654112, "score": 0.030685066225790224, "impact": 0.005094434580535789, "tokens": 8}]}, "Qwen3-0.6B": {"score": 0.5375161124270771, "baseline_nats": 146.40099308042397, "prompt_nats": 67.70810042437107, "delta_nats": 78.6928926560529, "tokens": 35, "passages": [{"text": "The night train to Cedar Bay leaves from platform 6 at 9:40 pm. ", "baseline_nats": 90.9039048388995, "prompt_nats": 14.862003412383723, "delta_nats": 76.04190142651578, "score": 0.8365086358091848, "impact": 0.5194083716682365, "tokens": 19}, {"text": "Bring your bike at no extra cost. ", "baseline_nats": 37.782110388890516, "prompt_nats": 33.23312671970983, "delta_nats": 4.548983669180686, "score": 0.12040046525612484, "impact": 0.031072082049892553, "tokens": 8}, {"text": "Please arrive early to find a seat.", "baseline_nats": 17.714977852633936, "prompt_nats": 19.612970292277513, "delta_nats": -1.897992439643577, "score": -0.10714054826556701, "impact": -0.012964341291052126, "tokens": 8}]}, "SmolLM2-360M-Instruct": {"score": 0.5905818643236812, "baseline_nats": 139.85223355196618, "prompt_nats": 57.258040731015114, "delta_nats": 82.59419282095106, "tokens": 35, "passages": [{"text": "The night train to Cedar Bay leaves from platform 6 at 9:40 pm. ", "baseline_nats": 80.48622514055995, "prompt_nats": 10.34480302342643, "delta_nats": 70.14142211713352, "score": 0.8714711367645778, "impact": 0.5015395202184627, "tokens": 19}, {"text": "Bring your bike at no extra cost. ", "baseline_nats": 36.47828719557724, "prompt_nats": 23.674146255022944, "delta_nats": 12.804140940554294, "score": 0.35100718605304243, "impact": 0.09155478332633524, "tokens": 8}, {"text": "Please arrive early to find a seat.", "baseline_nats": 22.887721215828993, "prompt_nats": 23.23909145256574, "delta_nats": -0.3513702367367486, "score": -0.015351910022992736, "impact": -0.0025124392211168137, "tokens": 8}]}}}, {"name": "Calculation", "prompt": "What is the product of seventeen and nineteen? Answer with digits only.", "output": "323", "models": {"Qwen2.5-0.5B-Instruct": {"score": -0.23198024324381078, "baseline_nats": 17.82299097135151, "prompt_nats": 21.957572752217875, "delta_nats": -4.134581780866366, "tokens": 3, "passages": [{"text": "323", "baseline_nats": 17.82299097135151, "prompt_nats": 21.957572752217875, "delta_nats": -4.134581780866366, "score": -0.23198024324381078, "impact": -0.23198024324381078, "tokens": 3}]}, "Qwen3-0.6B": {"score": 0.4497915083254855, "baseline_nats": 28.700449067657704, "prompt_nats": 15.791230791897172, "delta_nats": 12.909218275760532, "tokens": 3, "passages": [{"text": "323", "baseline_nats": 28.700449067657704, "prompt_nats": 15.791230791897172, "delta_nats": 12.909218275760532, "score": 0.4497915083254855, "impact": 0.4497915083254855, "tokens": 3}]}, "SmolLM2-360M-Instruct": {"score": 0.4027340091591755, "baseline_nats": 15.594444820847045, "prompt_nats": 9.314031537535774, "delta_nats": 6.280413283311271, "tokens": 3, "passages": [{"text": "323", "baseline_nats": 15.594444820847045, "prompt_nats": 9.314031537535774, "delta_nats": 6.280413283311271, "score": 0.4027340091591755, "impact": 0.4027340091591755, "tokens": 3}]}}}, {"name": "Revised brief", "baseline": "Write a two-sentence notice about a schedule change.", "prompt": "Write a two-sentence notice about a schedule change. The east gallery reopens on March 15. Weekend hours are unchanged.", "output": "The east gallery reopens on March 15. Weekend hours will stay the same.", "models": {"Qwen2.5-0.5B-Instruct": {"score": 0.7774964906715472, "baseline_nats": 64.25869449808427, "prompt_nats": 14.297785030688686, "delta_nats": 49.96090946739558, "tokens": 18, "passages": [{"text": "The east gallery reopens on March 15. ", "baseline_nats": 43.51635529281685, "prompt_nats": 3.7246755247063867, "delta_nats": 39.79167976811046, "score": 0.9144074566989021, "impact": 0.6192419575112402, "tokens": 11}, {"text": "Weekend hours will stay the same.", "baseline_nats": 20.74233920526742, "prompt_nats": 10.5731095059823, "delta_nats": 10.16922969928512, "score": 0.4902643621170119, "impact": 0.1582545331603071, "tokens": 7}]}, "Qwen3-0.6B": {"score": 0.7469527855827018, "baseline_nats": 77.99611569253743, "prompt_nats": 19.73669981136591, "delta_nats": 58.25941588117152, "tokens": 18, "passages": [{"text": "The east gallery reopens on March 15. ", "baseline_nats": 47.679167531261356, "prompt_nats": 6.697051721253022, "delta_nats": 40.98211581000834, "score": 0.8595392481032303, "impact": 0.5254379073383709, "tokens": 11}, {"text": "Weekend hours will stay the same.", "baseline_nats": 30.316948161276073, "prompt_nats": 13.03964809011289, "delta_nats": 17.277300071163182, "score": 0.5698891583431716, "impact": 0.221514878244331, "tokens": 7}]}, "SmolLM2-360M-Instruct": {"score": 0.6989194594803013, "baseline_nats": 65.17955972511626, "prompt_nats": 19.624297072873986, "delta_nats": 45.55526265224228, "tokens": 19, "passages": [{"text": "The east gallery reopens on March 15. ", "baseline_nats": 40.94481495680262, "prompt_nats": 7.260155758740842, "delta_nats": 33.68465919806177, "score": 0.8226843675713172, "impact": 0.516797894004211, "tokens": 11}, {"text": "Weekend hours will stay the same.", "baseline_nats": 24.23474476831365, "prompt_nats": 12.364141314133146, "delta_nats": 11.870603454180504, "score": 0.48981755606112404, "impact": 0.18212156547609037, "tokens": 8}]}}}, {"name": "\u4e2d\u6587\u793a\u4f8b", "prompt": "\u8bf7\u6839\u636e\u4ee5\u4e0b\u4fe1\u606f\u64b0\u5199\u4e00\u5219\u901a\u77e5\u3002\u5468\u516d\u7684\u5929\u6587\u89c2\u6d4b\u6d3b\u52a8\u6539\u5230\u5317\u533a\u64cd\u573a\uff0c\u665a\u4e0a\u4e03\u70b9\u534a\u5f00\u59cb\u3002\u671b\u8fdc\u955c\u7531\u5b66\u6821\u63d0\u4f9b\u3002", "output": "\u5468\u516d\u7684\u5929\u6587\u89c2\u6d4b\u6d3b\u52a8\u6539\u5230\u5317\u533a\u64cd\u573a\uff0c\u665a\u4e0a\u4e03\u70b9\u534a\u5f00\u59cb\u3002\u540c\u5b66\u4eec\u65e0\u9700\u81ea\u5e26\u671b\u8fdc\u955c\u3002\u5efa\u8bae\u63d0\u524d\u5341\u5206\u949f\u5230\u573a\u3002", "models": {"Qwen2.5-0.5B-Instruct": {"score": 0.6074783751873949, "baseline_nats": 137.43676355730963, "prompt_nats": 53.946901740501, "delta_nats": 83.48986181680863, "tokens": 28, "passages": [{"text": "\u5468\u516d\u7684\u5929\u6587\u89c2\u6d4b\u6d3b\u52a8\u6539\u5230\u5317\u533a\u64cd\u573a\uff0c\u665a\u4e0a\u4e03\u70b9\u534a\u5f00\u59cb\u3002", "baseline_nats": 87.23312542526176, "prompt_nats": 10.221666594290513, "delta_nats": 77.01145883097125, "score": 0.8828235656528428, "impact": 0.560341038581415, "tokens": 16}, {"text": "\u540c\u5b66\u4eec\u65e0\u9700\u81ea\u5e26\u671b\u8fdc\u955c\u3002", "baseline_nats": 28.569063762771542, "prompt_nats": 21.850873619990804, "delta_nats": 6.718190142780738, "score": 0.23515611847019074, "impact": 0.04888204559604117, "tokens": 7}, {"text": "\u5efa\u8bae\u63d0\u524d\u5341\u5206\u949f\u5230\u573a\u3002", "baseline_nats": 21.63457436927633, "prompt_nats": 21.874361526219683, "delta_nats": -0.23978715694335406, "score": -0.011083516266623687, "impact": -0.0017447089900612031, "tokens": 5}]}, "Qwen3-0.6B": {"score": 0.4334195401162477, "baseline_nats": 125.8326223513773, "prompt_nats": 71.29430504022187, "delta_nats": 54.538317311155424, "tokens": 28, "passages": [{"text": "\u5468\u516d\u7684\u5929\u6587\u89c2\u6d4b\u6d3b\u52a8\u6539\u5230\u5317\u533a\u64cd\u573a\uff0c\u665a\u4e0a\u4e03\u70b9\u534a\u5f00\u59cb\u3002", "baseline_nats": 79.87060907516424, "prompt_nats": 21.66243862530165, "delta_nats": 58.20817044986259, "score": 0.728780850977164, "impact": 0.46258410070578554, "tokens": 16}, {"text": "\u540c\u5b66\u4eec\u65e0\u9700\u81ea\u5e26\u671b\u8fdc\u955c\u3002", "baseline_nats": 29.783303320722553, "prompt_nats": 28.750797123741037, "delta_nats": 1.0325061969815152, "score": 0.034667282734320494, "impact": 0.008205393622794621, "tokens": 7}, {"text": "\u5efa\u8bae\u63d0\u524d\u5341\u5206\u949f\u5230\u573a\u3002", "baseline_nats": 16.17870995549051, "prompt_nats": 20.881069291179177, "delta_nats": -4.702359335688666, "score": -0.29065106851074013, "impact": -0.03736995421233225, "tokens": 5}]}, "SmolLM2-360M-Instruct": {"score": 0.5900061658246182, "baseline_nats": 221.5788157456281, "prompt_nats": 90.84594823959054, "delta_nats": 130.73286750603756, "tokens": 84, "passages": [{"text": "\u5468\u516d\u7684\u5929\u6587\u89c2\u6d4b\u6d3b\u52a8\u6539\u5230\u5317\u533a\u64cd\u573a\uff0c\u665a\u4e0a\u4e03\u70b9\u534a\u5f00\u59cb\u3002", "baseline_nats": 121.67828813849847, "prompt_nats": 6.739078167746555, "delta_nats": 114.93920997075192, "score": 0.9446156066883855, "impact": 0.518728334132365, "tokens": 44}, {"text": "\u540c\u5b66\u4eec\u65e0\u9700\u81ea\u5e26\u671b\u8fdc\u955c\u3002", "baseline_nats": 63.56083412572817, "prompt_nats": 46.284815107333166, "delta_nats": 17.276019018395004, "score": 0.2718028996318979, "impact": 0.07796782810784506, "tokens": 23}, {"text": "\u5efa\u8bae\u63d0\u524d\u5341\u5206\u949f\u5230\u573a\u3002", "baseline_nats": 36.339693481401476, "prompt_nats": 37.82205496451082, "delta_nats": -1.4823614831093437, "score": -0.04079179929979351, "impact": -0.006689996415591871, "tokens": 17}]}}}];
+const el=id=>document.getElementById(id), fields=["prompt","output","baseline"];
+const set=(id,s)=>{el(id).textContent=s}, show=(id,ok)=>{el(id).hidden=!ok};
+const values=()=>Object.fromEntries(fields.map(k=>[k,el(k).value]));
+const count=s=>Array.from(s).length;
+const number=n=>Math.abs(n)>=1e6?n.toExponential(2):n.toFixed(1);
+const loss=n=>n>0 && n<0.1?n.toPrecision(2):number(n);
+const signed=(n,suffix="%")=>{
+  if(n===null)return "n/a";
+  const x=Math.abs(n*100);
+  return (x<0.05?"":n>0?"+":"−")+number(x)+suffix;
+};
+const color=n=>n>0?"plus":n<0?"minus":"";
+const match=()=>examples.find(x=>fields.every(k=>(x[k]||"")===el(k).value));
+let result=null,method="",revision=0,pending=false,controller=null;
+// Keep the ordered passage strings and choices only for the current output.
+let passageTexts=[],priorities=[],editing=false;
+const hasPriorities=()=>editing || priorities.some(n=>n!==1);
+function setPriorityNotice(message){
+  set("priorityNotice",message);show("priorityNotice",!!message);
+}
+function forgetPriorities(reason=""){
+  setPriorityNotice(hasPriorities()?reason:"");
+  passageTexts=[];priorities=[];editing=false;
+}
+const needsBase=()=>live && template==="plain" && el("engine").value==="model";
+function refreshInputs(){
+  for (const [field,label] of [["prompt","pCount"],["output","oCount"]]){
+    const n=count(el(field).value);
+    set(label,n.toLocaleString("en-US")+" characters");
+    el(label).classList.toggle("minus",n>20000);
+  }
+  const base=el("baseline").value;
+  set("baseHint",base?"Active · "+count(base).toLocaleString("en-US")+" characters":needsBase()?"Required":"Optional");
+  set("baseInfo",needsBase()?"Plain mode needs a nonempty comparison prompt. Paste your original version or the shared task.":
+      "Leave blank for an empty prompt. To isolate one change, paste the original version here and your revised prompt above.");
+  if(needsBase() && !base)el("baseBox").open=true;
+  const x=match();
+  el("example").value=x?String(examples.indexOf(x)):"";
+  set("modelNote",el("engine").value==="text"
+      ?"Wording estimate · Runs in this browser. Shared phrases count, but paraphrases and reasoning can be missed."
+      :"Scores this exact answer twice with your local GGUF model. Both texts stay on your computer.");
+}
+function reset(){
+  if(controller)controller.abort();
+  controller=null;pending=false;el("go").disabled=false;
+  if(result)setPriorityNotice("");
+  if(passageTexts.length && passageTexts.join("")!==el("output").value)
+    forgetPriorities("Priorities reset because the AI output changed. Each new passage starts at Normal.");
+  revision++;result=null;method="";
+  show("status",false);show("result",false);show("blank",true);
+  show("watch",false);show("weighted",false);
+  for(const id of ["status","score","focus","bLoss","cLoss","explanation","readingDetails","tips","headline","reference","units"])set(id,"");
+  for(const id of ["unconditional","conditioned"])el(id).removeAttribute("style");
+  set("weights","Set priorities");
+  el("weights").setAttribute("aria-pressed","false");
+  el("passages").replaceChildren();
+  el("replay").replaceChildren();
+  set("waiting","Ready to measure");
+  set("hint",hasPriorities()?"Measure again to reuse your priorities if the passages still match.":
+      "Paste both texts and choose Measure influence.");
+  refreshInputs();
+}
+function reportError(msg){set("status",msg);show("status",true)}
+function computePriority(){
+  let total=0,valid=0,sum=0;
+  result.passages.forEach((p,i)=>{
+    total+=priorities[i];
+    if(p.score!==null){valid+=priorities[i];sum+=priorities[i]*p.score}
+  });
+  const weighted=total>0 && valid/total>=0.99 ? sum/valid:null;
+  return {weighted,coverage:total?valid/total:0,total};
+}
+function priority(){
+  if(!hasPriorities()){
+    set("focus","");
+    set("tips","Set priorities to give key passages more weight. Ignored text stays in context.");
+    return;
+  }
+  const {weighted,coverage,total}=computePriority();
+  set("focus",signed(weighted));el("focus").className=color(weighted);
+  set("tips",!total?"Choose at least one passage to include.":
+      weighted===null?"Less than 99% of the selected weight has usable baseline loss.":
+      "H_TR averages passage scores using your chosen weights. The whole-output score stays fixed."+
+        (coverage<1?" Weight coverage "+(100*coverage).toFixed(2)+"%.":""));
+}
+function breakdown(){
+  show("weights",result.passages.length>1);
+  set("weights",editing?"Show impact":"Set priorities");
+  el("weights").setAttribute("aria-pressed",String(editing));
+  show("weighted",hasPriorities());
+  set("units",editing?"Each percentage measures the change within one passage. Priorities carry over when all passages match exactly.":
+      "Signed effects add to the total in percentage points, before rounding.");
+  const list=el("passages");list.replaceChildren();
+  result.passages.forEach((p,i)=>{
+    const li=document.createElement("li"),text=document.createElement("span");
+    li.className="passage";text.textContent=p.text;text.dir="auto";
+    text.className=p.impact>0?"up":p.impact<0?"down":"";
+    li.append(text);
+    const right=document.createElement("div"),v=document.createElement("b");
+    v.className=color(p.impact);
+    v.textContent=editing?signed(p.score):signed(p.impact," pp");
+    v.title="Passage loss "+loss(p.baseline_nats)+" → "+loss(p.prompt_nats)+" nats";
+    right.style.textAlign="right";right.append(v);
+    if(editing){
+      const w=document.createElement("select");
+      w.setAttribute("aria-label","Priority for passage "+(i+1));
+      for(const [name,n] of [["Ignore",0],["Normal",1],["Key ×3",3]])w.add(new Option(name,n));
+      w.value=String(priorities[i]);
+      w.onchange=()=>{priorities[i]=Number(w.value);priority()};
+      right.append(document.createElement("br"),w);
+    }
+    li.append(right);list.append(li);
+  });
+  priority();
+  if(result.passages.length===1)set("tips","This output contains one scoring unit.");
+}
+function display(data,mode){
+  const validLoss=n=>Number.isFinite(n) && n>=0;
+  if(!Number.isFinite(data?.score) || !validLoss(data.baseline_nats) || data.baseline_nats<=1e-8 ||
+     !validLoss(data.prompt_nats) || !Array.isArray(data.passages) ||
+     !data.passages.every(p=>typeof p?.text==="string" && p.text.length &&
+       validLoss(p.baseline_nats) && validLoss(p.prompt_nats) && Number.isFinite(p.impact) &&
+       (p.score===null || Number.isFinite(p.score))))
+    throw new Error("The evaluator returned invalid scores. Measure again.");
+  const next=data.passages.map(p=>p.text);
+  if(next.join("")!==el("output").value)
+    throw new Error("The evaluator returned passages for a different output. Measure again.");
+  if(passageTexts.length!==next.length || next.some((text,i)=>text!==passageTexts[i])){
+    if(passageTexts.length)forgetPriorities("Priorities reset because passage boundaries changed. Each new passage starts at Normal.");
+    passageTexts=next;priorities=next.map(()=>1);
+  }
+  result=data;method=mode;
+  if(live && (mode==="text" || mode==="model")){
+    el("engine").value=mode;refreshInputs();
+  }
+  const n=data.score, b=data.baseline_nats,c=data.prompt_nats,largest=Math.max(b,c);
+  const alt=!!el("baseline").value,word=mode==="text",local=mode==="model";
+  show("result",true);show("blank",false);
+  set("headline",word?"Wording influence":local?"Local model influence":"Recorded model influence");
+  set("score",signed(n));el("score").className="big num "+color(n);
+  const comparison=alt?"the comparison prompt":"an empty prompt";
+  const direction=n>0?"less":"more";
+  set("explanation",Math.abs(n)<0.0005?
+     "The measured change in surprise is below 0.05%.":
+     "The evaluator found the output "+number(Math.abs(100*n))+"% "+direction+" surprising than with "+comparison+".");
+  set("reference",alt?"Comparison":"Without prompt");
+  set("bLoss",loss(b)+" nats");set("cLoss",loss(c)+" nats");
+  el("unconditional").style.width=(b/largest*100)+"%";
+  el("conditioned").style.width=(c/largest*100)+"%";
+  el("conditioned").style.background=n<0?"#c46348":"#13947c";
+  const short=count(el("output").value)<15;
+  set("readingDetails",(word?"The wording estimate can miss paraphrases and reasoning.":local?
+     "This score uses the language model running on your computer. It depends on the chosen model and comparison.":"Saved "+mode+" result for this exact example. No inference runs when you replay it.")+
+     (short?" Treat very short answers with caution.":""));
+  const x=match();
+  show("watch",!!x);
+  if(x){
+    const picker=el("replay");picker.replaceChildren(new Option("Wording estimate","text"));
+    if(live && (template!=="plain" || x.baseline))picker.add(new Option("Your local model","model"));
+    Object.keys(x.models).forEach(k=>picker.add(new Option(k+" · saved",k)));
+    picker.value=mode;
+  }
+  breakdown();
+}
+async function measure(mode,scroll){
+  if(pending)return;
+  reset();
+  const pair=values();
+  const id=revision;
+  const x=match();
+  try{
+    for(const key of fields){
+      const s=pair[key];
+      if(!s.trim() && !(key==="baseline" && s==="" && !(mode==="model" && template==="plain"))){
+        if(key==="baseline")el("baseBox").open=true;
+        el(key).focus();
+        throw new Error("Please fill in the "+(key==="output"?"AI output":key)+" field.");
+      }
+      if(count(s)>20000)throw new Error("Each input must be 20,000 characters or fewer.");
+    }
+    let data;
+    if(mode==="text")data=estimateInfluence(pair.prompt,pair.output,pair.baseline);
+    else if(mode==="model" && live){
+      pending=true;el("go").disabled=true;controller=new AbortController();
+      set("waiting","Scoring the same output twice…");set("hint","Running on your local model.");
+      const res=await fetch("/score",{signal:controller.signal,method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pair),credentials:"omit",cache:"no-store"});
+      data=await res.json();
+      if(!res.ok)throw new Error(data.error||"Local scoring failed.");
+    }else if(x && Object.prototype.hasOwnProperty.call(x.models,mode))data=x.models[mode];
+    else throw new Error("Recorded scores require the original example.");
+    if(id!==revision)return;
+    display(data,mode);
+    if(scroll&&innerWidth<=900){el("panel").focus({preventScroll:true});el("panel").scrollIntoView({block:"start"})}
+  }catch(err){
+    if(id!==revision)return;
+    reset();
+    reportError(err.name==="TypeError" && mode==="model"?"Could not reach the local model. Check that the calculator is still running.":err.message);
+  }finally{if(id===revision){pending=false;controller=null;el("go").disabled=false}}
+}
+function populate(x){
+  if(!x)forgetPriorities();
+  for(const k of fields)el(k).value=x?.[k]||"";
+  el("baseBox").open=!!x?.baseline;
+  reset();
+  if(x && el("engine").value==="text")measure("text",false);
+  if(x && el("engine").value==="model")set("hint","Choose Measure influence to run your local model on this example.");
+}
+el("download").onclick=()=>{
+  if(!result)return;
+  const save={method,template:method==="model"?template:undefined,comparison:el("baseline").value?"alternative":"empty",
+    score:result.score,baseline_nats:result.baseline_nats,prompt_nats:result.prompt_nats,
+    passages:result.passages.map(p=>({
+      baseline_nats:p.baseline_nats,prompt_nats:p.prompt_nats,score:p.score,impact:p.impact,
+      delta_nats:Number.isFinite(p.delta_nats)?p.delta_nats:undefined,
+      tokens:Number.isInteger(p.tokens) || p.tokens===null?p.tokens:undefined
+    }))};
+  if(hasPriorities()){
+    const {weighted,coverage}=computePriority();
+    save.weights=priorities;save.h_tr=weighted;save.coverage=coverage;
+  }
+  const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)+"\n"],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="influence.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+el("example").add(new Option("Your own text",""));
+examples.forEach((x,i)=>el("example").add(new Option(x.name,String(i))));
+if(live)el("engine").add(new Option("Local GGUF · "+template,"model"));
+else el("engine").parentElement.hidden=true;
+el("example").onchange=()=>{const id=el("example").value;populate(id===""?null:examples[Number(id)])};
+for(const f of fields)el(f).addEventListener("input",reset);
+el("engine").onchange=reset;
+el("go").onclick=()=>measure(el("engine").value,true);
+el("clear").onclick=()=>{populate(null);el("prompt").focus()};
+el("weights").onclick=()=>{if(result){setPriorityNotice("");editing=!editing;breakdown()}};
+el("replay").onchange=()=>measure(el("replay").value,false);
+el("help").onclick=()=>el("about").showModal();
+el("close").onclick=()=>el("about").close();
+if(live){el("engine").value="model";populate(null)}
+else populate(examples[0]);
+</script>
+</body></html>
