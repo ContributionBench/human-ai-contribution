@@ -64,8 +64,10 @@ def _parser():
     add_commands(actions)
     from .idea_cli import add_commands as add_ideas
     from .optimize_cli import add_commands as add_optimizer
+    from .probe_cli import add_command as add_probe
     from .promptfoo import add_commands as add_promptfoo
 
+    add_probe(actions)
     add_ideas(actions)
     add_optimizer(actions)
     add_promptfoo(actions)
@@ -383,6 +385,10 @@ def main(argv=None):
     parser = _parser()
     args = parser.parse_args(argv)
     try:
+        if args.action == "decision-htr":
+            from .probe_cli import run
+
+            return run(args)
         if args.action in (
             "idea-lab",
             "ideas",

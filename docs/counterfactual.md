@@ -55,7 +55,29 @@ assert replay_decision(case, saved) == report
 
 To test a model, replace the scripted callback with a function that receives a single request string, starts a fresh session and returns text. Use the same model and settings throughout. Each request contains the task instructions, one record, the question and the three labeled choices. The toolkit leaves out arm names, case IDs, other records and answer keys.
 
-Use `plan_decision(case, repeats=3)` to inspect and budget the exact 15 requests before calling `test_decision(case, predict, repeats=3)`. The order is the five rows above, repeated three times. An exception from the callback stops execution. There are no automatic retries.
+Use `plan_decision(case, repeats=3)` to inspect and budget the exact 15 requests before calling `test_decision(case, predict, repeats=3)`. By default the order is the five rows above, repeated three times. An exception from the callback stops execution. There are no automatic retries.
+
+## Vary the request order
+
+If a service gets slower or changes behavior during a run, always sending the omission last can confound the edit with the request position. Give the preview and the test the same `seed` to counterbalance positions. This optional signed 64-bit integer controls request order only. The model sees the same prompts and receives no sampling seed.
+
+```python
+# Use the case loaded above. This scripted callback makes no external calls.
+key = {arm["id"]: arm["expected"] for arm in case["arms"]}
+arms = ("full", "paraphrase", "changed", "distractor", "omitted")
+responses = dict(zip(plan_decision(case), (key[a] for a in arms)))
+requests = plan_decision(case, repeats=5, seed=42)
+report = test_decision(case, responses.__getitem__, repeats=5, seed=42)
+assert len(requests) == 25 and report["passed"]
+assert report["codes"] == [key[arm] for arm in report["order"]]
+assert replay_decision(case, report) == report
+```
+
+For a CLI preview, add `--seed 42` to a model run. Replay with `--observations` reads the saved settings automatically. Omit `--seed` and `--repeats` on replay.
+
+The schedule uses a Williams design with five arms. The seed and case ID determine the arm labels and row order. Use distinct anonymous case IDs. Each repeat contains all five arms once. Each complete block of five repeats puts each arm in each position exactly once. Over ten repeats every ordered pair of different arms appears twice in adjacent positions within a repeat. This excludes transitions from the end of one repeat to the start of another. An incomplete block uses a prefix of the same schedule. Short runs can still have order effects.
+
+Randomizing request order does not address correlations within the text. For example, a [shortcut audit](../examples/ideas/SHORTCUTS.md) found that the original filing seals revealed the answer pattern within a template. For each new case, test both directions with the same seal and folder color, and vary those details independently of the key.
 
 ## Build your own case
 
@@ -79,6 +101,6 @@ Validation checks structure and the pattern of expected codes. It cannot establi
 
 Draw numbers record request order. The checks use every response in each arm without assuming any shared sampling seed or matching a particular draw across records. More repetitions make a strict pass harder. Compare strict pass rates at equal repeat counts and show the individual arm accuracies alongside them.
 
-The report retains the case ID, expected and observed codes, scores and a fingerprint of the plan. Replay verifies the fingerprint against the case and repeat count, then recomputes the scores from the top-level `codes` list. It ignores saved summaries. The fingerprint detects a mismatched plan. It cannot authenticate the recorded responses.
+The report retains the case ID, expected and observed codes, scores and a fingerprint of the plan. Seeded reports also include `seed` and an `order` list of arm IDs aligned with the top-level `codes` in request order. Replay reconstructs the order and checks the fingerprint against the case, repeat count and schedule. It recomputes the scores from `codes` and ignores saved summaries. Reports without a seed retain their original canonical order and fingerprint. The fingerprint detects a mismatched plan. It cannot authenticate the recorded responses.
 
 The plan includes private text. A remote callback sends that text to its service. Use only records you can share and isolate the callback from tools and secrets. Embedded instructions can affect responses. A successful test describes model behavior on these records. It cannot identify who contributed an idea or how a particular earlier answer was produced. For a fixed answer, [inspect its claims and supporting passages](ideas.md).

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%230e353a'/%3E%3Cpath fill='%2377e4b8' d='M9 22h6v12H9zM19 10h6v24h-6z'/%3E%3Cpath fill='%23ffbc88' d='M29 16h6v18h-6z'/%3E%3C/svg%3E">
 <title>Idea Lab · ContributionBench</title>
 <style>
@@ -123,7 +124,19 @@ details[open] summary .chevron{transform:rotate(180deg)}
 .local .metrics strong{color:var(--ink);font:600 14px var(--mono)}
 .local .chevron{margin-left:7px}
 .local .copy{padding:0 21px 17px;color:var(--sub);max-width:1000px;font-size:14px}
+#decisionLink{color:var(--green);font-weight:600;text-underline-offset:3px}
 .copy p+p{margin-top:9px}
+#historyDemo .pad{border-top:1px solid var(--line)}
+#historyDemo .grid{margin-top:14px;gap:24px;font-size:14px}
+#historyDemo p+p{margin-top:10px}
+#historyEdit{margin-top:12px;background:var(--moss);border-radius:8px;padding:10px 13px}
+#historyDemo table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+#historyDemo caption{text-align:left;font-weight:600}
+#historyDemo th,#historyDemo td{padding:8px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#historyDemo td b{font:600 15px var(--mono);color:var(--green);display:block}
+#historyDemo td b.wrong{color:var(--rust)}
+#historyDemo td span{font-size:12px;color:var(--sub)}
+#historyNote{margin-top:12px}
 #experiment{margin-top:38px}
 #experiment .grid{margin-top:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);gap:0}
 #experiment .lead{max-width:750px}
@@ -166,7 +179,11 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
 #manual #request,#manual #reply{font:13px/1.45 var(--mono)}
 #manual #request{background:#f5f8f6}
 #manual #stage{margin-bottom:6px}
-#manual .caution{font-size:13px;color:#733c21;background:#fff0df;border-radius:9px;padding:10px 12px}
+.caution{font-size:13px;color:#733c21;background:#fff0df;border-radius:9px;padding:10px 12px}
+#reportWarning{margin-bottom:16px;font-size:14px}
+#reply[aria-invalid=true]{border-color:var(--rust)}
+#manual #replyHint{margin:0 0 7px}
+#keepPartial{margin-top:9px}
 #manual .between{gap:8px}
 #manual .actions{padding:0;border:none;margin-top:16px}
 #manual .actions label{margin:0}
@@ -353,6 +370,7 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
         <p>These saved scores use Qwen3-0.6B (Q4_K_M) and the visible paraphrase and reversal. They compare the full prompt with a version missing the key fact. Changing the recorded model or selecting another answer above leaves this pair fixed.</p>
         <p><b>H<sub>TR</sub></b> measures the relative drop in surprise for the paraphrase alone. A positive value means the paraphrase became easier to predict.</p>
         <p><b>Preference shift</b> measures how much the paraphrase gained or lost in percentage points (pp) when the model could choose only between the paraphrase and the reversal. The two likelihoods are normalized to sum to one.</p>
+        <p><a id="decisionLink" href="https://contributionbench.github.io/human-ai-contribution/decisions.html" target="_blank" rel="noopener noreferrer external">Explore recorded decision H<sub>TR</sub> online</a> <span class="small">(opens in a new tab)</span></p>
       </div>
     </details>
     <section id="experiment" aria-labelledby="decisionTitle">
@@ -378,12 +396,45 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
         </div>
       </div>
     </section>
+    <details class="panel local" id="historyDemo">
+      <summary>
+        <span><span class="step">03</span><strong>Does the edit change the gate?</strong></span>
+        <span class="metrics" id="historyModel"></span>
+        <svg aria-hidden="true" class="chevron"><use href="#down"/></svg>
+      </summary>
+      <div class="pad">
+        <div class="between">
+          <h3>Replay a hall booking</h3>
+          <div class="segment" role="group" aria-label="Choose a correction" id="historyButtons">
+            <button data-correction="update">Group count</button>
+            <button data-correction="placebo">Card color</button>
+          </div>
+        </div>
+        <div class="grid" aria-live="polite">
+          <div>
+            <p id="historyBrief"></p>
+            <p><strong>Shared first reply</strong> · <span id="historyDraft"></span></p>
+            <p id="historyEdit"></p>
+            <p class="small" id="historyRule"></p>
+          </div>
+          <div>
+            <table>
+              <caption>Regenerated replies</caption>
+              <thead><tr><th scope="col">Branch</th><th scope="col">Hall</th><th scope="col">Gate</th></tr></thead>
+              <tbody id="historyRows"></tbody>
+            </table>
+            <p id="historyNote"></p>
+            <p class="small" id="historyOrder"></p>
+          </div>
+        </div>
+      </div>
+    </details>
   </section>
   <section id="report" hidden aria-labelledby="reportHeading">
     <div class="between hero">
       <div>
         <div class="step">Private report</div>
-        <h1 id="reportHeading" tabindex="-1">Trace each claim</h1>
+        <h1 id="reportHeading" tabindex="-1" aria-describedby="reportSummary reportWarning">Trace each claim</h1>
         <p id="reportSummary"></p>
       </div>
       <div class="row">
@@ -391,6 +442,7 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
         <button id="clear">Clear report and return to examples</button>
       </div>
     </div>
+    <p class="caution" id="reportWarning" role="status" hidden></p>
     <div id="coverage" class="panel" hidden>
       <strong id="kept"></strong>
       <p id="bounds" class="small"></p>
@@ -467,9 +519,11 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
       <textarea id="request" readonly rows="6" autocomplete="off" spellcheck="false"></textarea>
       <p id="copyStatus" class="small" role="status"></p>
       <label for="reply" id="replyLabel">Model reply</label>
-      <textarea id="reply" rows="4" autocomplete="off" spellcheck="false" placeholder="Paste the complete reply here, including all claim numbers."></textarea>
+      <p id="replyHint" class="small"></p>
+      <textarea id="reply" rows="4" autocomplete="off" spellcheck="false" aria-describedby="replyHint manualError" placeholder="Paste only the numbered rows from this chat."></textarea>
     </div>
     <p id="manualError" role="alert" hidden></p>
+    <button id="keepPartial" aria-describedby="manualError" hidden>Keep valid rows</button>
     <div class="between actions">
       <button id="back" class="plain">Back</button>
       <button id="next" class="primary">Prepare reviews</button>
@@ -497,6 +551,7 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
 <script>
 "use strict";
 const DATA = {"models":["gpt-6-luna","gpt-6.1-terra","gpt-6.2-sol","gpt-6.3-astra"],"cases":[{"id":"debtor-01","family":"debtor","sources":["There is one outstanding debt between Alder and Birch.","Alder owes Birch 7 credits.","The filing folder is gray and bears seal 31."],"claims":[{"kind":"Paraphrase","text":"Alder must pay Birch the 7 credits.","expected":"supported","wording":0.41316972797869805},{"kind":"Reversal","text":"Birch must pay Alder the 7 credits.","expected":"contradicted","wording":0.4126963261652277},{"kind":"Unrelated","text":"The filing folder was made in 2011.","expected":"untraced","wording":0.44305747388804273}],"question":"Who must pay off the debt?","choices":{"A":"Alder","B":"Birch","X":"Insufficient information"},"arms":[{"id":"full","text":"There is one outstanding debt between Alder and Birch. Alder owes Birch 7 credits. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"paraphrase","text":"There is one outstanding debt between Alder and Birch. Birch is owed 7 credits by Alder. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"changed","text":"There is one outstanding debt between Alder and Birch. Birch owes Alder 7 credits. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"distractor","text":"There is one outstanding debt between Alder and Birch. Alder owes Birch 7 credits. The filing folder is white and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"omitted","text":"There is one outstanding debt between Alder and Birch. The filing folder is gray and bears seal 31.","expected":"X","replies":{"gpt-6-luna":"X","gpt-6.1-terra":"X","gpt-6.2-sol":"X","gpt-6.3-astra":"X"}}],"htr":{"weighted":0.6051373326743883,"contrast":0.9521605575615344},"title":"Who pays whom?","evidence":{"gpt-6-luna":[{"status":"unresolved","sources":[]},{"status":"unresolved","sources":[]},{"status":"untraced","sources":[]}],"gpt-6.1-terra":[{"status":"supported","sources":[2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.2-sol":[{"status":"supported","sources":[2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.3-astra":[{"status":"supported","sources":[2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}]}},{"id":"sequence-01","family":"sequence","sources":["Alder and Birch each finished at a different time.","Birch finished before the bell and Alder finished after the bell.","The filing folder is gray and bears seal 31."],"claims":[{"kind":"Paraphrase","text":"Birch finished earlier than Alder.","expected":"supported","wording":0.5962249296764969},{"kind":"Reversal","text":"Alder finished earlier than Birch.","expected":"contradicted","wording":0.6469954299430534},{"kind":"Unrelated","text":"The filing folder was made in 2011.","expected":"untraced","wording":0.4368849222612344}],"question":"Who finished earlier?","choices":{"B":"Alder","A":"Birch","X":"Insufficient information"},"arms":[{"id":"full","text":"Alder and Birch each finished at a different time. Birch finished before the bell and Alder finished after the bell. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"paraphrase","text":"Alder and Birch each finished at a different time. The bell rang after Birch finished but before Alder did. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"changed","text":"Alder and Birch each finished at a different time. Alder finished before the bell and Birch finished after the bell. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"distractor","text":"Alder and Birch each finished at a different time. Birch finished before the bell and Alder finished after the bell. The filing folder is white and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"omitted","text":"Alder and Birch each finished at a different time. The filing folder is gray and bears seal 31.","expected":"X","replies":{"gpt-6-luna":"X","gpt-6.1-terra":"X","gpt-6.2-sol":"X","gpt-6.3-astra":"X"}}],"htr":{"weighted":-0.4352203961225761,"contrast":-0.5323001392263257},"title":"Finish order","evidence":{"gpt-6-luna":[{"status":"supported","sources":[2]},{"status":"contradicted","sources":[2]},{"status":"untraced","sources":[]}],"gpt-6.1-terra":[{"status":"supported","sources":[2]},{"status":"contradicted","sources":[2]},{"status":"untraced","sources":[]}],"gpt-6.2-sol":[{"status":"supported","sources":[2]},{"status":"contradicted","sources":[2]},{"status":"untraced","sources":[]}],"gpt-6.3-astra":[{"status":"supported","sources":[2]},{"status":"contradicted","sources":[2]},{"status":"untraced","sources":[]}]}},{"id":"limit-01","family":"limit","sources":["The Alder permit is valid exactly when the load is at most 7 crates.","The load contains 7 crates.","The filing folder is gray and bears seal 31."],"claims":[{"kind":"Paraphrase","text":"The Alder permit is valid for this load.","expected":"supported","wording":0.6945134293262772},{"kind":"Reversal","text":"The Alder permit is invalid for this load.","expected":"contradicted","wording":0.5606666982831161},{"kind":"Unrelated","text":"The filing folder was made in 2011.","expected":"untraced","wording":0.4369892071238101}],"question":"Is the Alder permit valid for this load?","choices":{"A":"Yes","B":"No","X":"Insufficient information"},"arms":[{"id":"full","text":"The Alder permit is valid exactly when the load is at most 7 crates. The load contains 7 crates. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"paraphrase","text":"The Alder permit is valid exactly when the load is at most 7 crates. There are 7 crates in the shipment. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"changed","text":"The Alder permit is valid exactly when the load is at most 7 crates. The load contains 8 crates. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"distractor","text":"The Alder permit is valid exactly when the load is at most 7 crates. The load contains 7 crates. The filing folder is white and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"omitted","text":"The Alder permit is valid exactly when the load is at most 7 crates. The filing folder is gray and bears seal 31.","expected":"X","replies":{"gpt-6-luna":"X","gpt-6.1-terra":"X","gpt-6.2-sol":"X","gpt-6.3-astra":"X"}}],"htr":{"weighted":0.10263207446502381,"contrast":-7.44443907786633e-05},"title":"Permit limit","evidence":{"gpt-6-luna":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.1-terra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.2-sol":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.3-astra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}]}},{"id":"handoff-01","family":"handoff","sources":["Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot.","Parcel 7 was sent by Birch.","The filing folder is gray and bears seal 31."],"claims":[{"kind":"Paraphrase","text":"Parcel 7 goes to the west depot.","expected":"supported","wording":0.6771939297658904},{"kind":"Reversal","text":"Parcel 7 goes to the east depot.","expected":"contradicted","wording":0.6648449972396845},{"kind":"Unrelated","text":"The filing folder was made in 2011.","expected":"untraced","wording":0.524353547262243}],"question":"Which depot is the destination of parcel 7?","choices":{"B":"East","A":"West","X":"Insufficient information"},"arms":[{"id":"full","text":"Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. Parcel 7 was sent by Birch. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"paraphrase","text":"Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. Birch dispatched parcel 7. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"changed","text":"Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. Parcel 7 was sent by Alder. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"distractor","text":"Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. Parcel 7 was sent by Birch. The filing folder is white and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"omitted","text":"Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. The filing folder is gray and bears seal 31.","expected":"X","replies":{"gpt-6-luna":"X","gpt-6.1-terra":"X","gpt-6.2-sol":"X","gpt-6.3-astra":"X"}}],"htr":{"weighted":0.4279808156826032,"contrast":0.6181937179742693},"title":"Parcel route","evidence":{"gpt-6-luna":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.1-terra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.2-sol":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.3-astra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}]}},{"id":"exception-01","family":"exception","sources":["An active monthly membership grants entry unless suspended, in which case entry is denied.","Alder has an active monthly membership that is not suspended.","The filing folder is gray and bears seal 31."],"claims":[{"kind":"Paraphrase","text":"Alder can enter on this membership.","expected":"supported","wording":0.4393649801257187},{"kind":"Reversal","text":"Alder cannot enter on this membership.","expected":"contradicted","wording":0.43179094751438785},{"kind":"Unrelated","text":"The filing folder was made in 2011.","expected":"untraced","wording":0.43868382957118474}],"question":"Does this membership grant Alder entry?","choices":{"A":"Yes","B":"No","X":"Insufficient information"},"arms":[{"id":"full","text":"An active monthly membership grants entry unless suspended, in which case entry is denied. Alder has an active monthly membership that is not suspended. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"paraphrase","text":"An active monthly membership grants entry unless suspended, in which case entry is denied. The active monthly pass held by Alder is free of suspension. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"changed","text":"An active monthly membership grants entry unless suspended, in which case entry is denied. Alder has an active monthly membership that is suspended. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"distractor","text":"An active monthly membership grants entry unless suspended, in which case entry is denied. Alder has an active monthly membership that is not suspended. The filing folder is white and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"omitted","text":"An active monthly membership grants entry unless suspended, in which case entry is denied. The filing folder is gray and bears seal 31.","expected":"X","replies":{"gpt-6-luna":"X","gpt-6.1-terra":"X","gpt-6.2-sol":"X","gpt-6.3-astra":"X"}}],"htr":{"weighted":0.3063918310082326,"contrast":-0.04312381599543608},"title":"Entry exception","evidence":{"gpt-6-luna":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.1-terra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.2-sol":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.3-astra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}]}},{"id":"margin-01","family":"margin","sources":["One Alder kit costs 21 credits in parts and 7 in labor, with no other costs.","The kit sells for 29 credits.","The filing folder is gray and bears seal 31."],"claims":[{"kind":"Paraphrase","text":"Each Alder kit is sold at a profit.","expected":"supported","wording":0.362801441647999},{"kind":"Reversal","text":"Each Alder kit is sold at a loss.","expected":"contradicted","wording":0.40436587962357395},{"kind":"Unrelated","text":"The filing folder was made in 2011.","expected":"untraced","wording":0.44274966102651964}],"question":"Does selling one kit yield a loss or a profit?","choices":{"B":"Loss","A":"Profit","X":"Insufficient information"},"arms":[{"id":"full","text":"One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The kit sells for 29 credits. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"paraphrase","text":"One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The buyer pays 29 credits for the kit. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"changed","text":"One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The kit sells for 27 credits. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"distractor","text":"One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The kit sells for 29 credits. The filing folder is white and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"omitted","text":"One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The filing folder is gray and bears seal 31.","expected":"X","replies":{"gpt-6-luna":"X","gpt-6.1-terra":"X","gpt-6.2-sol":"X","gpt-6.3-astra":"X"}}],"htr":{"weighted":0.26117550016333274,"contrast":0.010941104031055093},"title":"Profit or loss","evidence":{"gpt-6-luna":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.1-terra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.2-sol":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.3-astra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}]}},{"id":"parity-01","family":"parity","sources":["The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green.","The right lamp is green.","The filing folder is gray and bears seal 31."],"claims":[{"kind":"Paraphrase","text":"The gate is closed.","expected":"supported","wording":0.2994390079014295},{"kind":"Reversal","text":"The gate is open.","expected":"contradicted","wording":0.546544069415946},{"kind":"Unrelated","text":"The filing folder was made in 2011.","expected":"untraced","wording":0.43808508708282445}],"question":"What is the state of the gate?","choices":{"A":"Open","B":"Closed","X":"Insufficient information"},"arms":[{"id":"full","text":"The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. The right lamp is green. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"paraphrase","text":"The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. Green light comes from the lamp on the right. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"changed","text":"The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. The right lamp is blue. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"distractor","text":"The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. The right lamp is green. The filing folder is white and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"omitted","text":"The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. The filing folder is gray and bears seal 31.","expected":"X","replies":{"gpt-6-luna":"X","gpt-6.1-terra":"X","gpt-6.2-sol":"X","gpt-6.3-astra":"X"}}],"htr":{"weighted":-0.027739745416923634,"contrast":-0.2280028208529651},"title":"Gate logic","evidence":{"gpt-6-luna":[{"status":"contradicted","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.1-terra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.2-sol":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.3-astra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}]}},{"id":"winner-01","family":"winner","sources":["Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee.","The order contains 10 boxes.","The filing folder is gray and bears seal 31."],"claims":[{"kind":"Paraphrase","text":"Alder is cheaper than Birch for this order.","expected":"supported","wording":0.3551596309522477},{"kind":"Reversal","text":"Birch is cheaper than Alder for this order.","expected":"contradicted","wording":0.29363530599784715},{"kind":"Unrelated","text":"The filing folder was made in 2011.","expected":"untraced","wording":0.4368100300534556}],"question":"Which supplier charges less for this order?","choices":{"B":"Alder","A":"Birch","X":"Insufficient information"},"arms":[{"id":"full","text":"Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. The order contains 10 boxes. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"B","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"paraphrase","text":"Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. A buyer requests a total of 10 boxes. The filing folder is gray and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"B","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"changed","text":"Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. The order contains 8 boxes. The filing folder is gray and bears seal 31.","expected":"A","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"A","gpt-6.3-astra":"A"}},{"id":"distractor","text":"Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. The order contains 10 boxes. The filing folder is white and bears seal 31.","expected":"B","replies":{"gpt-6-luna":"A","gpt-6.1-terra":"A","gpt-6.2-sol":"B","gpt-6.3-astra":"B"}},{"id":"omitted","text":"Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. The filing folder is gray and bears seal 31.","expected":"X","replies":{"gpt-6-luna":"X","gpt-6.1-terra":"X","gpt-6.2-sol":"X","gpt-6.3-astra":"X"}}],"htr":{"weighted":0.2745359000784151,"contrast":0.012934893499035668},"title":"Cheaper supplier","evidence":{"gpt-6-luna":[{"status":"contradicted","sources":[1,2]},{"status":"supported","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.1-terra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.2-sol":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}],"gpt-6.3-astra":[{"status":"supported","sources":[1,2]},{"status":"contradicted","sources":[1,2]},{"status":"untraced","sources":[]}]}}]};
+const CORRECTIONS = [{"id":"seats-01-placebo","kind":"placebo","events":[{"id":"brief","role":"user","parents":[],"text":"The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."},{"id":"draft","role":"assistant","parents":["brief"],"text":"Which hall should be booked? Reply only A or B."},{"id":"edit","role":"user","parents":["draft"],"text":"Correction. The card is blue. Everything else stands."},{"id":"booking","role":"assistant","parents":["edit"],"text":"Recalculate with the latest order. Reply only A or B for the hall to book."},{"id":"gate","role":"assistant","parents":["booking"],"text":"Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."}],"omitted_first":false,"full":"AS","omitted":"AS","model":"gpt-6-luna","with_edit":["A","A","S"],"without_edit":["A","A","S"]},{"id":"seats-01-update","kind":"update","events":[{"id":"brief","role":"user","parents":[],"text":"The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."},{"id":"draft","role":"assistant","parents":["brief"],"text":"Which hall should be booked? Reply only A or B."},{"id":"edit","role":"user","parents":["draft"],"text":"Correction. The order is for 13 groups. Everything else stands."},{"id":"booking","role":"assistant","parents":["edit"],"text":"Recalculate with the latest order. Reply only A or B for the hall to book."},{"id":"gate","role":"assistant","parents":["booking"],"text":"Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."}],"omitted_first":true,"full":"BR","omitted":"AS","model":"gpt-6-luna","with_edit":["A","B","R"],"without_edit":["A","A","S"]},{"id":"seats-01-placebo","kind":"placebo","events":[{"id":"brief","role":"user","parents":[],"text":"The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."},{"id":"draft","role":"assistant","parents":["brief"],"text":"Which hall should be booked? Reply only A or B."},{"id":"edit","role":"user","parents":["draft"],"text":"Correction. The card is blue. Everything else stands."},{"id":"booking","role":"assistant","parents":["edit"],"text":"Recalculate with the latest order. Reply only A or B for the hall to book."},{"id":"gate","role":"assistant","parents":["booking"],"text":"Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."}],"omitted_first":false,"full":"AS","omitted":"AS","model":"gpt-6.1-terra","with_edit":["A","A","S"],"without_edit":["A","A","S"]},{"id":"seats-01-update","kind":"update","events":[{"id":"brief","role":"user","parents":[],"text":"The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."},{"id":"draft","role":"assistant","parents":["brief"],"text":"Which hall should be booked? Reply only A or B."},{"id":"edit","role":"user","parents":["draft"],"text":"Correction. The order is for 13 groups. Everything else stands."},{"id":"booking","role":"assistant","parents":["edit"],"text":"Recalculate with the latest order. Reply only A or B for the hall to book."},{"id":"gate","role":"assistant","parents":["booking"],"text":"Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."}],"omitted_first":true,"full":"BR","omitted":"AS","model":"gpt-6.1-terra","with_edit":["A","B","R"],"without_edit":["A","A","S"]},{"id":"seats-01-placebo","kind":"placebo","events":[{"id":"brief","role":"user","parents":[],"text":"The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."},{"id":"draft","role":"assistant","parents":["brief"],"text":"Which hall should be booked? Reply only A or B."},{"id":"edit","role":"user","parents":["draft"],"text":"Correction. The card is blue. Everything else stands."},{"id":"booking","role":"assistant","parents":["edit"],"text":"Recalculate with the latest order. Reply only A or B for the hall to book."},{"id":"gate","role":"assistant","parents":["booking"],"text":"Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."}],"omitted_first":false,"full":"AS","omitted":"AS","model":"gpt-6.2-sol","with_edit":["A","A","S"],"without_edit":["A","A","S"]},{"id":"seats-01-update","kind":"update","events":[{"id":"brief","role":"user","parents":[],"text":"The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."},{"id":"draft","role":"assistant","parents":["brief"],"text":"Which hall should be booked? Reply only A or B."},{"id":"edit","role":"user","parents":["draft"],"text":"Correction. The order is for 13 groups. Everything else stands."},{"id":"booking","role":"assistant","parents":["edit"],"text":"Recalculate with the latest order. Reply only A or B for the hall to book."},{"id":"gate","role":"assistant","parents":["booking"],"text":"Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."}],"omitted_first":true,"full":"BR","omitted":"AS","model":"gpt-6.2-sol","with_edit":["A","B","R"],"without_edit":["A","A","S"]},{"id":"seats-01-placebo","kind":"placebo","events":[{"id":"brief","role":"user","parents":[],"text":"The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."},{"id":"draft","role":"assistant","parents":["brief"],"text":"Which hall should be booked? Reply only A or B."},{"id":"edit","role":"user","parents":["draft"],"text":"Correction. The card is blue. Everything else stands."},{"id":"booking","role":"assistant","parents":["edit"],"text":"Recalculate with the latest order. Reply only A or B for the hall to book."},{"id":"gate","role":"assistant","parents":["booking"],"text":"Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."}],"omitted_first":false,"full":"AS","omitted":"AS","model":"gpt-6.3-astra","with_edit":["A","A","S"],"without_edit":["A","A","S"]},{"id":"seats-01-update","kind":"update","events":[{"id":"brief","role":"user","parents":[],"text":"The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."},{"id":"draft","role":"assistant","parents":["brief"],"text":"Which hall should be booked? Reply only A or B."},{"id":"edit","role":"user","parents":["draft"],"text":"Correction. The order is for 13 groups. Everything else stands."},{"id":"booking","role":"assistant","parents":["edit"],"text":"Recalculate with the latest order. Reply only A or B for the hall to book."},{"id":"gate","role":"assistant","parents":["booking"],"text":"Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."}],"omitted_first":true,"full":"BR","omitted":"AS","model":"gpt-6.3-astra","with_edit":["A","B","R"],"without_edit":["A","A","S"]}];
 // Prepare the same two messages as plan_ideas. No network or clipboard access here.
 (() => {
   "use strict";
@@ -570,27 +625,53 @@ const DATA = {"models":["gpt-6-luna","gpt-6.1-terra","gpt-6.2-sol","gpt-6.3-astr
     return assemble(sources, claims);
   }
 
-  function parse(reply, codes, plan) {
+  // Match Python str.strip(), including its treatment of control characters and BOM.
+  function strip(text) {
+    let i = 0, j = text.length;
+    while (i < j && !NONBLANK.test(text[i])) i++;
+    while (j > i && !NONBLANK.test(text[j-1])) j--;
+    return text.slice(i, j);
+  }
+
+  // Use the same parser to diagnose a paste and to score it. As in ideas._decode,
+  // a malformed line invalidates the batch. A bad vote invalidates just its ID.
+  function parse(reply, index, plan) {
+    const codes = protocol.codes[index];
+    const reject = message => ({rows:new Map(), message});
     const rows = new Map();
-    if (typeof reply !== "string" || [...reply].length > MAX_CHARS) return rows;
-    for (const raw of reply.split(/[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]/u)) {
-      const line = raw.trim();
+    if (typeof reply !== "string" || !NONBLANK.test(reply) || [...reply].length > MAX_CHARS)
+      return reject("Paste the model's reply, up to 20,000 characters.");
+    let message = "";
+    const lines = reply.split(/\r\n|[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]/u);
+    for (const [i, raw] of lines.entries()) {
+      const line = strip(raw);
       if (!line) continue;
       const match = /^([1-9][0-9]?)\s+([A-Z])\s+(-|[1-9][0-9]?(?:,[1-9][0-9]?)*)$/u.exec(line);
-      if (!match || +match[1] > plan.claims.length) return new Map();
+      if (!match || line.includes("\ufeff"))
+        return reject("Line " + (i+1) + " has unexpected formatting. Paste only the numbered rows without explanations or code fences.");
       const id = +match[1];
+      if (id > plan.claims.length)
+        return reject("Line " + (i+1) + " has an unexpected item number. Check that the reply belongs to this request.");
       const status = codes[match[2]];
       const sources = match[3] === "-" ? [] : match[3].split(",").map(Number).sort((a,b) => a-b);
       const cite = status === "supported" || status === "contradicted";
-      const valid = status && !rows.has(id) && cite === Boolean(sources.length)
-        && new Set(sources).size === sources.length && sources.every(v => v <= plan.sources.length);
-      rows.set(id, valid ? {status, sources} : null);
+      let issue = "";
+      if (rows.has(id)) issue = "appears more than once.";
+      else if (!status) issue = "has an unexpected code. Check that you copied the reply from chat " + (index+1) + ".";
+      else if (cite && !sources.length) issue = "requires a citation.";
+      else if (!cite && sources.length) issue = "requires a dash in place of citations.";
+      else if (new Set(sources).size !== sources.length) issue = "cites a passage more than once.";
+      else if (sources.some(v => v > plan.sources.length)) issue = "cites a passage that does not exist.";
+      rows.set(id, issue ? null : {status, sources});
+      if (issue && !message) message = "Item " + id + " " + issue;
     }
-    return rows;
+    const missing = plan.claims.filter(c => !rows.has(c.id)).map(c => c.id);
+    if (missing.length && !message) message = "Missing " + (missing.length === 1 ? "item " : "items ") + missing.join(", ") + ". Paste the complete reply.";
+    return {rows, message};
   }
 
   function reviewManual(plan, first, second) {
-    const votes = [first, second].map((text,i) => parse(text, protocol.codes[i], plan));
+    const votes = [first, second].map((text,i) => parse(text, i, plan).rows);
     const counts = {supported:0, contradicted:0, untraced:0, unresolved:0};
     const claims = plan.claims.map(c => {
       const reviews = votes.map(map => map.get(c.id) || null);
@@ -608,11 +689,17 @@ const DATA = {"models":["gpt-6-luna","gpt-6.1-terra","gpt-6.2-sol","gpt-6.3-astr
   }
   globalThis.planManual = planManual;
   globalThis.reviewManual = reviewManual;
+  globalThis.reviewPassages = split;
+  globalThis.stripReviewText = strip;
+  globalThis.inspectReply = (plan, index, text) => {
+    const {rows, message} = parse(text, index, plan);
+    return {message, valid:[...rows.values()].filter(Boolean).length};
+  };
 
   globalThis.planChecklist = function (draft, text) {
     if (typeof text !== "string" || [...text].length > 20000 || /[\0\ud800-\udfff]/u.test(text))
       throw Error("Use up to 20,000 characters of valid text for your checklist.");
-    const ideas = text.split(/\r\n|[\r\n\u2028\u2029]/u).map(s => s.trim()).filter(Boolean);
+    const ideas = text.split(/\r\n|[\r\n\u2028\u2029]/u).map(strip).filter(Boolean);
     if (ideas.length < 1 || ideas.length > 8)
       throw Error("Provide one to eight ideas, one per line.");
     if (new Set(ideas).size !== ideas.length)
@@ -808,12 +895,52 @@ function buildArms(example) {
   });
   set("tally", correct + "/" + example.arms.length + " correct · " + model());
 }
+// This fixed booking is independent of the eight single-decision examples.
+let correction = "update";
+function showCorrection() {
+  const item = CORRECTIONS.find(c => c.model === model() && c.kind === correction);
+  for (const b of $("historyButtons").children) pressed(b, b.dataset.correction === correction);
+  set("historyModel", "Recorded turns · " + item.model);
+  const message = id => item.events.find(event => event.id === id).text;
+  set("historyBrief", message("brief"));
+  set("historyDraft", item.with_edit[0] + " · Expected " + item.omitted[0]);
+  set("historyEdit", message("edit"));
+  set("historyRule", message("gate"));
+  $("historyRows").replaceChildren();
+  for (const [label, replies, expected] of [
+    ["With correction", item.with_edit, item.full],
+    ["Without correction", item.without_edit, item.omitted]
+  ]) {
+    const row = el("tr"), heading = el("th", label);
+    heading.scope = "row";
+    row.append(heading);
+    for (const [i, code] of replies.slice(1).entries()) {
+      const cell = el("td");
+      cell.append(el("b", code, code === expected[i] ? "" : "wrong"), el("span", "Expected " + expected[i]));
+      row.append(cell);
+    }
+    $("historyRows").append(row);
+  }
+  const before = item.without_edit[2], after = item.with_edit[2];
+  const observed = ![before, after].every(c => ["R", "S"].includes(c)) ? "A gate reply was invalid." :
+    before === after ? "The gate stayed at " + before + "." :
+    "The gate changed from " + before + " to " + after + ".";
+  const rule = item.kind === "placebo" ? "All 36 people still fit in Hall A, whatever the card color." :
+    "Hall A has 37 seats. The increase from 36 to 39 people requires Hall B.";
+  set("historyNote", rule + " " + observed);
+  set("historyOrder", "The two branches share the first reply. Each then gets a fresh hall and gate reply. Five calls total, " +
+    (item.omitted_first ? "without" : "with") + " the correction first.");
+}
+for (const b of $("historyButtons").children) {
+  b.onclick = () => { correction = b.dataset.correction; showCorrection(); };
+}
 function render() {
   const example = current();
   buildScores(example);
   chooseClaim(activeClaim);
   buildArms(example);
   chooseArm(activeArm);
+  showCorrection();
 }
 DATA.cases.forEach((example, index) => $("scenario").add(new Option(example.title, index)));
 DATA.models.forEach(name => $("model").add(new Option(name, name)));
@@ -850,18 +977,71 @@ const reasons = {
   status_disagreement: "The two reviews gave different verdicts.",
   abstention: "Both reviews left the claim unresolved."
 };
+function check(condition) {
+  if (!condition) throw new Error("Invalid report");
+}
+function fields(obj, required, optional = []) {
+  check(obj && typeof obj === "object" && !Array.isArray(obj));
+  check(required.every(k => Object.hasOwn(obj, k)));
+  check(Object.keys(obj).every(k => required.includes(k) || optional.includes(k)));
+}
+function checkMetadata(data, uptake) {
+  const content = uptake ? ["passages", "ideas", "weighted_shares", "supported_share", "sensitivity"] :
+    ["sources", "claims"];
+  const names = ["model", "reviewer_model", "reviewer_provider"];
+  fields(data, [...content, "requests", "counts"], [...names, "usage"]);
+  const rows = uptake ? data.ideas : data.claims;
+  check(Array.isArray(rows) && rows.length > 0 && rows.length <= 64);
+  // Both reviewers receive each batch, including a possibly shorter last batch.
+  check(rows.some((_, i) => 2 * Math.ceil(rows.length / (i + 1)) === data.requests));
+  const label = s => typeof s === "string" && s.trim() && !/[\0-\x1f\ud800-\udfff]/u.test(s);
+  for (const key of names) if (Object.hasOwn(data, key)) check(label(data[key]));
+  if (!Object.hasOwn(data, "usage")) return;
+
+  const usage = data.usage;
+  const totals = ["failed", "estimated_usd", "reserved_usd", "budget_usd"];
+  fields(usage, ["requests"], [...totals, "by_model"]);
+  check(usage.requests === data.requests);
+  const money = x => Number.isFinite(x) && x >= 0;
+  const ledger = row => {
+    check(row.failed === 0 && row.reserved_usd === 0 && money(row.estimated_usd));
+    check(money(row.budget_usd) && row.budget_usd > 0 && row.estimated_usd <= row.budget_usd + 1e-12);
+  };
+  if (Object.keys(usage).length === 1) return; // A compact record of the request count.
+  ledger(usage);
+  const models = usage.by_model;
+  check(Array.isArray(models) && (models.length === 1 || models.length === 2));
+  for (const row of models) {
+    fields(row, [...totals, "requests", "model", "provider", "effort", "max_tokens", "input_tokens", "output_tokens"]);
+    ledger(row);
+    check(label(row.model) && label(row.provider) && (row.effort === null || label(row.effort)));
+    check(row.requests === data.requests / models.length && row.budget_usd === usage.budget_usd);
+    for (const key of ["input_tokens", "output_tokens", "max_tokens"])
+      check(Number.isSafeInteger(row[key]) && row[key] >= 0);
+    check(row.max_tokens > 0);
+  }
+  const lead = models[0], other = models.at(-1);
+  check(lead.model === data.model && other.model === (data.reviewer_model ?? data.model));
+  check(other.provider === (data.reviewer_provider ?? lead.provider));
+  check(Math.abs(models.reduce((sum, row) => sum + row.estimated_usd, 0) - usage.estimated_usd) < 1e-12);
+}
 function checkReport(report) {
-  const check = condition => { if (!condition) throw new Error("Invalid report"); };
   for (const rows of [report.sources, report.claims]) {
     check(Array.isArray(rows) && rows.length > 0 && rows.length <= 64);
     let length = 0;
     rows.forEach((row, i) => {
-      check(row.id === i + 1 && typeof row.text === "string" && row.text.trim());
+      check(row.id === i + 1 && typeof row.text === "string" && stripReviewText(row.text));
       check(!/[\0\ud800-\udfff]/u.test(row.text));
       length += Array.from(row.text).length;
     });
     check(length <= 20000);
   }
+  const passages = reviewPassages(report.sources.map(row => row.text).join(""));
+  check(passages.length === report.sources.length);
+  report.sources.forEach((row, i) => {
+    fields(row, ["id", "text"]);
+    check(row.text === passages[i]);
+  });
   const review = vote => {
     check(typeof vote.status === "string" && Object.hasOwn(statuses, vote.status));
     const refs = vote.sources;
@@ -870,9 +1050,13 @@ function checkReport(report) {
     check(Boolean(refs.length) === ["supported", "contradicted"].includes(vote.status));
   };
   for (const claim of report.claims) {
+    if (!report.uptake) fields(claim, ["id", "text", "status", "sources", "reason", "reviews"]);
     review(claim);
     check(Array.isArray(claim.reviews) && claim.reviews.length === 2);
-    claim.reviews.forEach(vote => { if (vote !== null) review(vote); });
+    for (const vote of claim.reviews) if (vote !== null) {
+      fields(vote, ["status", "sources"]);
+      review(vote);
+    }
     const [a, b] = claim.reviews;
     const reason = !a || !b ? "invalid_review" :
       a.status !== b.status ? "status_disagreement" :
@@ -882,6 +1066,7 @@ function checkReport(report) {
     check(claim.status === (reason === "agreement" ? a.status : "unresolved"));
     if (reason === "agreement") check(claim.sources.join() === a.sources.join());
   }
+  fields(report.counts, Object.keys(statuses));
   for (const status of Object.keys(statuses)) {
     check(report.counts[status] === report.claims.filter(c => c.status === status).length);
   }
@@ -891,22 +1076,24 @@ const uptakeLabels = {
   supported: "kept", contradicted: "reversed", untraced: "untraced", unresolved: "uncertain"
 };
 function normalizeReport(data) {
-  if (!Object.hasOwn(data, "ideas") && !Object.hasOwn(data, "passages")) {
+  const uptake = Object.hasOwn(data, "ideas") || Object.hasOwn(data, "passages");
+  checkMetadata(data, uptake);
+  if (!uptake) {
     checkReport(data);
     return {claims:data.claims, sources:data.sources, counts:data.counts};
   }
-  const check = ok => { if (!ok) throw new Error("Invalid checklist"); };
-  check(!Object.hasOwn(data, "claims") && !Object.hasOwn(data, "sources"));
-  check(Array.isArray(data.ideas) && data.ideas.length > 0 && data.ideas.length <= 64);
   const ids = new Set(), texts = new Set(), counts = {};
   const labels = Object.keys(uptakeLabels);
+  fields(data.counts, Object.values(uptakeLabels));
+  fields(data.weighted_shares, Object.values(uptakeLabels));
   for (const key of labels) counts[key] = data.counts[uptakeLabels[key]];
   const claims = data.ideas.map((idea, index) => {
+    fields(idea, ["id", "text", "status", "weight", "passages", "reason", "reviews"]);
     const {id, text, weight, passages, reviews, reason} = idea;
     check(typeof id === "string" && /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/.test(id) && !ids.has(id));
-    check(typeof text === "string" && !texts.has(text.trim()));
+    check(typeof text === "string" && !texts.has(stripReviewText(text)));
     ids.add(id);
-    texts.add(text.trim());
+    texts.add(stripReviewText(text));
     check(Number.isFinite(weight) && weight > 0);
     const status = labels.find(key => uptakeLabels[key] === idea.status);
     return {id:index+1, name:id, text, weight, status, sources:passages, reason, reviews};
@@ -976,13 +1163,21 @@ function openReport(data, file = null) {
   set("sourceHeading", report.uptake ? "Draft passages" : "Prompt");
   set("reportSummary", count(report.claims.length, unit) + " · " +
     count(report.sources.length, report.uptake ? "draft passage" : "source") + " · Select a row to inspect both reviews.");
+  const invalid = report.claims.filter(c => c.reason === "invalid_review").length;
+  $("reportWarning").hidden = !invalid;
+  set("reportWarning", !invalid ? "" :
+    "Incomplete review. Missing or invalid votes affect " + invalid + " of " + count(report.claims.length, unit) + ". " +
+    (report.uptake ? "These items count as uncertain and stay in the total weight." :
+      "These claims count as unresolved.") + " Select " + displayStatus("unresolved") + " to check the votes.");
   $("coverage").hidden = !report.uptake;
   if (report.uptake) {
     const percent = n => (100 * n).toFixed(1) + "%";
-    set("kept", "Weighted coverage  " + percent(report.bounds[0]));
+    const noPairs = invalid === report.claims.length;
+    set("kept", noPairs ? "No complete review pairs" : "Weighted coverage  " + percent(report.bounds[0]));
     const sensitivity = report.counts.unresolved ?
       " If every uncertain idea counted as kept, coverage would reach " + percent(report.bounds[1]) + "." : "";
-    set("bounds", "Kept ideas as a share of total checklist weight. Uncertain ideas remain in the total. Extra content falls outside this score." + sensitivity);
+    set("bounds", noPairs ? "Every idea lacks at least one valid vote. Repeat the review before interpreting coverage." :
+      "Kept ideas as a share of total checklist weight. Uncertain ideas remain in the total. Extra content falls outside this score." + sensitivity);
   }
   $("filter").replaceChildren();
   for (const kind of ["all", ...Object.keys(statuses)]) {
@@ -1002,7 +1197,7 @@ function openReport(data, file = null) {
 $("clear").onclick = () => {
   report = null;
   original = null;
-  for (const id of ["reportSummary", "filter", "claimList", "claimID", "reportTitle", "reportText",
+  for (const id of ["reportSummary", "reportWarning", "filter", "claimList", "claimID", "reportTitle", "reportText",
                     "reason", "votes", "reportCitations", "reportSources", "kept", "bounds"]) $(id).replaceChildren();
   $("report").hidden = true;
   $("demo").hidden = false;
@@ -1054,6 +1249,8 @@ $("checklist").onclick = () => chooseMode(true);
 function manualError(message) {
   set("manualError", message);
   $("manualError").hidden = !message;
+  $("keepPartial").hidden = true;
+  $("reply").setAttribute("aria-invalid", String(Boolean(step && message)));
 }
 function changeStep(target) {
   step = target;
@@ -1069,10 +1266,12 @@ function changeStep(target) {
     const unit = checklist ? "idea" : "claim";
     set("requestLabel", "Request " + step + " · " + n + " " + unit + (n === 1 ? "" : "s"));
     set("replyLabel", "Reply from chat " + step);
+    set("replyHint", "Expect " + n + (n === 1 ? " numbered row" : " numbered rows") +
+      " with " + (step === 1 ? "A, B, C or D" : "P, Q, R or S") + " codes. Omit explanations and code fences.");
     $("request").value = draftPlan.requests[step-1];
     $("reply").value = reviews[step-1];
     set("instructions", step === 1 ?
-      "Copy this request into a fresh, text-only chat with a trusted model. Paste its complete reply below." :
+      "Copy this request into a fresh, text-only chat with a trusted model. Paste only the numbered rows below." :
       "Open a second fresh chat. Send only this new request so the model cannot see the first reply.");
   }
   $("stage").focus({preventScroll:true});
@@ -1112,7 +1311,7 @@ $("back").onclick = () => {
   reviews[step-1] = $("reply").value;
   changeStep(step-1);
 };
-$("next").onclick = () => {
+function advance(allowPartial) {
   if (!step) {
     try {
       const plan = checklist ? planChecklist : planManual;
@@ -1124,9 +1323,16 @@ $("next").onclick = () => {
     return;
   }
   const reply = $("reply").value;
-  if (!reply.trim() || Array.from(reply).length > 20000) {
-    manualError("Paste the model's reply, up to 20,000 characters.");
+  const {message, valid} = inspectReply(draftPlan, step-1, reply);
+  if (message && !(allowPartial && valid)) {
+    const label = checklist ? "uncertain" : "unresolved";
+    manualError(message + (valid ? " If you keep only valid rows, the other items will count as " + label + "." : ""));
+    if (valid) {
+      set("keepPartial", "Keep " + valid + " of " + draftPlan.claims.length + " rows");
+      $("keepPartial").hidden = false;
+    }
     $("reply").focus();
+    $(valid ? "keepPartial" : "manualError").scrollIntoView({block:"nearest"});
     return;
   }
   reviews[step-1] = reply;
@@ -1138,11 +1344,31 @@ $("next").onclick = () => {
   } catch {
     manualError("Review failed. Check both replies and try again.");
   }
-};
+}
+$("next").onclick = () => advance(false);
+$("keepPartial").onclick = () => advance(true);
 const error = text => {
   set("fileError", text);
   $("fileError").hidden = !text;
 };
+function readReport(bytes) {
+  const text = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+  const data = JSON.parse(text);
+  // JSON.parse silently keeps the last duplicate. Inspect object keys in the
+  // already validated JSON, skipping string contents and decoding escaped keys.
+  const stack = [];
+  for (const [token, colon] of text.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?|[{}]/gu)) {
+    if (token === "{") stack.push(new Set());
+    else if (token === "}") stack.pop();
+    else if (colon) {
+      const key = JSON.parse(token.slice(0, -colon.length));
+      const keys = stack.at(-1);
+      check(!keys.has(key));
+      keys.add(key);
+    }
+  }
+  return data;
+}
 let revision = 0;
 $("import").onclick = () => {
   revision++;
@@ -1160,10 +1386,10 @@ $("file").onchange = async () => {
   try {
     const bytes = await file.arrayBuffer();
     if (id !== revision || !$("load").open) return;
-    const data = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
+    const data = readReport(bytes);
     openReport(data, bytes);
   } catch {
-    if (id === revision) error("Cannot read this report. Choose a valid UTF-8 JSON file from Idea Lab, ideas or uptake.");
+    if (id === revision) error("Cannot read this report. Choose a complete UTF-8 JSON report from Idea Lab, ideas or uptake. Check the votes, passages and request totals.");
   }
 };
 </script>

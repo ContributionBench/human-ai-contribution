@@ -1,6 +1,6 @@
 # Trace an answer's claims to the prompt
 
-[Open Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html) · [Download for offline use](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.0/ContributionBench-Ideas.html)
+[Open Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html) · [Browser guide](idea-lab.md) · [Download for offline use](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.1/ContributionBench-Ideas.html)
 
 ## Try your own answer
 
@@ -16,7 +16,26 @@ python -m contributionbench ideas --prompt examples/ideas/prompt.txt \
   --reviewer-model gpt-6.1-terra --budget 1
 ```
 
-For a live run, [review hosted provider settings](hosted.md), set the provider key locally and add `--execute --json report.json`. Both reviewers receive the prompt and the answer. Each batch defaults to eight passages. Without `--reviewer-model`, the same model receives two separate requests. Both models must use the selected provider. The plan includes both reviewers in one budget estimate. JSON reports **contain both original texts**. Keep them private.
+By default, each reviewer gets the full prompt and up to eight answer passages at a time. Without `--reviewer-model`, the same model receives two separate requests per batch. Providing only `--reviewer-model` selects a second model at the first provider.
+
+### Use two providers
+
+To preview a second review with a different provider, supply both `--reviewer-provider` and `--reviewer-model`. This example uses OpenAI and Anthropic. The preview needs no keys.
+
+```sh
+python -m contributionbench ideas --prompt examples/ideas/prompt.txt \
+  --answer examples/ideas/answer.txt --provider openai --model gpt-6-luna \
+  --reviewer-provider anthropic --reviewer-model claude-haiku-5-5 \
+  --budget 1 --json -
+```
+
+**A live run sends the raw prompt and answer to both providers.** Review the [destinations, global routing for Claude and pricing assumptions](hosted.md). The Claude and Gemini adapters have simulated tests only. Different providers can still make the same mistake.
+
+One `--budget` covers both reviewers across every batch. The preview shows the combined estimate in `upper_usd`. Both reviewers use the same `--max-tokens` limit. When OpenAI is the first provider, `--effort` applies to its models. An OpenAI reviewer paired with a different first provider uses its model's default effort.
+
+For the two-provider example, set `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` locally and replace `--json -` with `--execute --json report.json`. Choose a new path. The CLI checks both provider and model combinations, local key formats, the estimated total and the report destination before sending a request. A provider can still reject a key. An interrupted run may incur charges without producing a complete report.
+
+The private report contains **both original texts** and the individual votes. `usage.by_model` lists provider, model, settings, request counts and estimated costs. Keep the command and batch size with your private records to reproduce the request grouping.
 
 For hypotheses and creative directions, [check your brief against a draft](uptake.md). For direct tests of how changing a fact affects a choice, use a [controlled decision](counterfactual.md).
 

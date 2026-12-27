@@ -3,10 +3,13 @@
 import json
 import os
 import unittest
+from pathlib import Path
 
 from contributionbench.idea_lab import ideas_html
 from contributionbench.ideas import plan_ideas, trace_ideas
+from contributionbench.providers import PROVIDERS, client_for
 from contributionbench.uptake import plan_uptake, trace_uptake
+from examples.ideas.writing import stories
 
 try:
     from playwright.sync_api import Error, sync_playwright
@@ -72,6 +75,14 @@ class IdeaBrowserTests(unittest.TestCase):
         self.assertIn("Untraced", p.inner_text("#key"))
         p.click("#probability summary")
         self.assertIn("Qwen3-0.6B", p.inner_text("#probability"))
+        link = p.locator("#decisionLink")
+        self.assertIn("online", link.inner_text())
+        self.assertEqual(
+            link.get_attribute("href"),
+            "https://contributionbench.github.io/human-ai-contribution/decisions.html",
+        )
+        self.assertEqual(link.get_attribute("target"), "_blank")
+        self.assertIn("noreferrer", link.get_attribute("rel").split())
         local = p.inner_text("#probability")
         p.select_option("#model", index=1)
         self.assertEqual(local, p.inner_text("#probability"))
@@ -141,6 +152,49 @@ class IdeaBrowserTests(unittest.TestCase):
                 self.assertEqual(row["arms"], decisions)
                 self.assertEqual(len(decisions), 5)
                 self.assertIn(f"{correct}/5", row["tally"])
+
+    def test_shared_draft_and_corrections_match_every_recorded_branch(self):
+        p = self.page
+        self.assertTrue(p.is_hidden("#historyRows"))
+        path = (
+            Path(__file__).resolve().parents[1]
+            / "contributionbench/fixtures/corrections.json"
+        )
+        records = json.loads(path.read_text(encoding="utf8"))
+        self.assertEqual(len(records), 2 * len(p.evaluate("DATA.models")))
+        self.assertEqual(p.evaluate("CORRECTIONS"), records)
+        p.locator("#historyDemo summary").press("Enter")
+        for item in records:
+            kind = item["kind"]
+            width = 320 if kind == "update" else 1250
+            p.set_viewport_size({"width": width, "height": 740})
+            button = p.locator(f'[data-correction="{kind}"]')
+            button.press("Space")
+            p.select_option("#model", value=item["model"])
+            self.assertEqual(button.get_attribute("aria-pressed"), "true")
+            self.assertIn(item["model"], p.inner_text("#historyModel"))
+            prompts = {row["id"]: row["text"] for row in item["events"]}
+            self.assertEqual(p.text_content("#historyBrief"), prompts["brief"])
+            self.assertEqual(p.text_content("#historyEdit"), prompts["edit"])
+            self.assertEqual(p.text_content("#historyRule"), prompts["gate"])
+            after, before = item["with_edit"], item["without_edit"]
+            self.assertEqual(before[0], after[0])
+            self.assertTrue(p.inner_text("#historyDraft").startswith(after[0]))
+            self.assertEqual(
+                p.locator("#historyRows td b").all_text_contents(),
+                after[1:] + before[1:],
+            )
+            self.assertEqual(
+                p.locator("#historyRows td span").all_text_contents(),
+                ["Expected " + letter for letter in item["full"] + item["omitted"]],
+            )
+            first = "without" if item["omitted_first"] else "with"
+            self.assertIn(
+                first + " the correction first", p.inner_text("#historyOrder")
+            )
+            self.assertTrue(
+                p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            )
 
     def test_manual_review_matches_python_and_round_trips(self):
         p = self.page
@@ -222,6 +276,176 @@ class IdeaBrowserTests(unittest.TestCase):
             p.keyboard.press("Escape")
             self.assertEqual(p.inner_text("#reportTitle"), "Unresolved")
             self.assertEqual(p.inner_text("#reportSources p"), markup)
+
+    def test_correct_paste_errors_without_losing_recorded_reviews(self):
+        # Reproduce the first Astra writing example using only its saved chats.
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 680})
+        path = Path(__file__).resolve().parents[1] / "examples/ideas/stories.json"
+        key = ["gpt-6.3-astra", "scene-01", "original"]
+        rows = json.loads(path.read_text(encoding="utf8"))
+        record = {row[3]: row[4] for row in rows if row[:3] == key}
+        goals = next(stories())["ideas"]
+        first, second = record["review0"], record["review1"]
+        p.click("#own")
+        p.click("#checklist")
+        p.fill("#prompt", record["draft"])
+        p.fill("#draft", "\n".join(i["text"] for i in goals))
+        p.click("#next")
+        request = p.input_value("#request")
+        self.assertIn("3 numbered rows", p.inner_text("#replyHint"))
+        for bad, expected in (
+            ("~~~\n" + first + "\n~~~", "code fences"),
+            ("Here is the answer:\n" + first, "Line 1"),
+            (first + "\n4 C -", "unexpected item"),
+            (second, "chat 1"),
+        ):
+            p.fill("#reply", bad)
+            p.click("#next")
+            self.assertIn(expected, p.inner_text("#manualError"))
+            self.assertEqual(p.get_attribute("#reply", "aria-invalid"), "true")
+            self.assertIn("manualError", p.get_attribute("#reply", "aria-describedby"))
+            self.assertEqual(p.evaluate("document.activeElement.id"), "reply")
+            self.assertEqual(p.input_value("#request"), request)
+            self.assertEqual(p.input_value("#reply"), bad)
+            self.assertTrue(p.is_hidden("#keepPartial"))
+        p.fill("#reply", first)
+        self.assertEqual(p.get_attribute("#reply", "aria-invalid"), "false")
+        p.click("#next")
+        p.fill("#reply", first)
+        p.click("#next")
+        self.assertIn("chat 2", p.inner_text("#manualError"))
+        self.assertTrue(p.is_hidden("#report"))
+        p.click("#back")
+        self.assertEqual(p.input_value("#reply"), first)
+        p.click("#next")
+        self.assertEqual(p.input_value("#reply"), first)
+        p.fill("#reply", second)
+        p.click("#next")
+        self.assertIn("66.7%", p.inner_text("#kept"))
+        self.assertTrue(p.is_hidden("#reportWarning"))
+        self.assertEqual(p.locator("#reportSources mark").count(), 1)
+
+    def test_partial_results_need_explicit_choice_and_keep_all_items(self):
+        p = self.page
+        draft = "The fare is paid. The ticket is blue."
+        ideas = [
+            {"id": "idea1", "text": "The fare is paid."},
+            {"id": "idea2", "text": "The ticket is blue."},
+        ]
+        p.click("#own")
+        p.click("#checklist")
+        p.fill("#prompt", draft)
+        p.fill("#draft", "\n".join(i["text"] for i in ideas))
+        p.click("#next")
+        for suffix, expected in (
+            ("2 A 3", "does not exist"),
+            ("2 B 2,2", "more than once"),
+            ("2 A -", "requires a citation"),
+            ("2 C 1", "requires a dash"),
+            ("2 A 2\n2 A 2", "appears more than once"),
+            ("", "Missing item 2"),
+        ):
+            p.fill("#reply", "1 A 1\n" + suffix)
+            self.assertTrue(p.is_hidden("#keepPartial"))
+            p.click("#next")
+            self.assertIn(expected, p.inner_text("#manualError"))
+            self.assertIn("uncertain", p.inner_text("#manualError"))
+            self.assertEqual(p.inner_text("#keepPartial"), "Keep 1 of 2 rows")
+        p.locator("#keepPartial").press("Enter")
+        self.assertTrue(p.is_hidden("#keepPartial"))
+        p.fill("#reply", "1 R 1\n2 R 2")
+        p.click("#next")
+        self.assertIn("1 of 2 ideas", p.inner_text("#reportWarning"))
+        self.assertIn("50.0%", p.inner_text("#kept"))
+        self.assertIn("100.0%", p.inner_text("#bounds"))
+        p.click('[data-filter="unresolved"]')
+        self.assertIn("Invalid or missing", p.inner_text("#votes"))
+        with p.expect_download() as event:
+            p.click("#save")
+        replies = iter(["1 A 1\n", "1 R 1\n2 R 2"])
+        expected = trace_uptake(ideas, draft, lambda _: next(replies))
+        self.assertEqual(json.loads(event.value.path().read_bytes()), expected)
+        p.click("#clear")
+        self.assertEqual(p.text_content("#reportWarning"), "")
+
+        # A completely invalid imported review must not read like a 0% verdict.
+        replies = iter(["Invalid", "1 R 1\n2 R 2"])
+        data = trace_uptake(ideas, draft, lambda _: next(replies))
+        p.click("#import")
+        self.upload(json.dumps(data).encode())
+        p.wait_for_selector("#coverage")
+        self.assertIn("No complete review pairs", p.inner_text("#kept"))
+        self.assertIn("2 of 2 ideas", p.inner_text("#reportWarning"))
+
+    def test_import_report_metadata_boundaries_and_duplicate_keys(self):
+        p = self.page
+        prompt = "The fare is paid. The ticket is blue."
+        votes = iter(["1 A 1\n2 A 2\n3 C -\n4 C -", "1 R 1\n2 R 2\n3 P -\n4 P -"])
+        result = trace_ideas(
+            prompt, ["Paid.", "Blue.", "Late.", "New."], lambda _: next(votes)
+        )
+        ledgers = []
+        for provider in ("openai", "anthropic"):
+            model = PROVIDERS[provider][0]
+            stats = client_for(provider, model, budget=1).stats()
+            ledgers.append({**stats, "requests": 1})
+        usage = {
+            "requests": 2,
+            "estimated_usd": 0,
+            "reserved_usd": 0,
+            "failed": 0,
+            "budget_usd": 1,
+            "by_model": ledgers,
+        }
+        data = dict(
+            result,
+            model=ledgers[0]["model"],
+            reviewer_model=ledgers[1]["model"],
+            reviewer_provider="anthropic",
+            usage=usage,
+        )
+        same = dict(
+            data,
+            reviewer_model=data["model"],
+            reviewer_provider="openai",
+            usage={**usage, "by_model": [{**ledgers[0], "requests": 2}]},
+        )
+        for valid in (same, data):
+            blob = json.dumps(valid, indent=2).encode("utf-8-sig")
+            p.click("#import")
+            self.upload(blob)
+            p.wait_for_selector("#load", state="hidden")
+            self.assertEqual(p.inner_text("#reportTitle"), "Supported")
+            with p.expect_download() as event:
+                p.click("#save")
+            self.assertEqual(event.value.path().read_bytes(), blob)
+        bad_sources = [
+            {"id": 1, "text": "The fare is paid."},
+            {"id": 2, "text": " The ticket is blue."},
+        ]
+        invalid = [
+            {**result, "requests": 6},  # No uniform batch size gives three batches.
+            {**result, "sources": bad_sources},
+            {**result, "counts": {**result["counts"], "unknown": 0}},
+            {**result, "model": []},
+            {**data, "reviewer_model": "wrong"},
+            {**data, "reviewer_provider": "openai"},
+            {**data, "reviewer_provider": 1},
+            {**data, "usage": {**usage, "requests": 1}},
+            {**data, "usage": {**usage, "estimated_usd": 0.1}},
+        ]
+        bad_files = [json.dumps(item) for item in invalid]
+        bad_files.append(
+            json.dumps(result).replace('"id": 1', r'"\u0069d": 2, "id": 1', 1)
+        )
+        p.locator("#claimList button").nth(2).click()
+        for file in bad_files:
+            p.click("#import")
+            self.upload(file.encode())
+            p.wait_for_selector("#fileError:visible")
+            p.keyboard.press("Escape")
+            self.assertEqual(p.inner_text("#reportTitle"), "Untraced")
 
     def test_back_edit_invalidates_replies_and_copy_fallback(self):
         p = self.page

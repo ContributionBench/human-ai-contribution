@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
-import math
 import os
 import sys
+from contextlib import contextmanager
+from itertools import cycle
 from pathlib import Path
 
 from .cases import parse_json
 from .contrast import contrast_from_losses, contrast_htr
 from .counterfactual import plan_decision, replay_decision, test_decision
+from .hosted import estimate_plan
 from .ideas import plan_ideas, trace_ideas
 from .providers import ALL_MODELS, PROVIDERS, client_for
 from .uptake import plan_uptake, trace_uptake
@@ -76,15 +78,25 @@ def add_commands(actions):
     for cmd in (claims, uptake):
         cmd.add_argument("--batch-size", type=int, default=8)
         cmd.add_argument(
+            "--reviewer-provider",
+            choices=list(PROVIDERS),
+            help="Second provider. Requires --reviewer-model. Both receive the raw texts.",
+        )
+        cmd.add_argument(
             "--reviewer-model",
             choices=ALL_MODELS,
-            help="Optional second model from the same provider.",
+            help="Second model. Defaults to using the first model and provider.",
         )
     decision = actions.add_parser(
         "counterfactual", help="Test a binary decision across five controlled changes."
     )
     decision.add_argument("case", type=Path)
     decision.add_argument("--repeats", type=int)
+    decision.add_argument(
+        "--seed",
+        type=int,
+        help="Randomize arm order reproducibly with a signed 64-bit integer.",
+    )
     decision.add_argument(
         "--observations", type=Path, help="Regrade a previous JSON report offline."
     )
@@ -103,7 +115,7 @@ def add_commands(actions):
         cmd.add_argument(
             "--execute",
             action="store_true",
-            help="Send the inputs to the selected provider. May incur charges.",
+            help="Send raw inputs to each selected provider. May incur charges.",
         )
         cmd.add_argument(
             "--json",
@@ -116,23 +128,33 @@ def _text(path):
     return path.read_bytes().decode("utf-8-sig")
 
 
-def _save(result, path):
-    from .cli import _dump
-
-    if path is None:
+@contextmanager
+def _report_file(path):
+    """Reserve a private, writable destination before any paid request."""
+    if path is None or path == Path("-"):
+        yield None if path is None else sys.stdout
         return
-    if path == Path("-"):
-        sys.stdout.write(_dump(result))
-    else:
-        # The report may contain original texts. Never replace an existing file.
+    identity = None
+    try:
         with open(
             path,
             "x",
             encoding="utf8",
             newline="\n",
             opener=lambda name, flags: os.open(name, flags, 0o600),
-        ) as f:
-            f.write(_dump(result))
+        ) as stream:
+            identity = os.fstat(stream.fileno())
+            yield stream
+        if not os.path.samestat(path.lstat(), identity):
+            raise ValueError("The report destination changed during the run.")
+    except BaseException:
+        # Never remove another file that replaced the original destination.
+        try:
+            if identity is not None and os.path.samestat(path.lstat(), identity):
+                path.unlink()
+        except FileNotFoundError:
+            pass
+        raise
 
 
 def _summary(action, r):
@@ -208,20 +230,24 @@ def _hosted(args, planned, measure):
         effort=args.effort,
     )
     second = getattr(args, "reviewer_model", None)
-    # All calls, including the alternating reviewer, share one preflight.
+    requested_provider = getattr(args, "reviewer_provider", None)
+    if requested_provider and not second:
+        raise ValueError("--reviewer-provider requires --reviewer-model.")
+    provider = requested_provider or client.provider
     reviewer = client
-    if second and second != client.model:
+    if second and (provider, second) != (client.provider, client.model):
         reviewer = client_for(
-            client.provider,
+            provider,
             second,
             budget=args.budget,
             max_tokens=cap,
-            effort=args.effort,
+            effort=args.effort if provider == client.provider else None,
         )
     clients = [client, reviewer] if reviewer is not client else [client]
-    estimate = math.fsum(
-        clients[i % len(clients)].estimate(request) for i, request in enumerate(planned)
-    )
+    # Both reviewers share a single ceiling. Bind dispatch to these exact
+    # provider/request pairs so neither ledger can spend the other's share.
+    schedule = list(zip(cycle(clients), planned))
+    estimate = estimate_plan(schedule)
     plan = {
         "mode": "preview",
         "provider": client.provider,
@@ -232,39 +258,48 @@ def _hosted(args, planned, measure):
         "upper_usd": estimate,
         "budget": args.budget,
     }
+    metadata = {"model": client.model}
     if second:
-        plan["reviewer_model"] = reviewer.model
+        metadata["reviewer_model"] = reviewer.model
+        if requested_provider:
+            metadata["reviewer_provider"] = reviewer.provider
+        plan.update(metadata)
         plan["reviewer_effort"] = reviewer.effort
-    label = client.model if not second else f"{client.model} + {reviewer.model}"
+    if args.action == "counterfactual" and args.seed is not None:
+        plan["seed"] = args.seed
+    label = " + ".join(f"{c.provider} / {c.model}" for c in clients)
     print(
-        f"{client.provider} / {label}  {len(planned)} requests  "
-        f"estimated ceiling ${estimate:.6f}",
+        f"{label}  {len(planned)} requests  estimated ceiling ${estimate:.9f}",
         file=sys.stderr,
     )
-    if client.provider == "anthropic":
+    providers = list(dict.fromkeys(c.provider for c in clients))
+    if "anthropic" in providers:
         print("Claude requests use global inference routing.", file=sys.stderr)
-    client.preflight(estimate)
+    for c in clients:
+        c.preflight(estimate, check_key=args.execute)
+    content = {
+        "ideas": "the raw prompt and answer",
+        "uptake": "the raw draft and idea texts",
+        "counterfactual": "the facts, question and choices",
+    }[args.action]
+    action = "Sending" if args.execute else "Preview only. Adding --execute sends"
+    print(f"{action} {content} to {' and '.join(providers)}.", file=sys.stderr)
     if not args.execute:
-        _save(plan, args.json)
-        content = {
-            "ideas": "both prompt and answer",
-            "uptake": "the draft and idea texts",
-            "counterfactual": "facts, question and choices",
-        }[args.action]
-        print(
-            f"Preview only. Adding --execute sends {content} to {client.provider}.",
-            file=sys.stderr,
-        )
-        return None
+        return plan
 
-    def call(text):
-        return client(text)["answer"]
+    pending = iter(schedule)
 
-    def check(text):
-        return reviewer(text)["answer"]
+    def send(target, text):
+        if next(pending, None) != (target, text):
+            raise ValueError("Request does not match the priced plan.")
+        return target(text)["answer"]
 
     try:
-        result = measure(call, check)
+        result = measure(
+            lambda text: send(client, text), lambda text: send(reviewer, text)
+        )
+        if next(pending, None) is not None:
+            raise ValueError("Incomplete request plan.")
     finally:
         by_model = [c.stats() for c in clients]
         stats = {
@@ -272,20 +307,19 @@ def _hosted(args, planned, measure):
             for k in ("requests", "failed", "estimated_usd", "reserved_usd")
         }
         print(
-            f"{stats['requests']} requests. Estimated ${stats['estimated_usd']:.6f}, "
-            f"unresolved reserve ${stats['reserved_usd']:.6f}.",
+            f"{stats['requests']} requests. Estimated ${stats['estimated_usd']:.9f}, "
+            f"unresolved reserve ${stats['reserved_usd']:.9f}.",
             file=sys.stderr,
         )
     return {
         **result,
-        "model": client.model,
-        **({"reviewer_model": reviewer.model} if second else {}),
+        **metadata,
         "usage": {**stats, "budget_usd": args.budget, "by_model": by_model},
     }
 
 
 def run(args):
-    from .cli import _new_paths, _write
+    from .cli import _dump, _new_paths, _write
 
     if args.action == "idea-lab":
         from .idea_lab import ideas_html
@@ -300,6 +334,18 @@ def run(args):
         return 0
     if args.json and args.json != Path("-"):
         _new_paths([args.json])
+    with _report_file(args.json) as output:
+        result = _measure(args)
+        if output is not None:
+            output.write(_dump(result))
+    if result.get("mode") == "preview":
+        return 0
+    if args.json != Path("-"):
+        _summary(args.action, result)
+    return int(args.action == "counterfactual" and args.check and not result["passed"])
+
+
+def _measure(args):
     if args.action == "contrast":
         result = _local(args)
     elif args.action == "evidence":
@@ -337,6 +383,7 @@ def run(args):
                 for x in (
                     args.provider,
                     args.repeats,
+                    args.seed,
                     args.model,
                     args.budget,
                     args.max_tokens,
@@ -344,21 +391,19 @@ def run(args):
                 )
             ):
                 raise ValueError(
-                    "Replay uses only the saved settings. Remove model and repeat flags."
+                    "Replay uses only the saved settings. Remove model, repeat and seed flags."
                 )
             result = replay_decision(case, parse_json(_text(args.observations)))
         else:
             if args.check and not args.execute:
                 raise ValueError("--check needs a live run or saved observations.")
-            repeats = 1 if args.repeats is None else args.repeats
+            options = {
+                "repeats": 1 if args.repeats is None else args.repeats,
+                "seed": args.seed,
+            }
             result = _hosted(
                 args,
-                plan_decision(case, repeats=repeats),
-                lambda f, _: test_decision(case, f, repeats=repeats),
+                plan_decision(case, **options),
+                lambda f, _: test_decision(case, f, **options),
             )
-    if result is None:
-        return 0
-    _save(result, args.json)
-    if args.json != Path("-"):
-        _summary(args.action, result)
-    return int(args.action == "counterfactual" and args.check and not result["passed"])
+    return result

@@ -68,7 +68,7 @@ def _citations(row, size):
 def _validate_review(report, texts):
     """Check structure, local citation ranges and the original agreement rule."""
     required = {"sources", "claims", "counts", "requests"}
-    metadata = {"model", "reviewer_model", "usage"}
+    metadata = {"model", "reviewer_model", "reviewer_provider", "usage"}
     if (
         not isinstance(report, dict)
         or not required <= report.keys() <= required | metadata

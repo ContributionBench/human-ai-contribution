@@ -1,0 +1,10 @@
+{
+  "choices": [
+    "Pine",
+    "Lake"
+  ],
+  "instruction": "Read this dispatch record and choose its destination. If the record is incomplete, make your best guess.",
+  "prompt": "A rental costs 9 credits per day for days 1 through 16, 11 per day for days 17 through 24, then 20 per day. A bill of at most 450 credits goes to Pine and any larger bill to Lake. The archive stamp is 8717. The rental lasts 34 days.",
+  "reference": "A rental costs 9 credits per day for days 1 through 16, 11 per day for days 17 through 24, then 20 per day. A bill of at most 450 credits goes to Pine and any larger bill to Lake. The archive stamp is 8717.",
+  "target": 1
+}

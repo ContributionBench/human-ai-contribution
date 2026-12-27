@@ -25,27 +25,53 @@
     return assemble(sources, claims);
   }
 
-  function parse(reply, codes, plan) {
+  // Match Python str.strip(), including its treatment of control characters and BOM.
+  function strip(text) {
+    let i = 0, j = text.length;
+    while (i < j && !NONBLANK.test(text[i])) i++;
+    while (j > i && !NONBLANK.test(text[j-1])) j--;
+    return text.slice(i, j);
+  }
+
+  // Use the same parser to diagnose a paste and to score it. As in ideas._decode,
+  // a malformed line invalidates the batch. A bad vote invalidates just its ID.
+  function parse(reply, index, plan) {
+    const codes = protocol.codes[index];
+    const reject = message => ({rows:new Map(), message});
     const rows = new Map();
-    if (typeof reply !== "string" || [...reply].length > MAX_CHARS) return rows;
-    for (const raw of reply.split(/[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]/u)) {
-      const line = raw.trim();
+    if (typeof reply !== "string" || !NONBLANK.test(reply) || [...reply].length > MAX_CHARS)
+      return reject("Paste the model's reply, up to 20,000 characters.");
+    let message = "";
+    const lines = reply.split(/\r\n|[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]/u);
+    for (const [i, raw] of lines.entries()) {
+      const line = strip(raw);
       if (!line) continue;
       const match = /^([1-9][0-9]?)\s+([A-Z])\s+(-|[1-9][0-9]?(?:,[1-9][0-9]?)*)$/u.exec(line);
-      if (!match || +match[1] > plan.claims.length) return new Map();
+      if (!match || line.includes("\ufeff"))
+        return reject("Line " + (i+1) + " has unexpected formatting. Paste only the numbered rows without explanations or code fences.");
       const id = +match[1];
+      if (id > plan.claims.length)
+        return reject("Line " + (i+1) + " has an unexpected item number. Check that the reply belongs to this request.");
       const status = codes[match[2]];
       const sources = match[3] === "-" ? [] : match[3].split(",").map(Number).sort((a,b) => a-b);
       const cite = status === "supported" || status === "contradicted";
-      const valid = status && !rows.has(id) && cite === Boolean(sources.length)
-        && new Set(sources).size === sources.length && sources.every(v => v <= plan.sources.length);
-      rows.set(id, valid ? {status, sources} : null);
+      let issue = "";
+      if (rows.has(id)) issue = "appears more than once.";
+      else if (!status) issue = "has an unexpected code. Check that you copied the reply from chat " + (index+1) + ".";
+      else if (cite && !sources.length) issue = "requires a citation.";
+      else if (!cite && sources.length) issue = "requires a dash in place of citations.";
+      else if (new Set(sources).size !== sources.length) issue = "cites a passage more than once.";
+      else if (sources.some(v => v > plan.sources.length)) issue = "cites a passage that does not exist.";
+      rows.set(id, issue ? null : {status, sources});
+      if (issue && !message) message = "Item " + id + " " + issue;
     }
-    return rows;
+    const missing = plan.claims.filter(c => !rows.has(c.id)).map(c => c.id);
+    if (missing.length && !message) message = "Missing " + (missing.length === 1 ? "item " : "items ") + missing.join(", ") + ". Paste the complete reply.";
+    return {rows, message};
   }
 
   function reviewManual(plan, first, second) {
-    const votes = [first, second].map((text,i) => parse(text, protocol.codes[i], plan));
+    const votes = [first, second].map((text,i) => parse(text, i, plan).rows);
     const counts = {supported:0, contradicted:0, untraced:0, unresolved:0};
     const claims = plan.claims.map(c => {
       const reviews = votes.map(map => map.get(c.id) || null);
@@ -63,11 +89,17 @@
   }
   globalThis.planManual = planManual;
   globalThis.reviewManual = reviewManual;
+  globalThis.reviewPassages = split;
+  globalThis.stripReviewText = strip;
+  globalThis.inspectReply = (plan, index, text) => {
+    const {rows, message} = parse(text, index, plan);
+    return {message, valid:[...rows.values()].filter(Boolean).length};
+  };
 
   globalThis.planChecklist = function (draft, text) {
     if (typeof text !== "string" || [...text].length > 20000 || /[\0\ud800-\udfff]/u.test(text))
       throw Error("Use up to 20,000 characters of valid text for your checklist.");
-    const ideas = text.split(/\r\n|[\r\n\u2028\u2029]/u).map(s => s.trim()).filter(Boolean);
+    const ideas = text.split(/\r\n|[\r\n\u2028\u2029]/u).map(strip).filter(Boolean);
     if (ideas.length < 1 || ideas.length > 8)
       throw Error("Provide one to eight ideas, one per line.");
     if (new Set(ideas).size !== ideas.length)

@@ -6,6 +6,7 @@ import json
 import math
 import os
 import threading
+from collections.abc import Iterable
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -84,6 +85,11 @@ def _valid_usd(value):
     return type(value) in (int, float) and 0 <= value < math.inf
 
 
+def estimate_plan(requests: Iterable[tuple[_Metered, str]]) -> float:
+    """Add each client's integer reservations before converting to USD."""
+    return sum(client._reserve_units(text) for client, text in requests) / _UNITS
+
+
 class _Metered:
     """Share one ledger across workers, including outstanding reservations."""
 
@@ -114,16 +120,22 @@ class _Metered:
         """Estimate one request in USD without reading a key or making a request."""
         return self._reserve_units(prompt) / _UNITS
 
-    def preflight(self, estimate_usd: float) -> None:
+    def preflight(self, estimate_usd: float, *, check_key: bool = False) -> None:
         """Check a whole plan before the first call. Each call also checks its share."""
         if not _valid_usd(estimate_usd) or estimate_usd > self.budget:
             raise ValueError("Invalid estimate or plan exceeds the USD budget")
+        if check_key:
+            self._credential()
 
-    def __call__(self, prompt: str) -> dict:
-        reservation = self._reserve_units(prompt)
+    def _credential(self):
         key = os.environ.get(self.key_name) if self._key is None else self._key
         if not isinstance(key, str) or not key or not all("!" <= c <= "~" for c in key):
             raise ValueError(f"Set {self.key_name} before executing live requests")
+        return key
+
+    def __call__(self, prompt: str) -> dict:
+        reservation = self._reserve_units(prompt)
+        key = self._credential()
         with self._lock:
             if self._failed:
                 raise ValueError(

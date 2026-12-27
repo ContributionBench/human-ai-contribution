@@ -12,7 +12,11 @@ python -m contributionbench uptake --ideas examples/ideas/checklist.json \
   --reviewer-model gpt-6.1-terra --budget 1
 ```
 
-To run live, [review the data destination and prices](hosted.md), set the selected provider's key locally and add `--execute --json uptake.json`. Both models see the draft and checklist text. Keep the JSON private. It includes the draft, the full checklist, the weights and the individual votes. Open it in Idea Lab to inspect the evidence.
+To preview a [second provider](ideas.md#use-two-providers), replace `--reviewer-model gpt-6.1-terra` with `--reviewer-provider gemini --reviewer-model gemini-3.5-flash-lite`. The single budget covers both reviewers. Previews require no credentials.
+
+**A live run sends the raw draft and checklist text to each provider.** Checklist IDs and priorities stay local. [Review the data destinations and prices](hosted.md), set each provider's key locally and add `--execute --json uptake.json`. The Gemini example requires both `OPENAI_API_KEY` and `GEMINI_API_KEY`. The CLI checks key formats, model settings, the combined estimate and the new output path before the first request. The Gemini and Claude adapters have simulated tests only.
+
+Keep the JSON private. It includes the draft, the full checklist, the weights and the individual votes. [Open the report in Idea Lab](idea-lab.md) to inspect the evidence.
 
 For examples of reversed or omitted ideas see the [144-story check](../examples/ideas/WRITING.md).
 

@@ -4,7 +4,7 @@ The calculator asks a narrow question. **How much easier is this exact answer to
 
 ## Start with two texts
 
-1. [Download the calculator](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.0/ContributionBench-Calculator.html) and open it locally in a browser with JavaScript enabled. Or run `python -m contributionbench calculator` in a checkout.
+1. [Download the calculator](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.1/ContributionBench-Calculator.html) and open it locally in a browser with JavaScript enabled. Or run `python -m contributionbench calculator` in a checkout.
 2. Choose **Clear both**. Paste the prompt and AI output. If the prompt contains source material, leave it in place to measure its effect.
 3. Select **Measure influence**. The bars show how much surprise remains under each condition. Lower loss means the answer was easier to predict.
 4. Use **Set priorities** to see how much the result depends on including copied facts, boilerplate or other passages. **Save scores** exports numeric JSON without the pasted text.

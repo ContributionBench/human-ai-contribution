@@ -1,0 +1,83 @@
+{
+  "by_family": {
+    "ballot": {
+      "both": 0.390248624,
+      "hard": 0.314942189,
+      "probabilities": 0.382482229,
+      "relative": 0.393159061,
+      "review": 0.401176674
+    },
+    "invoice": {
+      "both": 0.34365084,
+      "hard": 0.356264584,
+      "probabilities": 0.346788789,
+      "relative": 0.346421395,
+      "review": 0.402960092
+    },
+    "restock": {
+      "both": 0.437333816,
+      "hard": 0.405441342,
+      "probabilities": 0.438536406,
+      "relative": 0.43538084,
+      "review": 0.463947345
+    },
+    "rota": {
+      "both": 0.427844591,
+      "hard": 0.463683374,
+      "probabilities": 0.432251898,
+      "relative": 0.435957542,
+      "review": 0.473189103
+    },
+    "seating": {
+      "both": 0.428546888,
+      "hard": 0.385941083,
+      "probabilities": 0.434693417,
+      "relative": 0.42721706,
+      "review": 0.444624742
+    },
+    "series": {
+      "both": 0.392035983,
+      "hard": 0.359166003,
+      "probabilities": 0.390737647,
+      "relative": 0.394210368,
+      "review": 0.393954119
+    },
+    "service": {
+      "both": 0.441509217,
+      "hard": 0.443850861,
+      "probabilities": 0.440333723,
+      "relative": 0.447451634,
+      "review": 0.468295486
+    },
+    "transfer": {
+      "both": 0.436492875,
+      "hard": 0.441920834,
+      "probabilities": 0.436842197,
+      "relative": 0.416444589,
+      "review": 0.433430957
+    }
+  },
+  "by_writer": {
+    "gpt-6-luna": {
+      "both": 0.395939989,
+      "hard": 0.413337059,
+      "probabilities": 0.395305404,
+      "relative": 0.394366578,
+      "review": 0.411673477
+    },
+    "gpt-6.1-terra": {
+      "both": 0.42847572,
+      "hard": 0.379465509,
+      "probabilities": 0.430361173,
+      "relative": 0.429694045,
+      "review": 0.458721153
+    }
+  },
+  "overall": {
+    "both": 0.412207854,
+    "hard": 0.396401284,
+    "probabilities": 0.412833288,
+    "relative": 0.412030311,
+    "review": 0.435197315
+  }
+}

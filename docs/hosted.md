@@ -1,6 +1,6 @@
 # Preview and run a prompt test with a hosted model
 
-Previews, [offline replay](suites.md), [pull request checks](action.md) and the [browser lab](lab.md) work without API keys. A live run sends prompts and case inputs to one selected provider. Expected answers stay local. Only add `--execute` after reviewing the text, destination, cost and data policies.
+Previews, [offline replay](suites.md), [pull request checks](action.md) and the [browser lab](lab.md) work without API keys. A live run sends prompts and case inputs to the selected provider. The `ideas` and `uptake` commands can send the same material to a [second provider](ideas.md#use-two-providers) for review. Expected answers stay local. Only add `--execute` after reviewing the text, destination, cost and data policies.
 
 ## Choose one provider
 
@@ -26,10 +26,10 @@ python -m contributionbench optimize examples/registration/blocks.json \
   --provider gemini --model gemini-3.5-flash-lite
 ```
 
-**Experimental in 0.3.1.** Claude and Gemini have automated tests with simulated responses. Neither adapter was verified against a live account for this release. Before relying on either one, try a small fictional suite with your own key and confirm billing. Append `--execute --trace scores.json` to the reviewed command to make a paid run. Model availability depends on your account.
+**Experimental.** Claude and Gemini have automated tests with simulated responses. Neither adapter was verified against a live account for this release. Before relying on either one, try a small fictional suite with your own key and confirm billing. Append `--execute --trace scores.json` to the reviewed command to make a paid run. Model availability depends on your account.
 
 - [Claude Messages](https://platform.claude.com/docs/en/api/messages/create) uses API version `2026-10-21` and standard service. **This adapter explicitly requests global inference routing**, which can override workspace defaults. Skip this provider if you require regional processing.
-- [Gemini generateContent](https://aistudio.google.com/api-reference/generate-content/generate-content) uses the Gemini Developer API with standard service and `store: false`. The adapter requires a single complete text answer. Review provider retention terms separately.
+- [Gemini generateContent](https://aistudio.google.com/api-reference/generate-content/generate-content) uses the Gemini Developer API with standard service and `store: false`. The adapter requires a single complete text answer. Treat `store: false` as a logging control. It offers no guarantee of zero retention or exclusion from training. Google may use unpaid service inputs and outputs for product improvement and human review. Paid service terms generally exclude this use, with limited logging for abuse monitoring. Regional exceptions apply. Check the [current Google terms for your account](https://aistudio.google.com/docs/terms#unpaid-services) before sending sensitive text.
 - Both adapters check the model, completion status and usage. Unexpected model versions, pricing tiers or incomplete replies can stop a run and leave a reservation outstanding. The provider may still bill the request.
 
 ### Claude and Gemini estimates
@@ -44,6 +44,18 @@ These are the planning rates in USD per million tokens. Check [Anthropic pricing
 | `gemini-3.6-flash` | $1.50 | $7.50 |
 
 The planner uses the higher published January 2027 Flash rate throughout the introductory discount. For these two providers, it counts one input token per UTF-8 byte plus 256 tokens, rejects estimates above 32,000 input tokens and reserves 125% of estimated input cost plus the full output cap. The default cap is 1,024 tokens, including thinking. Set `--max-tokens` between 16 and 65,536. Only OpenAI accepts `--effort`.
+
+## Check a live connection with one fictional question
+
+From a checkout, preview one request without credentials.
+
+```sh
+python -B -S -m examples.provider_smoke --provider openai --model gpt-6-luna --budget 0.01
+```
+
+Set the selected provider's environment variable and add `--execute` to send the displayed fictional gate question once. This may incur charges. The check returns only a pass flag, settings and usage. Exit code 1 means the response missed the expected letter and 2 indicates a configuration or provider error. See [the script](../examples/provider_smoke.py) to change the model and provider using the table above. Choose a sufficient budget for the selected cap.
+
+For v0.4.1 the live check passed on all four listed OpenAI models. The six ordered pairs of different providers passed simulated transport tests for idea tracing and uptake. Live Claude and Gemini checks are still pending. The [decision likelihood probe](decision-htr.md) also needs first-token probabilities, a separate capability from returning text.
 
 ## OpenAI walkthrough
 

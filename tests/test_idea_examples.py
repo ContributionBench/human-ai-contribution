@@ -65,6 +65,7 @@ class IdeaExamples(unittest.TestCase):
             "//PASSAGE_SPLITTER//",
             "//IDEA_MANUAL//",
             "//IDEA_DATA//",
+            "//IDEA_CORRECTIONS//",
             "//IDEA_PROTOCOL//",
         ):
             self.assertNotIn(token, html)

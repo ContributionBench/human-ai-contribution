@@ -37,6 +37,9 @@ def manual_script():
 def ideas_html():
     template = _read("ideas.html")
     data = json.loads(_read("fixtures/ideas.json"))
-    return template.replace("//IDEA_MANUAL//", manual_script()).replace(
-        "//IDEA_DATA//", _js(data)
+    corrections = json.loads(_read("fixtures/corrections.json"))
+    return (
+        template.replace("//IDEA_MANUAL//", manual_script())
+        .replace("//IDEA_DATA//", _js(data))
+        .replace("//IDEA_CORRECTIONS//", _js(corrections))
     )

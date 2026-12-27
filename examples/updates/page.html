@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Decision H_TR · ContributionBench</title>
+<style>
+:root{--ink:#102f35;--muted:#4e6668;--green:#006d57;--paper:#f6f7f2;--rule:#d7e2de;--peach:#ffb781;--mint:#92efc6;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+main,.bar,footer{width:min(1100px,calc(100% - 64px));margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+.bar,.line,.brand,.links,.tools{display:flex;align-items:center;gap:12px}
+.bar,.line{justify-content:space-between}
+.bar{min-height:66px}
+.brand{font-size:19px;font-weight:730;letter-spacing:-.6px;gap:10px}
+.brand span{font-size:15px;padding-left:14px;border-left:1px solid var(--rule);color:var(--green)}
+a,button,select{font-family:inherit;line-height:1.4;color:var(--green);font-size:14px;font-weight:600}
+button,select,input{font-family:inherit;max-width:100%;border:1px solid var(--rule);border-radius:9px;background:white;padding:10px;color:var(--ink);min-height:42px}
+select,button,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #118b74;outline-offset:3px}
+.hero{margin:34px 0 18px}
+h1{font-size:clamp(32px,3.45vw,45px);line-height:1.13;letter-spacing:-.048em;margin:9px 0}
+h1 span{color:var(--green)}
+p,footer{color:var(--muted)}
+.tag, label span, .kicker{display:block;font:600 11px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker{color:var(--green)}
+label span{margin:0 0 5px}
+.tools{align-items:end;flex-wrap:wrap;margin-bottom:19px;gap:10px}
+select{min-width:155px}
+#case{min-width:172px}
+.spacer{flex-grow:1}
+.panels{display:grid;grid-template-columns:1.06fr 1fr;gap:18px}
+.card,details{border:1px solid var(--rule);border-radius:17px;background:white;min-width:0}
+.card{padding:23px 25px}
+h2{font-size:20px;line-height:1.2;letter-spacing:-.03em}
+.story{margin:15px 0 18px;font:18px/1.5 Georgia,serif}
+#edit{background:#daf3e6;color:#005745;border-bottom:1px solid #85b7a4}
+.tab{display:flex;gap:4px}
+.tab button{font-size:13px;min-height:36px;padding:7px 12px}
+.rule{padding-top:18px;border-top:1px solid var(--rule)}
+#claim{font-weight:630;font-size:18px;margin:6px 0 11px}
+#truth{color:var(--green);font-weight:640}
+small, .fine{font-size:13px;color:var(--muted)}
+#truth.bad{color:#a13f24}#verdict{font-size:14px;font-weight:650;margin:14px 0 3px}
+.dark{background:linear-gradient(120deg,#0c3035,#174e4b);color:white;border:0}
+.dark p,.dark .tag{color:#c3dbd8}
+.focus{margin-top:6px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#delta{font:630 42px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.04em;color:var(--mint)}
+#delta.down{color:var(--peach)}
+.track{height:11px;border-radius:4px;background:#ffffff25;overflow:hidden}
+.track i{display:block;height:100%;border-radius:4px;background:var(--mint)}
+#prevbar{background:#bdd1d2}
+.ticks{font-size:14px;margin:18px 0 6px}
+.dark .rule{margin-top:22px;border-color:#ffffff35}
+#real{font-size:17px;margin:5px 0 9px}
+#warning{color:var(--peach);margin-top:8px;font-weight:600}
+#boundControl{display:flex;align-items:center;gap:9px;margin:12px 0 2px;min-height:30px;font-size:14px;font-weight:600;cursor:pointer}
+#residual{width:17px;height:17px;min-height:0;flex-shrink:0;margin:0;accent-color:var(--mint);cursor:pointer}
+#residual:focus-visible{outline-color:var(--mint)}
+details{padding:15px 22px;margin-top:16px}
+summary{font-weight:640}
+details ol{font-size:14px;line-height:1.6;padding-left:24px}
+#link{display:inline-block;margin-top:12px}
+details p{font-size:14px;margin-top:12px}
+.inputs{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;max-width:720px;margin:16px 0}
+input{width:100%;font-size:16px}
+#computed{font-size:16px;font-weight:650;margin:10px 0}
+#reset{min-height:36px;font-size:13px}
+footer{margin-top:22px;padding-bottom:36px;font-size:13px}
+footer a{font-size:inherit}
+[hidden]{display:none!important}
+@media(max-width:810px){.panels{grid-template-columns:1fr}main,.bar,footer{width:calc(100% - 32px)}.tools{flex-wrap:wrap}.spacer{display:none}.bar{flex-wrap:wrap;padding:12px 0}.brand{font-size:17px}.brand span{display:none}.links{gap:8px}.hero{margin-top:22px}.card{padding:19px}.inputs{grid-template-columns:1.2fr 1fr 1fr}.line{flex-wrap:wrap}.tools label{flex:1;min-width:125px}select,#case{width:100%;min-width:0}.tab button{padding:6px 10px}.tools button{flex:1}.links a{font-size:13px}#delta{font-size:37px}}
+@media(max-width:540px){
+ #math{padding:14px}.inputs{grid-template-columns:1fr 1fr;gap:6px}
+ .inputs>div:first-child{display:none}.inputs label{grid-column:1/-1;margin-top:5px;font-size:14px}
+ .inputs input{font-size:16px;padding:5px;min-width:0}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg aria-hidden="true" width="33" height="33" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#103138"/><path fill="#a4f2cc" d="M9 22h6v12H9zM19 10h6v24h-6z"/><path fill="#fbad72" d="M29 16h6v18h-6z"/></svg>ContributionBench <span>Decision H<sub>TR</sub></span></div>
+<div class="links"><a href="https://contributionbench.github.io/human-ai-contribution/ideas.html">Idea Lab</a><a href="https://github.com/ContributionBench/human-ai-contribution/blob/v0.4.1/docs/decision-htr.md">Guide</a></div>
+</div></header>
+<main>
+<div class="hero"><div class="kicker">Recorded decisions &nbsp; / &nbsp; Experimental</div>
+<h1>Does one fact <span>change the choice?</span></h1>
+<p>Switch between two updates. Compare what follows from the rule with what the model actually chose.</p></div>
+<div class="tools">
+<label><span>Rule</span><select id="family"></select></label>
+<label><span>Record</span><select id="case"></select></label>
+<label><span>Writer</span><select id="model"><option value="gpt-6.1-terra">GPT-6.1 Terra</option><option value="gpt-6-luna">GPT-6 Luna</option></select></label>
+<button id="next">Next record</button>
+<div class="spacer"></div><button id="own" class="primary">Try your numbers</button>
+</div>
+<div class="panels">
+<section class="card">
+<div class="line"><h2>Case record</h2><div class="tab" role="group" aria-label="Update"><button id="one" aria-pressed="true">Update 1</button><button id="two" aria-pressed="false">Update 2</button></div></div>
+<div class="story"><span id="base"></span> <mark id="edit"></mark></div>
+<div class="rule"><div class="tag">Claim under review</div>
+<div id="claim"></div>
+<div>Rule result &nbsp; <span id="truth"></span></div>
+<div id="verdict"></div>
+<p class="fine" id="reviews"></p>
+</div></section>
+<section class="card dark" aria-live="polite">
+<div class="tag" id="measure"></div>
+<div class="focus"><div id="delta"></div><div id="htr"></div></div>
+<p class="fine">Change in first-token probability after clipping and averaging both label orders. One pp is one percentage point.</p>
+<div class="ticks line"><span>Missing fact</span><b id="prev"></b></div><div class="track"><i id="prevbar"></i></div>
+<div class="ticks line"><span>With update</span><b id="after"></b></div><div class="track"><i id="afterbar"></i></div>
+<p class="fine" id="warning" hidden></p>
+<label id="boundControl"><input type="checkbox" id="residual" aria-describedby="boundHelp" autocomplete="off">Use the residual bound</label>
+<p class="fine" id="boundHelp">If the other label leaves at most 1% probability for a missing target, the calculation can use the 1% floor.</p>
+<div class="rule"><div class="tag">Fresh decisions with different labels</div>
+<div id="real"></div>
+<p class="fine">Two separate replies per condition, one per label order. The writer had to choose even with the fact missing.</p></div>
+</section>
+</div>
+<details id="math"><summary>Inspect the two label orders or try your own probabilities</summary>
+<p>Use the probability of the <strong>same target</strong> in both orders. In the second order the letters swap meanings. Enter percentages from 0 to 100. Edits stay on this page. Switching the record, update, writer or bound restores recorded values.</p>
+<div class="inputs"><div></div><div class="tag">Before (%)</div><div class="tag">After (%)</div>
+<label for="p0" id="label0">Order 1</label><input type="number" min="0" max="100" step="any" id="p0" aria-label="First order before"><input type="number" min="0" max="100" step="any" id="p1" aria-label="First order after">
+<label for="p2" id="label1">Order 2</label><input type="number" min="0" max="100" step="any" id="p2" aria-label="Second order before"><input type="number" min="0" max="100" step="any" id="p3" aria-label="Second order after"></div>
+<div id="computed" role="status"></div><button id="reset">Restore recorded values</button>
+<p>Clip each probability to 1% through 99%, then average both label orders. Decision H<sub>TR</sub> is 1 minus the new negative log probability divided by the old one. A large negative value is possible if the target used to be almost certain. A displayed 1% can stand for a missing label known to have at most that much probability. A blank box means the evidence was insufficient.</p>
+</details>
+<details id="evidence"><summary>Which passages did Sol and Astra cite?</summary>
+<p id="initialVotes"></p><p id="updatedVotes"></p>
+<ol id="sources"></ol>
+<p>Passage numbers match the reviewers' requests. The record with the missing fact omits the last passage. A citation shows what a reviewer selected. Check the calculation against the rule.</p>
+<a id="link" href="#">Link to this recorded example (original cutoff)</a>
+</details>
+<details><summary>How should I read these results?</summary>
+<p>The rule has an answer key computed in code. Sol and Astra each reviewed the claim using their own instructions. A joint verdict requires both reviews to agree on the status and the passages cited. The reviews and the recorded decisions were separate requests.</p>
+<p>The probe used K and V. The two fresh replies used J and R under a different instruction. A model may act on a fact and still choose incorrectly. Two replies can be noisy. These fictional examples cannot establish authorship or who originated an idea.</p>
+</details>
+</main>
+<footer>All data and calculations are local. No API key required. &nbsp; <a href="https://github.com/ContributionBench/human-ai-contribution/tree/v0.4.1/examples/updates">Methods, limitations and recorded responses</a></footer>
+<script>
+"use strict";
+const rows=//RECORDED_DATA//;
+const el=id=>document.getElementById(id), put=(id,text)=>{el(id).textContent=text};
+const opts=(id,options)=>el(id).replaceChildren(...options.map(([k,n])=>new Option(n,k)));
+const families=[...new Set(rows.map(r=>r.id.split("-")[0]))];
+const names={invoice:"Tiered invoice",rota:"Rotating roster",restock:"Stock limits",ballot:"Board vote",service:"Service window",series:"Best four scores",transfer:"Account transfer",seating:"Group seating"};
+opts("family",families.map(f=>[f,names[f]]));
+const pct=x=>x===null?"Unavailable":(100*x).toFixed(1)+"%";
+function signed(v,suffix){
+ if(v===null)return "Unavailable";
+ const digits=(100*Math.abs(v)).toFixed(1);
+ return (digits==="0.0"?"":v<0?"−":"+")+digits+suffix;
+}
+const pair=(x,y)=>x===null||y===null?null:(Math.min(.99,Math.max(.01,x))+Math.min(.99,Math.max(.01,y)))/2;
+function score([x,y,z,w]){
+ const a=pair(x,z),b=pair(y,w);
+ return {a,b,delta:a===null||b===null?null:b-a,htr:a===null||b===null?null:1-Math.log(b)/Math.log(a),conflict:(a!==null&&b!==null&&(pair(y,y)-pair(x,x))*(pair(w,w)-pair(z,z))<0)};
+}
+let branch=1, saved=[];
+const ids=["p0","p1","p2","p3"];
+function calculate(){
+ const numbers=ids.map(id=>el(id).valueAsNumber/100);
+ if(!numbers.every(v=>Number.isFinite(v)&&v>=0&&v<=1)){put("computed","Enter four percentages from 0 to 100 to calculate a score.");return}
+ const r=score(numbers);
+ put("computed","Your calculation · "+signed(r.delta," pp")+"  /  H_TR "+signed(r.htr,"%")+(r.conflict?" · Opposite directions":""));
+}
+function reset(){
+ ids.forEach((id,i)=>{el(id).value=saved[i]===null?"":String(+(saved[i]*100).toFixed(8))});
+ calculate();
+}
+function draw(){
+ const c=rows[Number(el("case").value)],a=c.records[0],b=c.records[branch],m=el("model").value;
+ const before=a.writers[m],after=b.writers[m];
+ put("base",a.text);put("edit",b.text);put("claim",c.claim);
+ put("truth",b.expected==="supported"?"Supported":"Contradicted");
+ el("truth").classList.toggle("bad",b.expected==="contradicted");
+ put("verdict","Joint review · "+b.status+" ("+b.why+")");
+ put("reviews","Sol voted "+b.reviews[0]+". Astra voted "+b.reviews[1]+". Before the update the joint review was "+a.status+".");
+ function describe(arm){
+  return arm.reviews.map((v,i)=>{
+   const refs=arm.citations[i];
+   return ["Sol","Astra"][i]+" voted "+v+(refs.length?" ["+refs.join(", ")+"]":"")+".";
+  }).join(" ");
+ }
+ put("initialVotes","Before the update. "+describe(a));
+ put("updatedVotes","After the update. "+describe(b));
+ el("sources").replaceChildren(...b.sources.map(s=>{const li=document.createElement("li");li.textContent=s;return li}));
+ el("link").href="#"+[c.id,branch,m].join("/");
+ put("measure","Probability of choosing "+c.target);
+ const key=el("residual").checked?"refined":"p";
+ saved=[before[key][0],after[key][0],before[key][1],after[key][1]];
+ const r=score(saved);
+ put("prev",pct(r.a));put("after",pct(r.b));put("delta",signed(r.delta," pp"));
+ el("delta").classList.toggle("down",r.delta<0);
+ put("htr",r.htr===null?"":"H_TR "+signed(r.htr,"%"));
+ for (const [k,v] of [["prevbar",r.a],["afterbar",r.b]]){el(k).hidden=v===null;el(k).style.width=(100*v)+"%"}
+ put("warning",r.delta===null?"A code probability is missing. No combined score.":r.conflict?"The two label orders moved in opposite directions.":"");
+ el("warning").hidden=!el("warning").textContent;
+ put("real",c.target+" · "+before.votes+" of 2 before, "+after.votes+" of 2 after");
+ put("label0","Order 1 · "+(c.target==="Pine"?"K":"V"));
+ put("label1","Order 2 · "+(c.target==="Pine"?"V":"K"));
+ el("one").setAttribute("aria-pressed",branch===1);el("two").setAttribute("aria-pressed",branch===2);reset();
+}
+function choose(){
+ opts("case",rows.flatMap((r,i)=>r.id.startsWith(el("family").value+"-")?[[i,r.id]]:[]));
+ draw();
+}
+el("family").onchange=choose;el("case").onchange=el("model").onchange=draw;
+el("residual").onchange=draw;
+el("next").onclick=()=>{const n=el("case");n.selectedIndex=(n.selectedIndex+1)%n.options.length;draw()};
+el("one").onclick=()=>{if(branch!==1){branch=1;draw()}};el("two").onclick=()=>{if(branch!==2){branch=2;draw()}};
+el("own").onclick=()=>{el("math").open=true;el("p0").focus();el("math").scrollIntoView({block:"nearest"})};
+ids.forEach(id=>{el(id).oninput=calculate});el("reset").onclick=reset;
+function openExample(){
+ const [id,arm,m]=location.hash.slice(1).split("/");
+ const i=rows.findIndex(r=>r.id===id);
+ if(i<0||!["1","2"].includes(arm)||!Array.from(el("model").options).some(o=>o.value===m))return;
+ el("residual").checked=false;
+ el("family").value=id.split("-")[0];choose();
+ branch=Number(arm);el("model").value=m;el("case").value=String(i);draw();
+}
+el("link").onclick=()=>{if(location.hash===el("link").hash)openExample()};
+choose();openExample();window.addEventListener("hashchange",openExample);
+</script>
+</body>
+</html>

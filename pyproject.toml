@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contributionbench"
-version = "0.4.0"
+version = "0.4.1"
 description = "Trace claims to prompt evidence, test counterfactual decisions and debug shorter prompts."
 readme = "README.md"
 license-files = ["contributionbench/LICENSE", "LICENSING.md"]

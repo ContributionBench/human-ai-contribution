@@ -1,0 +1,110 @@
+{
+  "forecast_minus_probe": [
+    0.06350518250889482,
+    0.03075698024572988,
+    0.09738917870990768
+  ],
+  "invalid": 0,
+  "mae": {
+    "ballot": {
+      "forecast": 0.393,
+      "half_forecast": 0.3625625,
+      "hard": 0.25625,
+      "probe": 0.393740717858376,
+      "review": 0.51875,
+      "review_and_forecast": 0.40275,
+      "review_and_probe": 0.4479490442262157
+    },
+    "gpt-6-luna": {
+      "forecast": 0.46382812500000004,
+      "half_forecast": 0.3971328125,
+      "hard": 0.48125,
+      "probe": 0.3742954091987155,
+      "review": 0.5328125,
+      "review_and_forecast": 0.43822656249999997,
+      "review_and_probe": 0.43191128230783626
+    },
+    "gpt-6.1-terra": {
+      "forecast": 0.44584375,
+      "half_forecast": 0.4184375,
+      "hard": 0.365625,
+      "probe": 0.4083661007834948,
+      "review": 0.5109375,
+      "review_and_forecast": 0.43257812500000004,
+      "review_and_probe": 0.4332368199471679
+    },
+    "invoice": {
+      "forecast": 0.40037500000000004,
+      "half_forecast": 0.3824375,
+      "hard": 0.41875,
+      "probe": 0.29612633941761846,
+      "review": 0.55625,
+      "review_and_forecast": 0.41312499999999996,
+      "review_and_probe": 0.3838148507394971
+    },
+    "overall": {
+      "forecast": 0.45483593750000006,
+      "half_forecast": 0.40778515625,
+      "hard": 0.4234375,
+      "probe": 0.3913307549911052,
+      "review": 0.521875,
+      "review_and_forecast": 0.43540234375000003,
+      "review_and_probe": 0.432574051127502
+    },
+    "restock": {
+      "forecast": 0.6018749999999999,
+      "half_forecast": 0.4644375,
+      "hard": 0.475,
+      "probe": 0.3959218241580693,
+      "review": 0.5375,
+      "review_and_forecast": 0.48643749999999997,
+      "review_and_probe": 0.44642185946141666
+    },
+    "rota": {
+      "forecast": 0.42837500000000006,
+      "half_forecast": 0.39249999999999996,
+      "hard": 0.50625,
+      "probe": 0.39192180954942535,
+      "review": 0.525,
+      "review_and_forecast": 0.42325,
+      "review_and_probe": 0.43691126701674843
+    },
+    "seating": {
+      "forecast": 0.3976875,
+      "half_forecast": 0.42046875000000006,
+      "hard": 0.2625,
+      "probe": 0.43413224175526066,
+      "review": 0.49375,
+      "review_and_forecast": 0.40815625000000005,
+      "review_and_probe": 0.43840557618343573
+    },
+    "series": {
+      "forecast": 0.4336875,
+      "half_forecast": 0.33953125,
+      "hard": 0.425,
+      "probe": 0.33790533481316054,
+      "review": 0.4625,
+      "review_and_forecast": 0.38653125,
+      "review_and_probe": 0.38524157995811376
+    },
+    "service": {
+      "forecast": 0.45506250000000004,
+      "half_forecast": 0.43890624999999994,
+      "hard": 0.55,
+      "probe": 0.45250394814753586,
+      "review": 0.58125,
+      "review_and_forecast": 0.47621874999999997,
+      "review_and_probe": 0.4734037629706088
+    },
+    "transfer": {
+      "forecast": 0.528625,
+      "half_forecast": 0.4614375,
+      "hard": 0.49375,
+      "probe": 0.4283938242293953,
+      "review": 0.5,
+      "review_and_forecast": 0.48674999999999996,
+      "review_and_probe": 0.44844446846398006
+    }
+  },
+  "usd": 0.209176
+}

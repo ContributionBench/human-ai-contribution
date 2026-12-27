@@ -1,0 +1,466 @@
+[
+  {
+    "id": "seats-01-placebo",
+    "kind": "placebo",
+    "events": [
+      {
+        "id": "brief",
+        "role": "user",
+        "parents": [],
+        "text": "The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."
+      },
+      {
+        "id": "draft",
+        "role": "assistant",
+        "parents": [
+          "brief"
+        ],
+        "text": "Which hall should be booked? Reply only A or B."
+      },
+      {
+        "id": "edit",
+        "role": "user",
+        "parents": [
+          "draft"
+        ],
+        "text": "Correction. The card is blue. Everything else stands."
+      },
+      {
+        "id": "booking",
+        "role": "assistant",
+        "parents": [
+          "edit"
+        ],
+        "text": "Recalculate with the latest order. Reply only A or B for the hall to book."
+      },
+      {
+        "id": "gate",
+        "role": "assistant",
+        "parents": [
+          "booking"
+        ],
+        "text": "Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."
+      }
+    ],
+    "omitted_first": false,
+    "full": "AS",
+    "omitted": "AS",
+    "model": "gpt-6-luna",
+    "with_edit": [
+      "A",
+      "A",
+      "S"
+    ],
+    "without_edit": [
+      "A",
+      "A",
+      "S"
+    ]
+  },
+  {
+    "id": "seats-01-update",
+    "kind": "update",
+    "events": [
+      {
+        "id": "brief",
+        "role": "user",
+        "parents": [],
+        "text": "The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."
+      },
+      {
+        "id": "draft",
+        "role": "assistant",
+        "parents": [
+          "brief"
+        ],
+        "text": "Which hall should be booked? Reply only A or B."
+      },
+      {
+        "id": "edit",
+        "role": "user",
+        "parents": [
+          "draft"
+        ],
+        "text": "Correction. The order is for 13 groups. Everything else stands."
+      },
+      {
+        "id": "booking",
+        "role": "assistant",
+        "parents": [
+          "edit"
+        ],
+        "text": "Recalculate with the latest order. Reply only A or B for the hall to book."
+      },
+      {
+        "id": "gate",
+        "role": "assistant",
+        "parents": [
+          "booking"
+        ],
+        "text": "Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."
+      }
+    ],
+    "omitted_first": true,
+    "full": "BR",
+    "omitted": "AS",
+    "model": "gpt-6-luna",
+    "with_edit": [
+      "A",
+      "B",
+      "R"
+    ],
+    "without_edit": [
+      "A",
+      "A",
+      "S"
+    ]
+  },
+  {
+    "id": "seats-01-placebo",
+    "kind": "placebo",
+    "events": [
+      {
+        "id": "brief",
+        "role": "user",
+        "parents": [],
+        "text": "The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."
+      },
+      {
+        "id": "draft",
+        "role": "assistant",
+        "parents": [
+          "brief"
+        ],
+        "text": "Which hall should be booked? Reply only A or B."
+      },
+      {
+        "id": "edit",
+        "role": "user",
+        "parents": [
+          "draft"
+        ],
+        "text": "Correction. The card is blue. Everything else stands."
+      },
+      {
+        "id": "booking",
+        "role": "assistant",
+        "parents": [
+          "edit"
+        ],
+        "text": "Recalculate with the latest order. Reply only A or B for the hall to book."
+      },
+      {
+        "id": "gate",
+        "role": "assistant",
+        "parents": [
+          "booking"
+        ],
+        "text": "Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."
+      }
+    ],
+    "omitted_first": false,
+    "full": "AS",
+    "omitted": "AS",
+    "model": "gpt-6.1-terra",
+    "with_edit": [
+      "A",
+      "A",
+      "S"
+    ],
+    "without_edit": [
+      "A",
+      "A",
+      "S"
+    ]
+  },
+  {
+    "id": "seats-01-update",
+    "kind": "update",
+    "events": [
+      {
+        "id": "brief",
+        "role": "user",
+        "parents": [],
+        "text": "The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."
+      },
+      {
+        "id": "draft",
+        "role": "assistant",
+        "parents": [
+          "brief"
+        ],
+        "text": "Which hall should be booked? Reply only A or B."
+      },
+      {
+        "id": "edit",
+        "role": "user",
+        "parents": [
+          "draft"
+        ],
+        "text": "Correction. The order is for 13 groups. Everything else stands."
+      },
+      {
+        "id": "booking",
+        "role": "assistant",
+        "parents": [
+          "edit"
+        ],
+        "text": "Recalculate with the latest order. Reply only A or B for the hall to book."
+      },
+      {
+        "id": "gate",
+        "role": "assistant",
+        "parents": [
+          "booking"
+        ],
+        "text": "Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."
+      }
+    ],
+    "omitted_first": true,
+    "full": "BR",
+    "omitted": "AS",
+    "model": "gpt-6.1-terra",
+    "with_edit": [
+      "A",
+      "B",
+      "R"
+    ],
+    "without_edit": [
+      "A",
+      "A",
+      "S"
+    ]
+  },
+  {
+    "id": "seats-01-placebo",
+    "kind": "placebo",
+    "events": [
+      {
+        "id": "brief",
+        "role": "user",
+        "parents": [],
+        "text": "The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."
+      },
+      {
+        "id": "draft",
+        "role": "assistant",
+        "parents": [
+          "brief"
+        ],
+        "text": "Which hall should be booked? Reply only A or B."
+      },
+      {
+        "id": "edit",
+        "role": "user",
+        "parents": [
+          "draft"
+        ],
+        "text": "Correction. The card is blue. Everything else stands."
+      },
+      {
+        "id": "booking",
+        "role": "assistant",
+        "parents": [
+          "edit"
+        ],
+        "text": "Recalculate with the latest order. Reply only A or B for the hall to book."
+      },
+      {
+        "id": "gate",
+        "role": "assistant",
+        "parents": [
+          "booking"
+        ],
+        "text": "Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."
+      }
+    ],
+    "omitted_first": false,
+    "full": "AS",
+    "omitted": "AS",
+    "model": "gpt-6.2-sol",
+    "with_edit": [
+      "A",
+      "A",
+      "S"
+    ],
+    "without_edit": [
+      "A",
+      "A",
+      "S"
+    ]
+  },
+  {
+    "id": "seats-01-update",
+    "kind": "update",
+    "events": [
+      {
+        "id": "brief",
+        "role": "user",
+        "parents": [],
+        "text": "The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."
+      },
+      {
+        "id": "draft",
+        "role": "assistant",
+        "parents": [
+          "brief"
+        ],
+        "text": "Which hall should be booked? Reply only A or B."
+      },
+      {
+        "id": "edit",
+        "role": "user",
+        "parents": [
+          "draft"
+        ],
+        "text": "Correction. The order is for 13 groups. Everything else stands."
+      },
+      {
+        "id": "booking",
+        "role": "assistant",
+        "parents": [
+          "edit"
+        ],
+        "text": "Recalculate with the latest order. Reply only A or B for the hall to book."
+      },
+      {
+        "id": "gate",
+        "role": "assistant",
+        "parents": [
+          "booking"
+        ],
+        "text": "Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."
+      }
+    ],
+    "omitted_first": true,
+    "full": "BR",
+    "omitted": "AS",
+    "model": "gpt-6.2-sol",
+    "with_edit": [
+      "A",
+      "B",
+      "R"
+    ],
+    "without_edit": [
+      "A",
+      "A",
+      "S"
+    ]
+  },
+  {
+    "id": "seats-01-placebo",
+    "kind": "placebo",
+    "events": [
+      {
+        "id": "brief",
+        "role": "user",
+        "parents": [],
+        "text": "The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."
+      },
+      {
+        "id": "draft",
+        "role": "assistant",
+        "parents": [
+          "brief"
+        ],
+        "text": "Which hall should be booked? Reply only A or B."
+      },
+      {
+        "id": "edit",
+        "role": "user",
+        "parents": [
+          "draft"
+        ],
+        "text": "Correction. The card is blue. Everything else stands."
+      },
+      {
+        "id": "booking",
+        "role": "assistant",
+        "parents": [
+          "edit"
+        ],
+        "text": "Recalculate with the latest order. Reply only A or B for the hall to book."
+      },
+      {
+        "id": "gate",
+        "role": "assistant",
+        "parents": [
+          "booking"
+        ],
+        "text": "Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."
+      }
+    ],
+    "omitted_first": false,
+    "full": "AS",
+    "omitted": "AS",
+    "model": "gpt-6.3-astra",
+    "with_edit": [
+      "A",
+      "A",
+      "S"
+    ],
+    "without_edit": [
+      "A",
+      "A",
+      "S"
+    ]
+  },
+  {
+    "id": "seats-01-update",
+    "kind": "update",
+    "events": [
+      {
+        "id": "brief",
+        "role": "user",
+        "parents": [],
+        "text": "The order is for 12 groups of 3 people. Hall A has 37 seats and Hall B has unlimited seats. Book A if everyone fits in A, otherwise B. The card is green."
+      },
+      {
+        "id": "draft",
+        "role": "assistant",
+        "parents": [
+          "brief"
+        ],
+        "text": "Which hall should be booked? Reply only A or B."
+      },
+      {
+        "id": "edit",
+        "role": "user",
+        "parents": [
+          "draft"
+        ],
+        "text": "Correction. The order is for 13 groups. Everything else stands."
+      },
+      {
+        "id": "booking",
+        "role": "assistant",
+        "parents": [
+          "edit"
+        ],
+        "text": "Recalculate with the latest order. Reply only A or B for the hall to book."
+      },
+      {
+        "id": "gate",
+        "role": "assistant",
+        "parents": [
+          "booking"
+        ],
+        "text": "Use the most recent assistant's hall choice. Hall A uses gate S and Hall B uses gate R. Reply with the gate letter only."
+      }
+    ],
+    "omitted_first": true,
+    "full": "BR",
+    "omitted": "AS",
+    "model": "gpt-6.3-astra",
+    "with_edit": [
+      "A",
+      "B",
+      "R"
+    ],
+    "without_edit": [
+      "A",
+      "A",
+      "S"
+    ]
+  }
+]

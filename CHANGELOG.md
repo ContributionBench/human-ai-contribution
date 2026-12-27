@@ -1,5 +1,14 @@
 # ContributionBench changes
 
+## 0.4.1
+
+- [Replay a correction](docs/history.md) on a dependency graph of conversation turns. Inspect real regenerated bookings and gates in [Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html).
+- [Measure a decision](docs/decision-htr.md) with a four-call token probability probe. Swap label assignments, inspect missing evidence and compare with fresh responses. The original wording score is unchanged.
+- [Reproduce paired tests](examples/updates/README.md) and [audit a shortcut](examples/ideas/SHORTCUTS.md) in the frozen v0.4.0 data. Reviewers now see both instruction variants in the new study.
+- Use `counterfactual --seed` for counterbalanced request order and verified replay. Existing unseeded traces still work.
+- Choose a second provider for `ideas` and `uptake` with `--reviewer-provider` and `--reviewer-model`. Both providers receive the raw inputs. Check [data-use terms and live connection tests](docs/hosted.md).
+- Catch missing credentials, combined cost errors and unwritable report paths before review calls. [Fix malformed pasted replies](docs/idea-lab.md) without losing your draft. Explicit partial results retain uncertain items.
+
 ## 0.4.0
 
 - Inspect the evidence for a claim in [Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html). Compare recorded models, prepare two independent requests for your own chats or load a local report.

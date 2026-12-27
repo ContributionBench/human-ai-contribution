@@ -2,11 +2,14 @@
 
 import json
 import unittest
+from collections import Counter
 from copy import deepcopy
+from itertools import pairwise, permutations
 from pathlib import Path
 from unittest.mock import Mock, call
 
 from contributionbench.counterfactual import (
+    ARMS,
     plan_decision,
     replay_decision,
     test_decision,
@@ -25,6 +28,96 @@ def reverse_key(case):
 
 
 class DecisionTests(unittest.TestCase):
+    def test_seeded_schedule_balances_positions_and_neighbors(self):
+        case = example()
+        for seed in (0, 19, -19, -(2**63), 2**63 - 1):
+            report = test_decision(case, lambda _: "A", repeats=23, seed=seed)
+            self.assertEqual(report["seed"], seed)
+            order = report["order"]
+            self.assertEqual(len(order), 115)
+            rows = [order[i : i + 5] for i in range(0, len(order), 5)]
+            for row in rows:
+                self.assertCountEqual(row, ARMS)
+            for i in range(0, len(rows), 5):
+                for column in zip(*rows[i : i + 5]):
+                    self.assertEqual(len(set(column)), len(column))
+            for i in (0, 10):
+                neighbors = Counter(
+                    pair for row in rows[i : i + 10] for pair in pairwise(row)
+                )
+                self.assertEqual(neighbors, dict.fromkeys(permutations(ARMS, 2), 2))
+        self.assertNotEqual(
+            plan_decision(case, repeats=10, seed=-19),
+            plan_decision(case, repeats=10, seed=19),
+        )
+        self.assertNotEqual(
+            plan_decision(case, repeats=10, seed=19),
+            plan_decision(dict(case, id="second"), repeats=10, seed=19),
+        )
+
+    def test_seeded_grading_follows_the_recorded_requests(self):
+        case = example()
+        prompts = dict(zip(ARMS, plan_decision(case)))
+        keys = {prompts[a["id"]]: a["expected"] for a in case["arms"]}
+        preview = plan_decision(case, repeats=13, seed=0)
+        self.assertEqual(preview[:5], plan_decision(case, seed=0))
+        case["arms"].reverse()
+        observed = Mock(side_effect=keys.__getitem__)
+        result = test_decision(case, observed, repeats=13, seed=0)
+        self.assertTrue(result["passed"])
+        self.assertEqual([call(p) for p in preview], observed.call_args_list)
+        self.assertEqual(result["codes"], [keys[p] for p in preview])
+        self.assertEqual([prompts[k] for k in result["order"]], preview)
+        self.assertEqual(
+            result["order"][:5],
+            ["full", "changed", "omitted", "paraphrase", "distractor"],
+        )
+        saved = json.loads(json.dumps(result))
+        self.assertEqual(replay_decision(case, saved), result)
+        # Raw codes can change. Regrade them and ignore the stale summary.
+        saved["codes"][1] = None
+        edited = replay_decision(case, saved)
+        self.assertEqual(edited["arms"]["changed"]["codes"], [None] + ["B"] * 12)
+        self.assertEqual(edited["correct"], 64)
+        self.assertFalse(edited["paired_correct"])
+        self.assertTrue(edited["controls_stable"])
+        self.assertFalse(edited["passed"])
+        reverse_key(case)
+        self.assertEqual(plan_decision(case, repeats=13, seed=0), preview)
+        with self.assertRaises(ValueError):
+            replay_decision(case, saved)
+
+    def test_seeded_replay_rejects_schedule_tampering(self):
+        case = example()
+        old = test_decision(case, lambda _: "A")
+        self.assertNotIn("seed", old)
+        self.assertNotIn("order", old)
+        result = test_decision(case, lambda _: "A", seed=0)
+        other = test_decision(case, lambda _: "A", seed=1)
+        for altered in (
+            dict(result, order=result["order"][::-1]),
+            dict(result, order=result["order"][:-1]),
+            dict(result, seed=1, order=other["order"]),
+            dict(result, seed=False),
+            dict(result, seed=None),
+            {k: v for k, v in result.items() if k != "order"},
+            {k: v for k, v in result.items() if k != "seed"},
+            {k: v for k, v in result.items() if k not in ("seed", "order")},
+            dict(old, order=list(ARMS)),
+            dict(old, seed=0, order=result["order"]),
+        ):
+            with self.assertRaises(ValueError):
+                replay_decision(case, altered)
+
+    def test_invalid_seed_rejected_before_calls(self):
+        judge = Mock()
+        for seed in (False, True, 1.0, "3", 2**63, -(2**63) - 1):
+            with self.assertRaises(ValueError):
+                plan_decision(example(), seed=seed)
+            with self.assertRaises(ValueError):
+                test_decision(example(), judge, seed=seed)
+        judge.assert_not_called()
+
     def test_matches_experimental_requests_and_keys(self):
         for i, original in enumerate(cases()):
             case = {k: original[k] for k in ("id", "question", "choices", "arms")}
