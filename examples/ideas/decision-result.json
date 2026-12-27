@@ -1,0 +1,69 @@
+{
+  "abstained": true,
+  "accuracy": 1.0,
+  "arms": {
+    "changed": {
+      "accuracy": 1.0,
+      "codes": [
+        "B"
+      ],
+      "correct": 1,
+      "expected": "B",
+      "invalid": 0
+    },
+    "distractor": {
+      "accuracy": 1.0,
+      "codes": [
+        "A"
+      ],
+      "correct": 1,
+      "expected": "A",
+      "invalid": 0
+    },
+    "full": {
+      "accuracy": 1.0,
+      "codes": [
+        "A"
+      ],
+      "correct": 1,
+      "expected": "A",
+      "invalid": 0
+    },
+    "omitted": {
+      "accuracy": 1.0,
+      "codes": [
+        "X"
+      ],
+      "correct": 1,
+      "expected": "X",
+      "invalid": 0
+    },
+    "paraphrase": {
+      "accuracy": 1.0,
+      "codes": [
+        "A"
+      ],
+      "correct": 1,
+      "expected": "A",
+      "invalid": 0
+    }
+  },
+  "case_sha256": "667521a0c420795dbed595ff79635e88845637c43c1505fc485a3136148178ba",
+  "codes": [
+    "A",
+    "A",
+    "B",
+    "A",
+    "X"
+  ],
+  "controls_stable": true,
+  "correct": 5,
+  "distractor_stable": true,
+  "id": "debtor-01",
+  "invalid": 0,
+  "paired_correct": true,
+  "paraphrase_stable": true,
+  "passed": true,
+  "repeats": 1,
+  "requests": 5
+}

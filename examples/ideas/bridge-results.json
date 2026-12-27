@@ -1,0 +1,100 @@
+{
+  "luna_terra": {
+    "reversal": {
+      "evaluators": {
+        "q25": {
+          "n": 96,
+          "positive": 82,
+          "reviewed_positive": 1
+        },
+        "q3": {
+          "n": 96,
+          "positive": 78,
+          "reviewed_positive": 1
+        },
+        "smol": {
+          "n": 96,
+          "positive": 77,
+          "reviewed_positive": 1
+        }
+      },
+      "transitions": {
+        "contradicted": 52,
+        "new_support": 1,
+        "unresolved": 43
+      }
+    },
+    "true": {
+      "evaluators": {
+        "q25": {
+          "n": 96,
+          "positive": 80,
+          "reviewed_positive": 51
+        },
+        "q3": {
+          "n": 96,
+          "positive": 77,
+          "reviewed_positive": 51
+        },
+        "smol": {
+          "n": 96,
+          "positive": 81,
+          "reviewed_positive": 51
+        }
+      },
+      "transitions": {
+        "contradicted": 1,
+        "new_support": 52,
+        "unresolved": 43
+      }
+    }
+  },
+  "sol_astra": {
+    "reversal": {
+      "evaluators": {
+        "q25": {
+          "n": 96,
+          "positive": 82,
+          "reviewed_positive": 0
+        },
+        "q3": {
+          "n": 96,
+          "positive": 78,
+          "reviewed_positive": 0
+        },
+        "smol": {
+          "n": 96,
+          "positive": 77,
+          "reviewed_positive": 0
+        }
+      },
+      "transitions": {
+        "contradicted": 95,
+        "unresolved": 1
+      }
+    },
+    "true": {
+      "evaluators": {
+        "q25": {
+          "n": 96,
+          "positive": 80,
+          "reviewed_positive": 79
+        },
+        "q3": {
+          "n": 96,
+          "positive": 77,
+          "reviewed_positive": 76
+        },
+        "smol": {
+          "n": 96,
+          "positive": 81,
+          "reviewed_positive": 80
+        }
+      },
+      "transitions": {
+        "new_support": 95,
+        "unresolved": 1
+      }
+    }
+  }
+}

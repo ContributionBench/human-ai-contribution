@@ -2,7 +2,7 @@
 
 ## Compare your own recorded answers
 
-Open [Prompt Lab](https://contributionbench.github.io/human-ai-contribution/#compare) or the [offline HTML file](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.3.1/ContributionBench-Lab.html). From the main screen, choose **Compare answers**. Select **Load example**. Both versions score 2/4, yet one previous success became an error and one previous error was fixed. Select **New errors** to inspect the lost match. Select **Show all** to return to every case.
+Open [Prompt Lab](https://contributionbench.github.io/human-ai-contribution/#compare) or the [offline HTML file](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.0/ContributionBench-Lab.html). From the main screen, choose **Compare answers**. Select **Load example**. Both versions score 2/4, yet one previous success became an error and one previous error was fixed. Select **New errors** to inspect the lost match. Select **Show all** to return to every case.
 
 Choose **Clear all** to start with your own data. Paste the expected text and each version's reply for the same input into one row. Choose **Add case** for more rows. Alternatively, use **Import CSV** with a UTF-8 file of up to 1 MiB and 200 cases. Include this header in this order.
 

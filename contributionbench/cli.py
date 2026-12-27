@@ -62,9 +62,11 @@ def _parser():
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     actions = p.add_subparsers(dest="action", required=True)
     add_commands(actions)
+    from .idea_cli import add_commands as add_ideas
     from .optimize_cli import add_commands as add_optimizer
     from .promptfoo import add_commands as add_promptfoo
 
+    add_ideas(actions)
     add_optimizer(actions)
     add_promptfoo(actions)
     demo = actions.add_parser(
@@ -381,6 +383,17 @@ def main(argv=None):
     parser = _parser()
     args = parser.parse_args(argv)
     try:
+        if args.action in (
+            "idea-lab",
+            "ideas",
+            "uptake",
+            "contrast",
+            "counterfactual",
+            "evidence",
+        ):
+            from .idea_cli import run
+
+            return run(args)
         if args.action == "import-promptfoo":
             from .promptfoo import run
 

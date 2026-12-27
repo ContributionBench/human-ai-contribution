@@ -1,0 +1,36 @@
+{
+  "id": "debtor-01",
+  "question": "Who must pay off the debt?",
+  "choices": {
+    "A": "Alder",
+    "B": "Birch",
+    "X": "Insufficient information"
+  },
+  "arms": [
+    {
+      "id": "full",
+      "text": "There is one outstanding debt between Alder and Birch. Alder owes Birch 7 credits. The filing folder is gray and bears seal 31.",
+      "expected": "A"
+    },
+    {
+      "id": "paraphrase",
+      "text": "There is one outstanding debt between Alder and Birch. Birch is owed 7 credits by Alder. The filing folder is gray and bears seal 31.",
+      "expected": "A"
+    },
+    {
+      "id": "changed",
+      "text": "There is one outstanding debt between Alder and Birch. Birch owes Alder 7 credits. The filing folder is gray and bears seal 31.",
+      "expected": "B"
+    },
+    {
+      "id": "distractor",
+      "text": "There is one outstanding debt between Alder and Birch. Alder owes Birch 7 credits. The filing folder is white and bears seal 31.",
+      "expected": "A"
+    },
+    {
+      "id": "omitted",
+      "text": "There is one outstanding debt between Alder and Birch. The filing folder is gray and bears seal 31.",
+      "expected": "X"
+    }
+  ]
+}

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contributionbench"
-version = "0.3.1"
-description = "Test shorter prompts on held-out cases and measure prompt influence on AI outputs."
+version = "0.4.0"
+description = "Trace claims to prompt evidence, test counterfactual decisions and debug shorter prompts."
 readme = "README.md"
 license-files = ["contributionbench/LICENSE", "LICENSING.md"]
 requires-python = ">=3.10"
@@ -24,4 +24,4 @@ Repository = "https://github.com/ContributionBench/human-ai-contribution"
 packages = ["contributionbench"]
 
 [tool.setuptools.package-data]
-contributionbench = ["fixtures/*.json", "calculator.html", "estimate.js", "lab.html"]
+contributionbench = ["fixtures/*.json", "calculator.html", "estimate.js", "lab.html", "ideas.html", "review.js"]

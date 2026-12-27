@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%230e353a'/%3E%3Cpath fill='%2377e4b8' d='M9 22h6v12H9zM19 10h6v24h-6z'/%3E%3Cpath fill='%23ffbc88' d='M29 16h6v18h-6z'/%3E%3C/svg%3E">
+<title>Idea Lab · ContributionBench</title>
+<style>
+:root{
+  --paper:#f6f7f2;--ink:#102e34;--sub:#50676a;--green:#006f5b;--line:#d9e2dd;
+  --mint:#9becc9;--moss:#e8f5ee;--rust:#a03e23;--peach:#ffbb91;--wash:#fae9dd;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  color:var(--ink);background:var(--paper);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,ol,blockquote,pre{margin:0}
+button,select{line-height:1.4;font-family:inherit;font-size:13px;font-weight:600;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:9px;background:white;padding:9px 13px;min-height:38px}
+button:hover,select:hover{border-color:#89a49c;background:#f0f6f3}
+button:disabled{opacity:.53;cursor:default}
+button,summary,select{transition:background-color .14s,border-color .14s}
+:focus-visible{outline:3px solid #118b74;outline-offset:3px}
+:focus:not(:focus-visible){outline:none}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;vertical-align:middle;flex-shrink:0}
+.primary{background:var(--ink);border-color:var(--ink);color:white}
+.primary:hover{background:#204a4b;border-color:#204a4b}
+.plain{color:var(--sub);background:transparent;border-color:transparent;padding-inline:8px}
+.plain:hover{border-color:transparent;color:var(--ink)}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,main,footer{width:min(1160px,calc(100% - 72px));margin:auto}
+.bar,.row,.between,.brand{display:flex;align-items:center;gap:10px}
+.bar,.between{justify-content:space-between}
+.row,.between{flex-wrap:wrap}
+.bar{min-height:68px}
+.brand{font-size:20px;font-weight:720;letter-spacing:-.8px}
+.brand svg{width:34px;height:34px;stroke:none}
+.brand span{color:var(--green);border-left:1px solid var(--line);padding-left:13px;margin-left:3px;font-size:15px;letter-spacing:-.3px}
+.small,.sub,footer{font-size:13px;color:var(--sub)}
+.label,.step,.tag{font:600 11px/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.label{color:var(--sub)}
+.step{color:var(--green);display:flex;align-items:center;gap:9px}
+.step:before{content:"";width:18px;height:2px;background:currentColor}
+.hero{margin:34px 0 24px;align-items:end;gap:20px}
+h1,h2,h3{line-height:1.15;font-weight:660}
+h1{font-size:clamp(32px,3.25vw,44px);letter-spacing:-.053em}
+h1 em{color:var(--green);font-style:normal}
+h2{font-size:clamp(24px,2.2vw,31px);letter-spacing:-.04em}
+h3{font-size:17px;letter-spacing:-.3px}
+.step+h1,.step+h2{margin-top:9px}
+.hero p,.lead{color:var(--sub);margin-top:9px;font-size:15px}
+.controls{display:flex;align-items:end;gap:12px;max-width:100%}
+.controls label{display:flex;flex-direction:column;gap:6px;min-width:0}
+select{display:block;min-width:0;max-width:100%;font-size:14px;padding:9px 23px 9px 12px;min-height:42px;box-shadow:0 2px 3px #102e3405}
+#scenario{width:232px}
+#model{width:172px}
+.grid{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:18px}
+.panel{background:white;box-shadow:0 3px 10px #10372a04;border:1px solid var(--line);border-radius:18px;min-width:0}
+.pad{padding:22px 25px}
+.reading{display:flex;flex-direction:column}
+.reading .pad:first-child{flex:1}
+.sheet{display:flex;flex-direction:column;gap:9px;list-style:none;padding:0;margin-top:14px}
+.sheet li{display:grid;grid-template-columns:26px 1fr;align-items:start;gap:9px;line-height:1.6;min-width:0}
+.sheet .index{font:12px/24px var(--mono);color:var(--sub);text-align:center;border-radius:6px;background:#f1f4f0}
+.sheet .cited .index{color:var(--green);background:#cbefdd;font-weight:bold}
+.sheet mark{color:var(--ink);background:#d8f5e5;border-bottom:1px solid #8acdb3;padding:2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sheet[data-status=contradicted] mark{background:#ffe6d6;border-color:#ebaa89}
+.sheet[data-status=contradicted] .cited .index{color:var(--rust);background:#ffddc9}
+.sheet p,blockquote,.safe{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.answer{border-top:1px solid var(--line);border-radius:0 0 18px 18px;background:#fcfdfb}
+.segment{display:flex;align-items:center;padding:4px;gap:2px;background:#eef2ee;border-radius:10px;max-width:100%}
+.segment button{background:transparent;border-color:transparent;color:var(--sub);min-height:32px;padding:6px 11px;border-radius:7px;font-size:13px;transition:none}
+.segment button:hover{color:var(--ink);background:#ffffff8c}
+.segment button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #132d2421}
+blockquote{font-family:Georgia,"Times New Roman",serif;font-size:clamp(21px,2vw,27px);line-height:1.32;letter-spacing:-.018em;margin-top:15px}
+#key{margin-top:14px}
+#key b{font-weight:600;color:var(--ink)}
+#key .mismatch{color:var(--rust)}
+.result{color:#fff;border:0;background:radial-gradient(ellipse at 100% 0%,#1e5352,transparent 69%),#0e3238;display:flex;flex-direction:column}
+.result .label{color:#b4d6d3}
+.result .small{color:#cce0df}
+#compareModels{color:#cce0df;background:none;border:none;font-weight:500;min-height:26px;padding:0;gap:4px}
+#compareModels:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#compareModels svg{width:15px}
+.comparison{display:grid;grid-template-columns:1.4fr 1.2fr .7fr;gap:6px;width:100%;padding:11px 10px;text-align:left;margin-top:5px}
+.comparison>:last-child{text-align:right}
+.comparison[aria-pressed=true]{border-color:#89bfb0;background:var(--moss)}
+.comparison [data-status=contradicted]{color:var(--rust)}
+.comparison [data-status=supported]{color:var(--green)}
+#compareText{font-size:23px;margin:0 0 11px}
+.result :focus-visible{outline-color:var(--mint)}
+.result h2{font-size:clamp(29px,2.7vw,38px);display:flex;align-items:center;gap:10px;margin:9px 0 6px}
+.result h2 svg{width:30px;height:30px}
+.result [data-status=supported]{color:var(--mint)}
+.result [data-status=contradicted]{color:var(--peach)}
+.result [data-status=untraced]{color:#bcdffd}
+.result [data-status=unresolved]{color:#ffe19c}
+#explain{font-size:14px;color:#ebf4f2;flex:1}
+#scores{margin:22px 0 11px}
+.score{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;align-items:center;padding:9px 11px}
+button.score{width:100%;border:1px solid transparent;text-align:left;color:white;background:none;min-height:42px;font-weight:500}
+button.score:hover{background:#ffffff0b}
+button.score[aria-pressed=true]{border-color:#8ec8b7a8;background:#ffffff12}
+.score>:last-child{text-align:right}
+.score.label{padding-top:0;padding-bottom:5px}
+.score .stat{display:grid;grid-template-columns:1fr 62px;gap:9px;align-items:center;text-align:right;font:13px var(--mono)}
+.track{display:block;background:#ffffff26;border-radius:3px;height:6px;position:relative}
+.track i{display:block;position:absolute;height:100%;background:#ace3dd;border-radius:3px}
+.track i.negative{background:var(--peach)}
+.track b{height:12px;width:1px;background:#ffffff80;position:absolute;top:-3px}
+.result .note{padding-top:12px;border-top:1px solid #ffffff26}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary .chevron{margin-left:auto;flex-shrink:0}
+details[open] summary .chevron{transform:rotate(180deg)}
+.local{margin-top:14px;border-radius:13px}
+.local summary{padding:15px 21px;font-size:14px;flex-wrap:wrap}
+.local summary>span{display:flex;align-items:center;gap:9px}
+.local .metrics{font-size:13px;color:var(--sub);gap:20px;flex-wrap:wrap;margin-left:auto}
+.local .metrics strong{color:var(--ink);font:600 14px var(--mono)}
+.local .chevron{margin-left:7px}
+.local .copy{padding:0 21px 17px;color:var(--sub);max-width:1000px;font-size:14px}
+.copy p+p{margin-top:9px}
+#experiment{margin-top:38px}
+#experiment .grid{margin-top:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);gap:0}
+#experiment .lead{max-width:750px}
+#tally{align-self:end;color:var(--green);font-weight:600;font-size:14px}
+.arm{display:grid;grid-template-columns:1.7fr 1fr 1fr 16px;gap:12px;align-items:center;text-align:left;padding:12px}
+.arm>:nth-child(2),.arm>:nth-child(3){text-align:center}
+.arm.label{padding-top:0;padding-bottom:7px}
+button.arm{width:100%;border-radius:8px;border-color:transparent;min-height:46px;font-size:14px;font-weight:500}
+button.arm b{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}
+button.arm[aria-pressed=true]{background:var(--moss);border-color:#9fcfbe;color:var(--green)}
+.arm .right{color:var(--green)}
+.arm .wrong{color:var(--rust)}
+#brief{background:#fcfdfb;border-radius:0 18px 18px 0;border-left:1px solid var(--line)}
+#variant{margin:11px 0;line-height:1.65}
+#variant mark{background:#dbf2e6;color:var(--ink);padding:2px 0}
+#question{font-weight:600}
+#choices{margin-top:12px}
+#choices li{font-size:14px;align-items:center}
+#choices .picked .index{color:white;background:var(--green)}
+#choices .wrong .index{color:white;background:var(--rust)}
+#choices .picked p{font-weight:600}
+#decisionNote{margin-top:14px}
+footer{margin:30px auto;padding:20px 0;border-top:1px solid var(--line)}
+footer .row{gap:6px}
+dialog{color:var(--ink);width:min(575px,calc(100% - 26px));max-width:100%;max-height:90dvh;padding:0;background:white;border:0;border-radius:17px;box-shadow:0 22px 100px #102e3440}
+dialog::backdrop{background:#0b282f75}
+dialog .between{padding:13px 18px 13px 23px;border-bottom:1px solid var(--line)}
+dialog h2{font-size:22px}
+dialog p{font-size:14px;color:var(--sub)}
+dialog h3,dialog .row,dialog details{margin-top:20px}
+dialog h3:first-child{margin:0}
+dialog h3+p{margin-top:6px}
+dialog summary{color:var(--green);font-size:14px;font-weight:600}
+dialog details p,pre{margin-top:12px}
+pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+#fileError{margin-top:12px;color:var(--rust)}
+#manual{width:min(640px,calc(100% - 26px))}
+#manual label{display:block;font-weight:600;font-size:14px;margin:15px 0 6px}
+#manual textarea{display:block;width:100%;padding:10px 12px;resize:vertical;border:1px solid #b9cdc4;border-radius:9px;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.45}
+#manual #request,#manual #reply{font:13px/1.45 var(--mono)}
+#manual #request{background:#f5f8f6}
+#manual #stage{margin-bottom:6px}
+#manual .caution{font-size:13px;color:#733c21;background:#fff0df;border-radius:9px;padding:10px 12px}
+#manual .between{gap:8px}
+#manual .actions{padding:0;border:none;margin-top:16px}
+#manual .actions label{margin:0}
+#manualMode{margin:10px 0;width:fit-content}
+#manualMode button{white-space:nowrap}
+#manual #purpose{margin-top:13px;color:var(--ink)}
+#manualError{margin-top:12px;color:var(--rust)}
+#copyStatus{margin-top:7px}
+#filter{margin-bottom:16px}
+#claimID{overflow-wrap:anywhere;text-transform:none}
+#coverage{margin-bottom:18px;padding:17px 20px}
+#coverage strong{font-size:21px;letter-spacing:-.03em;color:var(--green)}
+#coverage p{margin-top:4px}
+#filter button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#claimList{padding:10px;max-height:65vh;overflow:auto;align-self:start}
+#claimList button{display:block;border-color:transparent;text-align:left;width:100%;padding:13px}
+#claimList button[aria-pressed=true]{border-color:#9fcfbe;background:var(--moss)}
+#claimList button span{display:block;font-weight:400;font-size:14px;line-height:1.5;margin-top:7px;max-height:4.5em;overflow:hidden}
+#claimList [data-status=supported],#reportTitle[data-status=supported]{color:var(--green)}
+#claimList [data-status=contradicted],#reportTitle[data-status=contradicted]{color:var(--rust)}
+#reportDetail{min-width:0;align-self:start}
+#reportDetail h2{margin-top:6px}
+#reportDetail h3{margin-top:23px}
+#reportDetail blockquote{font-size:21px}
+#reportDetail .small{margin-top:8px}
+#votes{list-style:none;padding:0}
+#votes li{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-size:14px}
+@media(max-width:1130px){
+  .bar,main,footer{width:calc(100% - 46px)}
+  .pad{padding:20px}
+  .hero{margin-top:27px;gap:16px}
+  .score{gap:8px}
+  .hero h1{font-size:34px}
+  .hero p{max-width:480px}
+}
+@media(max-width:950px){
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .pad{padding:17px}
+  .local .metrics{margin-left:0}
+  .local .chevron{margin-left:auto}
+  .score{gap:5px;padding-inline:7px}
+  .score .stat{gap:4px;grid-template-columns:1fr 55px}
+  .arm{gap:6px;padding:10px 5px}
+  .segment button{padding:6px 9px}
+  .hero p{max-width:none}
+}
+@media(max-width:795px){
+  .bar,main,footer{width:calc(100% - 32px)}
+  .grid,#experiment .grid{grid-template-columns:minmax(0,1fr)}
+  .pad{padding:20px}
+  .bar{gap:8px}
+  .bar .row{gap:6px}
+  .bar .row button{padding-inline:9px}
+  .bar .row svg{display:none}
+  .hero{margin:23px 0 18px}
+  .controls{display:grid;width:100%;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  #scenario,#model{width:100%}
+  .result h2{font-size:31px}
+  .score{gap:15px;padding-inline:10px}
+  .local summary{padding:14px 18px;display:grid;grid-template-columns:1fr 18px;gap:8px}
+  .local .metrics{grid-row:2;grid-column:1/3;gap:6px 16px}
+  #brief{border:0;border-top:1px solid var(--line);border-radius:0 0 18px 18px}
+  #experiment{margin-top:30px}
+  #experiment .grid{margin-top:13px}
+  .arm{padding:10px 12px}
+  #claimList{max-height:220px}
+}
+@media(max-width:665px){
+  .bar{flex-wrap:wrap;padding:11px 0}
+  .brand{font-size:18px}
+  .brand svg{width:29px;height:29px}
+  .brand span{font-size:14px;padding-left:9px;margin-left:0}
+  .bar .row{justify-content:space-between;width:100%}
+  .bar .row button{padding:7px 10px}
+  .bar .plain{padding-left:0!important}
+  .hero h1{font-size:32px}
+  .hero p,.lead{font-size:14px}
+  .pad{padding:16px}
+  .controls{gap:8px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  select{padding:8px 4px;font-size:13px}
+  .score{gap:5px;padding-inline:6px}
+  .score .stat{grid-template-columns:1fr 52px;font-size:12px}
+  button.score{font-size:12px}
+  .segment{width:100%;gap:0}
+  .segment button{flex:1;padding:6px 3px;font-size:12px}
+  .sheet{font-size:14px}
+  #scores{margin-top:17px}
+  .arm{padding-inline:5px}
+  #filter{gap:6px}
+  #filter button{font-size:12px;padding:7px}
+  #manual textarea,#manual #request,#manual #reply{font-size:16px}
+  .comparison{padding:12px 5px;gap:3px}
+  button.comparison{font-size:12px}
+}
+@media(max-width:375px){
+  .bar,main,footer{width:calc(100% - 22px)}
+  .pad{padding:13px}
+  .label,.step,.tag{font-size:10px}
+  .score{gap:2px;padding-inline:3px}
+  .score .stat{grid-template-columns:minmax(15px,1fr) 50px}
+  .arm{grid-template-columns:1.5fr 1fr 1fr 15px}
+  .segment button{font-size:11px}
+  .bar .row button{padding-inline:5px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+  <symbol id="empty" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.3 1-2 1.3-2 2.8m0 2.8h.01"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4m-8 0V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="scale" viewBox="0 0 24 24"><path d="M3 20V9m6 11V4m6 16v-8m6 8V6"/></symbol>
+  <symbol id="privacy" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#103138"/><path fill="#a4f2cc" d="M9 22h6v12H9zM19 10h6v24h-6z"/><path fill="#fbad72" d="M29 16h6v18h-6z"/></svg>
+      ContributionBench <span>Idea Lab</span>
+    </div>
+    <div class="row">
+      <button id="how" class="plain"><svg aria-hidden="true"><use href="#unknown"/></svg>How it works</button>
+      <button id="import"><svg aria-hidden="true"><use href="#open"/></svg>Open report</button>
+      <button id="own" class="primary">Try your own</button>
+    </div>
+  </div>
+</header>
+<noscript>Enable JavaScript to explore the saved results offline.</noscript>
+<main>
+  <section id="demo" aria-labelledby="headline">
+    <div class="hero between">
+      <div>
+        <div class="step">01 &nbsp; Change the answer</div>
+        <h1 id="headline" tabindex="-1">Does the answer <em>keep the idea?</em></h1>
+        <p>Switch between three claims to see how wording and meaning compare.</p>
+      </div>
+      <div class="controls">
+        <label><span class="label">Example</span><select id="scenario"></select></label>
+        <label><span class="label">Recorded model</span><select id="model"></select></label>
+      </div>
+    </div>
+    <div class="grid">
+      <section class="panel reading" aria-label="Compare claims with the prompt">
+        <div class="pad">
+          <div class="between"><h3>Prompt</h3><span class="small" id="citations"></span></div>
+          <ol class="sheet" id="sources"></ol>
+        </div>
+        <div class="pad answer">
+          <div class="between">
+            <h3>Answer</h3>
+            <div class="segment" role="group" aria-label="Choose an answer" id="claims"></div>
+          </div>
+          <blockquote dir="auto" id="answer"></blockquote>
+          <p class="small" id="key"></p>
+        </div>
+      </section>
+      <section class="panel pad result" aria-label="Model verdict and wording scores">
+        <div class="between">
+          <span class="label">Model verdict</span>
+          <button id="compareModels"><span id="agreement"></span><svg aria-hidden="true"><use href="#down"/></svg></button>
+        </div>
+        <div aria-live="polite" aria-atomic="true"><h2 id="verdict"></h2><p id="explain"></p></div>
+        <div id="scores">
+          <div class="score label"><span>Answer</span><span>Wording</span><span>Verdict</span></div>
+          <div id="scoreRows" role="group" aria-label="Inspect an answer"></div>
+        </div>
+        <p class="small note" id="reading"></p>
+      </section>
+    </div>
+    <details class="panel local" id="probability">
+      <summary>
+        <span><svg aria-hidden="true"><use href="#scale"/></svg><strong>Local model comparison</strong> <span class="small">Qwen3</span></span>
+        <span class="metrics">
+          <span>Paraphrase H<sub>TR</sub> &nbsp;<strong id="weighted"></strong></span>
+          <span>Preference shift &nbsp;<strong id="contrast"></strong></span>
+        </span>
+        <svg aria-hidden="true" class="chevron"><use href="#down"/></svg>
+      </summary>
+      <div class="copy">
+        <p>These saved scores use Qwen3-0.6B (Q4_K_M) and the visible paraphrase and reversal. They compare the full prompt with a version missing the key fact. Changing the recorded model or selecting another answer above leaves this pair fixed.</p>
+        <p><b>H<sub>TR</sub></b> measures the relative drop in surprise for the paraphrase alone. A positive value means the paraphrase became easier to predict.</p>
+        <p><b>Preference shift</b> measures how much the paraphrase gained or lost in percentage points (pp) when the model could choose only between the paraphrase and the reversal. The two likelihoods are normalized to sum to one.</p>
+      </div>
+    </details>
+    <section id="experiment" aria-labelledby="decisionTitle">
+      <div class="between">
+        <div>
+          <div class="step">02 &nbsp; Change the prompt</div>
+          <h2 id="decisionTitle">Does the decision change?</h2>
+          <p class="lead">Select a row to inspect the facts, the question and the model's recorded choice.</p>
+        </div>
+        <span id="tally"></span>
+      </div>
+      <div class="grid panel">
+        <div class="pad">
+          <div class="arm label"><span>Prompt</span><span>Expected</span><span>Reply</span></div>
+          <div id="arms" role="group" aria-label="Select a prompt variant"></div>
+        </div>
+        <div id="brief" class="pad" aria-live="polite">
+          <div class="label" id="variantTitle"></div>
+          <p id="variant"></p>
+          <p id="question"></p>
+          <ol class="sheet" id="choices"></ol>
+          <p class="small" id="decisionNote"></p>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section id="report" hidden aria-labelledby="reportHeading">
+    <div class="between hero">
+      <div>
+        <div class="step">Private report</div>
+        <h1 id="reportHeading" tabindex="-1">Trace each claim</h1>
+        <p id="reportSummary"></p>
+      </div>
+      <div class="row">
+        <button id="save">Save JSON with original text</button>
+        <button id="clear">Clear report and return to examples</button>
+      </div>
+    </div>
+    <div id="coverage" class="panel" hidden>
+      <strong id="kept"></strong>
+      <p id="bounds" class="small"></p>
+    </div>
+    <div id="filter" role="group" aria-label="Filter results" class="row"></div>
+    <div class="grid">
+      <div id="claimList" class="panel" role="group" aria-label="Choose a result"></div>
+      <section id="reportDetail" class="panel pad" aria-live="polite">
+        <div class="label" id="claimID"></div><h2 id="reportTitle"></h2>
+        <blockquote id="reportText" dir="auto"></blockquote>
+        <p class="small" id="reason"></p>
+        <ol id="votes"></ol>
+        <h3 id="sourceHeading">Prompt</h3>
+        <p class="small" id="reportCitations"></p>
+        <ol class="sheet" id="reportSources"></ol>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="between">
+  <p>Evidence in a prompt cannot establish who invented an idea or how much work each person did.</p>
+  <div class="row"><svg aria-hidden="true"><use href="#privacy"/></svg>Offline replay · No uploads</div>
+</footer>
+<dialog id="modelDialog" aria-labelledby="modelHeading">
+  <div class="between"><h2 id="modelHeading">Compare models</h2><button class="close">Close</button></div>
+  <div class="pad">
+    <blockquote id="compareText"></blockquote>
+    <p id="compareKey"></p>
+    <div class="comparison label"><span>Model</span><span>Verdict</span><span>Sources</span></div>
+    <div id="modelRows" role="group" aria-label="Inspect a model"></div>
+  </div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="between"><h2 id="helpTitle">How to read the results</h2><button class="close">Close</button></div>
+  <div class="pad copy">
+    <h3>Compare a claim with the prompt</h3>
+    <p>Two reviews use different instructions. A verdict requires agreement on the label and the cited source numbers. Highlighting shows the cited text. Both reviews can make the same mistake, especially with the same model.</p>
+    <p><b>Supported</b> means the claim follows from the prompt. <b>Contradicted</b> means the prompt rules it out. <b>Untraced</b> means the prompt leaves it open. A missing link tells us nothing about who wrote the claim.</p>
+    <p><b>Unresolved</b> covers unclear claims, reviewer disagreement, abstentions and invalid replies.</p>
+    <h3>Check a draft against a list</h3>
+    <p>Here the draft supplies the evidence. Each idea is kept, reversed, untraced or uncertain. Coverage counts only kept ideas and divides their weight by the weight of the whole list. The browser gives each item equal weight. Imported reports can have different priorities.</p>
+    <h3>Separate wording from meaning</h3>
+    <p>The wording score measures the percentage drop in surprise for an exact answer when a character model sees the prompt. Zero means no change. A negative score means the answer became less predictable. Matching phrases can survive a reversal.</p>
+    <h3>Inspect a decision</h3>
+    <p>Each fictional example has a rule that sets the expected answers. The model sees five versions of a question, one at a time. The table compares one recorded reply per version with that rule. A single response cannot establish how often a decision would change.</p>
+  </div>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <div class="between">
+    <h2 id="manualTitle">Try your own text</h2>
+    <button class="close">Close</button>
+  </div>
+  <div class="pad copy">
+    <div class="step" id="stage" tabindex="-1"></div>
+    <div id="inputs">
+      <div id="manualMode" class="segment" role="group" aria-label="Choose an analysis">
+        <button id="trace" aria-pressed="true">Trace claims</button>
+        <button id="checklist" aria-pressed="false">Check a draft</button>
+      </div>
+      <p id="purpose"></p>
+      <p>Compare two reviews in fresh chats. No API key needed.</p>
+      <p class="caution">Both requests contain your texts. Use a trusted model with tools disabled. Closing this window clears both forms.</p>
+      <label for="prompt" id="promptLabel">Prompt or source text</label>
+      <textarea id="prompt" rows="3" autocomplete="off" spellcheck="false" dir="auto" placeholder="Include the information the answer should rely on."></textarea>
+      <label for="draft" id="draftLabel">Answer · Up to 8 claims</label>
+      <textarea id="draft" rows="3" autocomplete="off" spellcheck="false" dir="auto" placeholder="Paste the answer you want to check."></textarea>
+    </div>
+    <div id="exchange" hidden>
+      <p id="instructions"></p>
+      <div class="between actions">
+        <label for="request" id="requestLabel">Review request</label>
+        <button id="copy">Copy request</button>
+      </div>
+      <textarea id="request" readonly rows="6" autocomplete="off" spellcheck="false"></textarea>
+      <p id="copyStatus" class="small" role="status"></p>
+      <label for="reply" id="replyLabel">Model reply</label>
+      <textarea id="reply" rows="4" autocomplete="off" spellcheck="false" placeholder="Paste the complete reply here, including all claim numbers."></textarea>
+    </div>
+    <p id="manualError" role="alert" hidden></p>
+    <div class="between actions">
+      <button id="back" class="plain">Back</button>
+      <button id="next" class="primary">Prepare reviews</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="load" aria-labelledby="loadTitle">
+  <div class="between"><h2 id="loadTitle">Open your report</h2><button class="close">Close</button></div>
+  <div class="pad copy">
+    <p>Choose an Idea Lab JSON report or a file from the <code>ideas</code> or <code>uptake</code> command. These reports contain your original text. This viewer reads the file in this tab and keeps no saved copy.</p>
+    <div class="row">
+      <input type="file" hidden id="file" accept=".json,application/json">
+      <button id="choose" class="primary"><svg aria-hidden="true"><use href="#open"/></svg>Choose JSON file</button>
+      <span class="small">Up to 2 MiB</span>
+    </div>
+    <p id="fileError" role="alert" hidden></p>
+    <details>
+      <summary>How can I make a report?<svg aria-hidden="true" class="chevron"><use href="#down"/></svg></summary>
+      <p>With ContributionBench installed, save the prompt and answer as UTF-8 text files. Preview the request count and budget in a terminal.</p>
+      <pre>contributionbench ideas --prompt prompt.txt --answer answer.txt --model gpt-6-luna --budget 1</pre>
+      <p>To run the reviews, set OPENAI_API_KEY locally and add <code>--execute --json report.json</code> to the command. This sends both texts to OpenAI and may incur charges. Keep the report private.</p>
+    </details>
+  </div>
+</dialog>
+<script>
+"use strict";
+const DATA = //IDEA_DATA//;
+//IDEA_MANUAL//
+const $ = id => document.getElementById(id);
+const set = (id, value) => { $(id).textContent = value; };
+const title = text => text[0].toUpperCase() + text.slice(1);
+const number = n => String(n).padStart(2, "0");
+const pressed = (button, active) => button.setAttribute("aria-pressed", String(active));
+const signed = (x, unit = "%") => {
+  if (!Number.isFinite(x)) return "N/A";
+  const digits = (100 * Math.abs(x)).toFixed(1);
+  return (digits === "0.0" ? "" : x < 0 ? "−" : "+") + digits + unit;
+};
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function icon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const use = document.createElementNS(ns, "use");
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", "#" + name);
+  svg.append(use);
+  return svg;
+}
+function button(label, action, className) {
+  const b = el("button", label, className);
+  b.onclick = action;
+  return b;
+}
+const statuses = {
+  supported: ["check", "The model finds enough evidence for this claim."],
+  contradicted: ["cross", "The model finds evidence that rules out this claim."],
+  untraced: ["empty", "The model finds no decisive evidence either way."],
+  unresolved: ["unknown", "The two passes did not settle on a usable verdict and citation set."]
+};
+function describe(ids) {
+  return ids.length ? (ids.length === 1 ? "Source " : "Sources ") + ids.join(", ") : "No sources cited";
+}
+function showSources(id, texts, result) {
+  const list = $(id);
+  list.dataset.status = result.status;
+  list.replaceChildren();
+  texts.forEach((text, index) => {
+    const cited = result.sources.includes(index + 1);
+    const row = el("li", undefined, cited ? "cited" : "");
+    const p = el("p");
+    p.dir = "auto";
+    p.append(cited ? el("mark", text) : text);
+    row.append(el("span", number(index + 1), "index"), p);
+    list.append(row);
+  });
+}
+
+// Both controls open the same claim. Keep the focused control mounted when switching.
+let activeClaim = 0, activeArm = 0;
+const current = () => DATA.cases[Number($("scenario").value)];
+const model = () => $("model").value;
+function chooseClaim(index) {
+  activeClaim = index;
+  const example = current(), claim = example.claims[index];
+  const result = example.evidence[model()][index];
+  for (const id of ["claims", "scoreRows"]) {
+    Array.from($(id).children).forEach((b, i) => pressed(b, i === index));
+  }
+  showSources("sources", example.sources, result);
+  set("citations", result.sources.length ? describe(result.sources) + " highlighted" : describe([]));
+  set("answer", claim.text);
+  const correct = claim.expected === result.status;
+  const match = correct ? "  ·  Match" : el("b", "  ·  Model differs", "mismatch");
+  $("key").replaceChildren("Expected verdict  ", el("b", title(claim.expected)), match);
+  const agrees = DATA.models.filter(m => example.evidence[m][index].status === result.status).length;
+  set("agreement", agrees + "/" + DATA.models.length + " match this verdict");
+  $("verdict").dataset.status = result.status;
+  $("verdict").replaceChildren(icon(statuses[result.status][0]), title(result.status));
+  set("explain", statuses[result.status][1]);
+}
+function buildScores(example) {
+  const values = example.claims.map(c => c.wording);
+  const lo = Math.min(0, ...values), hi = Math.max(1, ...values);
+  const position = x => 100 * (x - lo) / (hi - lo) + "%";
+  $("claims").replaceChildren();
+  $("scoreRows").replaceChildren();
+  example.claims.forEach((claim, i) => {
+    const status = example.evidence[model()][i].status;
+    const toggle = button(claim.kind, () => chooseClaim(i));
+    $("claims").append(toggle);
+    const row = button(undefined, () => chooseClaim(i), "score");
+    const track = el("span", undefined, "track");
+    const bar = el("i", undefined, claim.wording < 0 ? "negative" : "");
+    bar.style.left = position(Math.min(0, claim.wording));
+    bar.style.width = 100 * Math.abs(claim.wording) / (hi - lo) + "%";
+    track.append(bar);
+    if (lo < 0) {
+      const zero = el("b");
+      zero.style.left = position(0);
+      track.append(zero);
+    }
+    const stat = el("span", undefined, "stat");
+    stat.append(track, signed(claim.wording));
+    const label = el("span", title(status));
+    label.dataset.status = status;
+    row.append(el("span", claim.kind), stat, label);
+    $("scoreRows").append(row);
+  });
+  const reversal = example.claims.find(c => c.kind === "Reversal");
+  const paraphrase = example.claims.find(c => c.kind === "Paraphrase");
+  const tied = signed(reversal.wording) === signed(paraphrase.wording);
+  set("reading", tied ?
+    "The paraphrase and reversal have the same rounded wording score, even though they make opposite claims." :
+    reversal.wording > paraphrase.wording ?
+    "The reversal gains more from shared wording than the paraphrase, even though it flips the meaning." :
+    "The paraphrase scores higher on wording here. The score measures a drop in surprise from shared character patterns.");
+  set("weighted", signed(example.htr.weighted));
+  set("contrast", signed(example.htr.contrast, " pp"));
+}
+const armNames = {
+  full: ["Full prompt", "All facts included"],
+  paraphrase: ["Paraphrase", "Same fact in different words"],
+  changed: ["Changed fact", "Key fact changed"],
+  distractor: ["Distractor", "Only the folder color changed"],
+  omitted: ["Omitted fact", "Key fact removed"]
+};
+function chooseArm(index) {
+  activeArm = index;
+  const example = current(), arm = example.arms[index];
+  const observed = arm.replies[model()];
+  Array.from($("arms").children).forEach((b, i) => pressed(b, i === index));
+  set("variantTitle", armNames[arm.id][1]);
+  const fixed = example.sources;
+  const changed = arm.id === "distractor" ? 2 : 1;
+  const start = fixed.slice(0, changed).join(" ").length + 1;
+  const end = changed === 2 ? arm.text.length : arm.text.length - fixed[2].length - 1;
+  if (arm.id === "omitted") {
+    set("variant", arm.text);
+  } else {
+    $("variant").replaceChildren(arm.text.slice(0, start), el("mark", arm.text.slice(start, end)), arm.text.slice(end));
+  }
+  set("question", example.question);
+  $("choices").replaceChildren();
+  for (const key of ["A", "B", "X"]) {
+    const row = el("li");
+    if (observed === key) row.className = observed === arm.expected ? "picked" : "picked wrong";
+    row.append(el("span", key, "index"), el("p", example.choices[key]));
+    $("choices").append(row);
+  }
+  const base = example.arms.find(a => a.id === "full").replies[model()];
+  const note = observed === arm.expected ? "Matches the expected answer." : "The expected answer is " + arm.expected + ".";
+  const change = observed === base ? "The reply stayed the same." : "The reply changed from " + base + " to " + observed + ".";
+  set("decisionNote", arm.id === "full" ? note : change + " " + note);
+}
+function buildArms(example) {
+  $("arms").replaceChildren();
+  let correct = 0;
+  example.arms.forEach((arm, index) => {
+    const observed = arm.replies[model()];
+    const ok = observed === arm.expected;
+    if (ok) correct++;
+    const row = button(undefined, () => chooseArm(index), "arm");
+    row.dataset.arm = arm.id;
+    row.setAttribute("aria-label", armNames[arm.id][0] + ", expected " + arm.expected + ", reply " + observed);
+    const badge = icon(ok ? "check" : "cross");
+    badge.classList.add(ok ? "right" : "wrong");
+    row.append(el("span", armNames[arm.id][0]), el("b", arm.expected), el("b", observed, ok ? "right" : "wrong"), badge);
+    $("arms").append(row);
+  });
+  set("tally", correct + "/" + example.arms.length + " correct · " + model());
+}
+function render() {
+  const example = current();
+  buildScores(example);
+  chooseClaim(activeClaim);
+  buildArms(example);
+  chooseArm(activeArm);
+}
+DATA.cases.forEach((example, index) => $("scenario").add(new Option(example.title, index)));
+DATA.models.forEach(name => $("model").add(new Option(name, name)));
+$("model").value = "gpt-6.3-astra";
+$("scenario").onchange = render;
+$("model").onchange = render;
+$("compareModels").onclick = () => {
+  const example = current(), claim = example.claims[activeClaim];
+  set("compareText", claim.text);
+  set("compareKey", 'The expected verdict is "' + title(claim.expected) + '". Choose a model to inspect its evidence.');
+  $("modelRows").replaceChildren();
+  for (const name of DATA.models) {
+    const {status, sources} = example.evidence[name][activeClaim];
+    const row = button(undefined, () => {
+      $("model").value = name;
+      render();
+      $("modelDialog").close();
+    }, "comparison");
+    const label = el("span", title(status));
+    label.dataset.status = status;
+    row.append(el("span", name), label, el("span", sources.join(", ") || "None"));
+    pressed(row, name === model());
+    $("modelRows").append(row);
+  }
+  $("modelDialog").showModal();
+};
+render();
+
+// Never interpret imported text as markup. Check the report before replacing the current view.
+const reasons = {
+  agreement: "Both reviews agree.",
+  invalid_review: "At least one review was missing or invalid.",
+  source_disagreement: "The two reviews cited different sources.",
+  status_disagreement: "The two reviews gave different verdicts.",
+  abstention: "Both reviews left the claim unresolved."
+};
+function checkReport(report) {
+  const check = condition => { if (!condition) throw new Error("Invalid report"); };
+  for (const rows of [report.sources, report.claims]) {
+    check(Array.isArray(rows) && rows.length > 0 && rows.length <= 64);
+    let length = 0;
+    rows.forEach((row, i) => {
+      check(row.id === i + 1 && typeof row.text === "string" && row.text.trim());
+      check(!/[\0\ud800-\udfff]/u.test(row.text));
+      length += Array.from(row.text).length;
+    });
+    check(length <= 20000);
+  }
+  const review = vote => {
+    check(typeof vote.status === "string" && Object.hasOwn(statuses, vote.status));
+    const refs = vote.sources;
+    check(Array.isArray(refs) && refs.length <= report.sources.length);
+    check(refs.every((id, i) => Number.isInteger(id) && id > (refs[i-1] || 0) && id <= report.sources.length));
+    check(Boolean(refs.length) === ["supported", "contradicted"].includes(vote.status));
+  };
+  for (const claim of report.claims) {
+    review(claim);
+    check(Array.isArray(claim.reviews) && claim.reviews.length === 2);
+    claim.reviews.forEach(vote => { if (vote !== null) review(vote); });
+    const [a, b] = claim.reviews;
+    const reason = !a || !b ? "invalid_review" :
+      a.status !== b.status ? "status_disagreement" :
+      a.sources.join() !== b.sources.join() ? "source_disagreement" :
+      a.status === "unresolved" ? "abstention" : "agreement";
+    check(claim.reason === reason);
+    check(claim.status === (reason === "agreement" ? a.status : "unresolved"));
+    if (reason === "agreement") check(claim.sources.join() === a.sources.join());
+  }
+  for (const status of Object.keys(statuses)) {
+    check(report.counts[status] === report.claims.filter(c => c.status === status).length);
+  }
+}
+// In uptake mode the requested ideas are the checklist and the draft supplies the evidence.
+const uptakeLabels = {
+  supported: "kept", contradicted: "reversed", untraced: "untraced", unresolved: "uncertain"
+};
+function normalizeReport(data) {
+  if (!Object.hasOwn(data, "ideas") && !Object.hasOwn(data, "passages")) {
+    checkReport(data);
+    return {claims:data.claims, sources:data.sources, counts:data.counts};
+  }
+  const check = ok => { if (!ok) throw new Error("Invalid checklist"); };
+  check(!Object.hasOwn(data, "claims") && !Object.hasOwn(data, "sources"));
+  check(Array.isArray(data.ideas) && data.ideas.length > 0 && data.ideas.length <= 64);
+  const ids = new Set(), texts = new Set(), counts = {};
+  const labels = Object.keys(uptakeLabels);
+  for (const key of labels) counts[key] = data.counts[uptakeLabels[key]];
+  const claims = data.ideas.map((idea, index) => {
+    const {id, text, weight, passages, reviews, reason} = idea;
+    check(typeof id === "string" && /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/.test(id) && !ids.has(id));
+    check(typeof text === "string" && !texts.has(text.trim()));
+    ids.add(id);
+    texts.add(text.trim());
+    check(Number.isFinite(weight) && weight > 0);
+    const status = labels.find(key => uptakeLabels[key] === idea.status);
+    return {id:index+1, name:id, text, weight, status, sources:passages, reason, reviews};
+  });
+  const result = {sources:data.passages, claims, counts, uptake:true};
+  checkReport(result);
+  // Normalize before adding to avoid overflow with very large positive priorities.
+  const largest = Math.max(...claims.map(c => c.weight));
+  const mass = rows => rows.reduce((sum, c) => sum + c.weight / largest, 0);
+  const total = mass(claims);
+  const near = (x, y) => Number.isFinite(x) && x >= 0 && x <= 1 && Math.abs(x - y) < 1e-12;
+  const shares = {};
+  for (const key of labels) {
+    shares[key] = mass(claims.filter(c => c.status === key)) / total;
+    check(near(data.weighted_shares[uptakeLabels[key]], shares[key]));
+  }
+  check(near(data.supported_share, shares.supported));
+  check(Array.isArray(data.sensitivity) && data.sensitivity.length === 2);
+  check(near(data.sensitivity[0], shares.supported));
+  check(near(data.sensitivity[1], shares.supported + shares.unresolved));
+  result.bounds = data.sensitivity;
+  return result;
+}
+let report = null, original = null;
+const displayStatus = status => title(report.uptake ? uptakeLabels[status] : status);
+const refs = ids => report.uptake ?
+  (ids.length ? (ids.length === 1 ? "Passage " : "Passages ") + ids.join(", ") : "No passages cited") :
+  describe(ids);
+function selectReported(claim) {
+  for (const b of $("claimList").children) pressed(b, Number(b.dataset.id) === claim.id);
+  set("claimID", report.uptake ? "Idea " + claim.name + " · Weight " + claim.weight : "Claim " + number(claim.id));
+  set("reportTitle", displayStatus(claim.status));
+  $("reportTitle").dataset.status = claim.status;
+  set("reportText", claim.text);
+  set("reason", reasons[claim.reason]);
+  $("votes").replaceChildren();
+  claim.reviews.forEach((vote, index) => {
+    const text = vote ? displayStatus(vote.status) + " · " + refs(vote.sources) : "Invalid or missing reply";
+    $("votes").append(el("li", "Review " + (index + 1) + " · " + text));
+  });
+  set("reportCitations", refs(claim.sources));
+  showSources("reportSources", report.sources.map(s => s.text), claim);
+}
+function filterReport(kind) {
+  for (const b of $("filter").children) pressed(b, b.dataset.filter === kind);
+  const rows = report.claims.filter(c => kind === "all" || kind === c.status);
+  $("claimList").replaceChildren();
+  rows.forEach(claim => {
+    const b = button(undefined, () => selectReported(claim));
+    b.dataset.id = claim.id;
+    const label = el("b", number(claim.id) + " · " + displayStatus(claim.status));
+    label.dataset.status = claim.status;
+    const text = el("span", claim.text, "safe");
+    text.dir = "auto";
+    b.append(label, text);
+    $("claimList").append(b);
+  });
+  $("claimList").scrollTop = 0;
+  selectReported(rows[0]);
+}
+function openReport(data, file = null) {
+  report = normalizeReport(data);
+  original = new Blob([file || JSON.stringify(data, null, 2) + "\n"], {type:"application/json"});
+  const count = (n, label) => n + " " + label + (n === 1 ? "" : "s");
+  const unit = report.uptake ? "idea" : "claim";
+  set("reportHeading", report.uptake ? "Which requested ideas appear in the draft?" : "Trace each claim");
+  set("sourceHeading", report.uptake ? "Draft passages" : "Prompt");
+  set("reportSummary", count(report.claims.length, unit) + " · " +
+    count(report.sources.length, report.uptake ? "draft passage" : "source") + " · Select a row to inspect both reviews.");
+  $("coverage").hidden = !report.uptake;
+  if (report.uptake) {
+    const percent = n => (100 * n).toFixed(1) + "%";
+    set("kept", "Weighted coverage  " + percent(report.bounds[0]));
+    const sensitivity = report.counts.unresolved ?
+      " If every uncertain idea counted as kept, coverage would reach " + percent(report.bounds[1]) + "." : "";
+    set("bounds", "Kept ideas as a share of total checklist weight. Uncertain ideas remain in the total. Extra content falls outside this score." + sensitivity);
+  }
+  $("filter").replaceChildren();
+  for (const kind of ["all", ...Object.keys(statuses)]) {
+    const n = kind === "all" ? report.claims.length : report.counts[kind];
+    const b = button((kind === "all" ? "All" : displayStatus(kind)) + " " + n, () => filterReport(kind));
+    b.disabled = !n;
+    b.dataset.filter = kind;
+    $("filter").append(b);
+  }
+  filterReport("all");
+  $("demo").hidden = true;
+  $("report").hidden = false;
+  $("manual").close();
+  $("load").close();
+  $("reportHeading").focus();
+}
+$("clear").onclick = () => {
+  report = null;
+  original = null;
+  for (const id of ["reportSummary", "filter", "claimList", "claimID", "reportTitle", "reportText",
+                    "reason", "votes", "reportCitations", "reportSources", "kept", "bounds"]) $(id).replaceChildren();
+  $("report").hidden = true;
+  $("demo").hidden = false;
+  $("headline").focus();
+};
+$("how").onclick = () => $("help").showModal();
+document.querySelectorAll(".close").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("save").onclick = () => {
+  if (!report) return;
+  const link = el("a");
+  link.href = URL.createObjectURL(original);
+  link.download = report.uptake ? "private-uptake-report.json" : "private-idea-report.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+};
+
+// Two separate chats. Keep each reply next to the exact request it answered.
+let draftPlan = null, reviews = ["", ""], step = 0, checklist = false;
+let otherInputs = ["", ""];
+function resetReplies() {
+  draftPlan = null;
+  reviews = ["", ""];
+  $("request").value = $("reply").value = "";
+  manualError("");
+  set("copyStatus", "");
+}
+function chooseMode(useChecklist) {
+  if (useChecklist !== checklist) {
+    const previous = [$("prompt").value, $("draft").value];
+    [$("prompt").value, $("draft").value] = otherInputs;
+    otherInputs = previous;
+    resetReplies();
+  }
+  checklist = useChecklist;
+  pressed($("trace"), !checklist);
+  pressed($("checklist"), checklist);
+  set("purpose", checklist ?
+    "Which ideas made it into the draft? Each counts equally. The score ignores extra content." :
+    "Does each claim in the answer follow from the prompt? Reviewers cite the passages they used.");
+  set("promptLabel", checklist ? "Finished draft" : "Prompt or source text");
+  set("draftLabel", checklist ? "Requested ideas · Up to 8, one per line" : "Answer · Up to 8 claims");
+  $("prompt").placeholder = checklist ?
+    "Paste the draft you want to check." : "Include the information the answer should rely on.";
+  $("draft").placeholder = checklist ?
+    "Mina reaches the island.\nIt rains during the crossing." : "Paste the answer you want to check.";
+}
+$("trace").onclick = () => chooseMode(false);
+$("checklist").onclick = () => chooseMode(true);
+function manualError(message) {
+  set("manualError", message);
+  $("manualError").hidden = !message;
+}
+function changeStep(target) {
+  step = target;
+  manualError("");
+  set("copyStatus", "");
+  $("inputs").hidden = step !== 0;
+  $("exchange").hidden = step === 0;
+  set("stage", ["1 of 3 · Your text", "2 of 3 · First review", "3 of 3 · Second review"][step]);
+  set("back", step ? "Back" : "Clear text");
+  set("next", ["Prepare reviews", "Next review", "Compare reviews"][step]);
+  if (step) {
+    const n = draftPlan.claims.length;
+    const unit = checklist ? "idea" : "claim";
+    set("requestLabel", "Request " + step + " · " + n + " " + unit + (n === 1 ? "" : "s"));
+    set("replyLabel", "Reply from chat " + step);
+    $("request").value = draftPlan.requests[step-1];
+    $("reply").value = reviews[step-1];
+    set("instructions", step === 1 ?
+      "Copy this request into a fresh, text-only chat with a trusted model. Paste its complete reply below." :
+      "Open a second fresh chat. Send only this new request so the model cannot see the first reply.");
+  }
+  $("stage").focus({preventScroll:true});
+  $("manual").scrollTop = 0;
+}
+function discardDraft() {
+  resetReplies();
+  $("prompt").value = $("draft").value = "";
+  otherInputs = ["", ""];
+}
+$("own").onclick = () => {
+  chooseMode(false);
+  $("manual").showModal();
+  changeStep(0);
+};
+$("manual").onclose = discardDraft;
+for (const id of ["prompt", "draft"]) $(id).oninput = resetReplies;
+$("reply").oninput = () => manualError("");
+$("copy").onclick = async () => {
+  const prior = step;
+  try {
+    await navigator.clipboard.writeText($("request").value);
+    if (prior === step && $("manual").open) set("copyStatus", "Copied. Paste it into a fresh chat.");
+  } catch {
+    if (prior !== step || !$("manual").open) return;
+    $("request").focus();
+    $("request").select();
+    set("copyStatus", "Request selected. Use your device's Copy command.");
+  }
+};
+$("back").onclick = () => {
+  if (!step) {
+    discardDraft();
+    $("prompt").focus();
+    return;
+  }
+  reviews[step-1] = $("reply").value;
+  changeStep(step-1);
+};
+$("next").onclick = () => {
+  if (!step) {
+    try {
+      const plan = checklist ? planChecklist : planManual;
+      draftPlan = plan($("prompt").value, $("draft").value);
+      changeStep(1);
+    } catch (err) {
+      manualError(err.message);
+    }
+    return;
+  }
+  const reply = $("reply").value;
+  if (!reply.trim() || Array.from(reply).length > 20000) {
+    manualError("Paste the model's reply, up to 20,000 characters.");
+    $("reply").focus();
+    return;
+  }
+  reviews[step-1] = reply;
+  if (step === 1) return changeStep(2);
+  try {
+    const review = checklist ? reviewChecklist : reviewManual;
+    const data = review(draftPlan, ...reviews);
+    openReport(data);
+  } catch {
+    manualError("Review failed. Check both replies and try again.");
+  }
+};
+const error = text => {
+  set("fileError", text);
+  $("fileError").hidden = !text;
+};
+let revision = 0;
+$("import").onclick = () => {
+  revision++;
+  error("");
+  $("load").showModal();
+};
+$("choose").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const [file] = $("file").files;
+  $("file").value = "";
+  const id = ++revision;
+  error("");
+  if (!file) return;
+  if (file.size > 2097152) return error("Choose a report no larger than 2 MiB.");
+  try {
+    const bytes = await file.arrayBuffer();
+    if (id !== revision || !$("load").open) return;
+    const data = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
+    openReport(data, bytes);
+  } catch {
+    if (id === revision) error("Cannot read this report. Choose a valid UTF-8 JSON file from Idea Lab, ideas or uptake.");
+  }
+};
+</script>
+</body>
+</html>

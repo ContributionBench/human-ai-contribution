@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: ContributionBench/human-ai-contribution@v0.3.1
+      - uses: ContributionBench/human-ai-contribution@v0.4.0
         with:
           prompt: examples/registration/blocks.json
           tests: examples/registration/cases.json

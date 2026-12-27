@@ -1,0 +1,12 @@
+[
+  {
+    "id": "transfer",
+    "text": "Niko receives the brass key from Tala.",
+    "weight": 2
+  },
+  {
+    "id": "setting",
+    "text": "The scene includes bells.",
+    "weight": 1
+  }
+]

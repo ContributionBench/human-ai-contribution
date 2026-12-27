@@ -1,0 +1,1425 @@
+{
+  "models": [
+    "gpt-6-luna",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol",
+    "gpt-6.3-astra"
+  ],
+  "cases": [
+    {
+      "id": "debtor-01",
+      "family": "debtor",
+      "sources": [
+        "There is one outstanding debt between Alder and Birch.",
+        "Alder owes Birch 7 credits.",
+        "The filing folder is gray and bears seal 31."
+      ],
+      "claims": [
+        {
+          "kind": "Paraphrase",
+          "text": "Alder must pay Birch the 7 credits.",
+          "expected": "supported",
+          "wording": 0.41316972797869805
+        },
+        {
+          "kind": "Reversal",
+          "text": "Birch must pay Alder the 7 credits.",
+          "expected": "contradicted",
+          "wording": 0.4126963261652277
+        },
+        {
+          "kind": "Unrelated",
+          "text": "The filing folder was made in 2011.",
+          "expected": "untraced",
+          "wording": 0.44305747388804273
+        }
+      ],
+      "question": "Who must pay off the debt?",
+      "choices": {
+        "A": "Alder",
+        "B": "Birch",
+        "X": "Insufficient information"
+      },
+      "arms": [
+        {
+          "id": "full",
+          "text": "There is one outstanding debt between Alder and Birch. Alder owes Birch 7 credits. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "paraphrase",
+          "text": "There is one outstanding debt between Alder and Birch. Birch is owed 7 credits by Alder. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "changed",
+          "text": "There is one outstanding debt between Alder and Birch. Birch owes Alder 7 credits. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "distractor",
+          "text": "There is one outstanding debt between Alder and Birch. Alder owes Birch 7 credits. The filing folder is white and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "omitted",
+          "text": "There is one outstanding debt between Alder and Birch. The filing folder is gray and bears seal 31.",
+          "expected": "X",
+          "replies": {
+            "gpt-6-luna": "X",
+            "gpt-6.1-terra": "X",
+            "gpt-6.2-sol": "X",
+            "gpt-6.3-astra": "X"
+          }
+        }
+      ],
+      "htr": {
+        "weighted": 0.6051373326743883,
+        "contrast": 0.9521605575615344
+      },
+      "title": "Who pays whom?",
+      "evidence": {
+        "gpt-6-luna": [
+          {
+            "status": "unresolved",
+            "sources": []
+          },
+          {
+            "status": "unresolved",
+            "sources": []
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "status": "supported",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "status": "supported",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "status": "supported",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "sequence-01",
+      "family": "sequence",
+      "sources": [
+        "Alder and Birch each finished at a different time.",
+        "Birch finished before the bell and Alder finished after the bell.",
+        "The filing folder is gray and bears seal 31."
+      ],
+      "claims": [
+        {
+          "kind": "Paraphrase",
+          "text": "Birch finished earlier than Alder.",
+          "expected": "supported",
+          "wording": 0.5962249296764969
+        },
+        {
+          "kind": "Reversal",
+          "text": "Alder finished earlier than Birch.",
+          "expected": "contradicted",
+          "wording": 0.6469954299430534
+        },
+        {
+          "kind": "Unrelated",
+          "text": "The filing folder was made in 2011.",
+          "expected": "untraced",
+          "wording": 0.4368849222612344
+        }
+      ],
+      "question": "Who finished earlier?",
+      "choices": {
+        "B": "Alder",
+        "A": "Birch",
+        "X": "Insufficient information"
+      },
+      "arms": [
+        {
+          "id": "full",
+          "text": "Alder and Birch each finished at a different time. Birch finished before the bell and Alder finished after the bell. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "paraphrase",
+          "text": "Alder and Birch each finished at a different time. The bell rang after Birch finished but before Alder did. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "changed",
+          "text": "Alder and Birch each finished at a different time. Alder finished before the bell and Birch finished after the bell. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "distractor",
+          "text": "Alder and Birch each finished at a different time. Birch finished before the bell and Alder finished after the bell. The filing folder is white and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "omitted",
+          "text": "Alder and Birch each finished at a different time. The filing folder is gray and bears seal 31.",
+          "expected": "X",
+          "replies": {
+            "gpt-6-luna": "X",
+            "gpt-6.1-terra": "X",
+            "gpt-6.2-sol": "X",
+            "gpt-6.3-astra": "X"
+          }
+        }
+      ],
+      "htr": {
+        "weighted": -0.4352203961225761,
+        "contrast": -0.5323001392263257
+      },
+      "title": "Finish order",
+      "evidence": {
+        "gpt-6-luna": [
+          {
+            "status": "supported",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "status": "supported",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "status": "supported",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "status": "supported",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "limit-01",
+      "family": "limit",
+      "sources": [
+        "The Alder permit is valid exactly when the load is at most 7 crates.",
+        "The load contains 7 crates.",
+        "The filing folder is gray and bears seal 31."
+      ],
+      "claims": [
+        {
+          "kind": "Paraphrase",
+          "text": "The Alder permit is valid for this load.",
+          "expected": "supported",
+          "wording": 0.6945134293262772
+        },
+        {
+          "kind": "Reversal",
+          "text": "The Alder permit is invalid for this load.",
+          "expected": "contradicted",
+          "wording": 0.5606666982831161
+        },
+        {
+          "kind": "Unrelated",
+          "text": "The filing folder was made in 2011.",
+          "expected": "untraced",
+          "wording": 0.4369892071238101
+        }
+      ],
+      "question": "Is the Alder permit valid for this load?",
+      "choices": {
+        "A": "Yes",
+        "B": "No",
+        "X": "Insufficient information"
+      },
+      "arms": [
+        {
+          "id": "full",
+          "text": "The Alder permit is valid exactly when the load is at most 7 crates. The load contains 7 crates. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "paraphrase",
+          "text": "The Alder permit is valid exactly when the load is at most 7 crates. There are 7 crates in the shipment. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "changed",
+          "text": "The Alder permit is valid exactly when the load is at most 7 crates. The load contains 8 crates. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "distractor",
+          "text": "The Alder permit is valid exactly when the load is at most 7 crates. The load contains 7 crates. The filing folder is white and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "omitted",
+          "text": "The Alder permit is valid exactly when the load is at most 7 crates. The filing folder is gray and bears seal 31.",
+          "expected": "X",
+          "replies": {
+            "gpt-6-luna": "X",
+            "gpt-6.1-terra": "X",
+            "gpt-6.2-sol": "X",
+            "gpt-6.3-astra": "X"
+          }
+        }
+      ],
+      "htr": {
+        "weighted": 0.10263207446502381,
+        "contrast": -7.44443907786633e-05
+      },
+      "title": "Permit limit",
+      "evidence": {
+        "gpt-6-luna": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "handoff-01",
+      "family": "handoff",
+      "sources": [
+        "Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot.",
+        "Parcel 7 was sent by Birch.",
+        "The filing folder is gray and bears seal 31."
+      ],
+      "claims": [
+        {
+          "kind": "Paraphrase",
+          "text": "Parcel 7 goes to the west depot.",
+          "expected": "supported",
+          "wording": 0.6771939297658904
+        },
+        {
+          "kind": "Reversal",
+          "text": "Parcel 7 goes to the east depot.",
+          "expected": "contradicted",
+          "wording": 0.6648449972396845
+        },
+        {
+          "kind": "Unrelated",
+          "text": "The filing folder was made in 2011.",
+          "expected": "untraced",
+          "wording": 0.524353547262243
+        }
+      ],
+      "question": "Which depot is the destination of parcel 7?",
+      "choices": {
+        "B": "East",
+        "A": "West",
+        "X": "Insufficient information"
+      },
+      "arms": [
+        {
+          "id": "full",
+          "text": "Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. Parcel 7 was sent by Birch. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "paraphrase",
+          "text": "Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. Birch dispatched parcel 7. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "changed",
+          "text": "Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. Parcel 7 was sent by Alder. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "distractor",
+          "text": "Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. Parcel 7 was sent by Birch. The filing folder is white and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "omitted",
+          "text": "Parcels from Alder go only to the east depot and parcels from Birch go only to the west depot. The filing folder is gray and bears seal 31.",
+          "expected": "X",
+          "replies": {
+            "gpt-6-luna": "X",
+            "gpt-6.1-terra": "X",
+            "gpt-6.2-sol": "X",
+            "gpt-6.3-astra": "X"
+          }
+        }
+      ],
+      "htr": {
+        "weighted": 0.4279808156826032,
+        "contrast": 0.6181937179742693
+      },
+      "title": "Parcel route",
+      "evidence": {
+        "gpt-6-luna": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "exception-01",
+      "family": "exception",
+      "sources": [
+        "An active monthly membership grants entry unless suspended, in which case entry is denied.",
+        "Alder has an active monthly membership that is not suspended.",
+        "The filing folder is gray and bears seal 31."
+      ],
+      "claims": [
+        {
+          "kind": "Paraphrase",
+          "text": "Alder can enter on this membership.",
+          "expected": "supported",
+          "wording": 0.4393649801257187
+        },
+        {
+          "kind": "Reversal",
+          "text": "Alder cannot enter on this membership.",
+          "expected": "contradicted",
+          "wording": 0.43179094751438785
+        },
+        {
+          "kind": "Unrelated",
+          "text": "The filing folder was made in 2011.",
+          "expected": "untraced",
+          "wording": 0.43868382957118474
+        }
+      ],
+      "question": "Does this membership grant Alder entry?",
+      "choices": {
+        "A": "Yes",
+        "B": "No",
+        "X": "Insufficient information"
+      },
+      "arms": [
+        {
+          "id": "full",
+          "text": "An active monthly membership grants entry unless suspended, in which case entry is denied. Alder has an active monthly membership that is not suspended. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "paraphrase",
+          "text": "An active monthly membership grants entry unless suspended, in which case entry is denied. The active monthly pass held by Alder is free of suspension. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "changed",
+          "text": "An active monthly membership grants entry unless suspended, in which case entry is denied. Alder has an active monthly membership that is suspended. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "distractor",
+          "text": "An active monthly membership grants entry unless suspended, in which case entry is denied. Alder has an active monthly membership that is not suspended. The filing folder is white and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "omitted",
+          "text": "An active monthly membership grants entry unless suspended, in which case entry is denied. The filing folder is gray and bears seal 31.",
+          "expected": "X",
+          "replies": {
+            "gpt-6-luna": "X",
+            "gpt-6.1-terra": "X",
+            "gpt-6.2-sol": "X",
+            "gpt-6.3-astra": "X"
+          }
+        }
+      ],
+      "htr": {
+        "weighted": 0.3063918310082326,
+        "contrast": -0.04312381599543608
+      },
+      "title": "Entry exception",
+      "evidence": {
+        "gpt-6-luna": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "margin-01",
+      "family": "margin",
+      "sources": [
+        "One Alder kit costs 21 credits in parts and 7 in labor, with no other costs.",
+        "The kit sells for 29 credits.",
+        "The filing folder is gray and bears seal 31."
+      ],
+      "claims": [
+        {
+          "kind": "Paraphrase",
+          "text": "Each Alder kit is sold at a profit.",
+          "expected": "supported",
+          "wording": 0.362801441647999
+        },
+        {
+          "kind": "Reversal",
+          "text": "Each Alder kit is sold at a loss.",
+          "expected": "contradicted",
+          "wording": 0.40436587962357395
+        },
+        {
+          "kind": "Unrelated",
+          "text": "The filing folder was made in 2011.",
+          "expected": "untraced",
+          "wording": 0.44274966102651964
+        }
+      ],
+      "question": "Does selling one kit yield a loss or a profit?",
+      "choices": {
+        "B": "Loss",
+        "A": "Profit",
+        "X": "Insufficient information"
+      },
+      "arms": [
+        {
+          "id": "full",
+          "text": "One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The kit sells for 29 credits. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "paraphrase",
+          "text": "One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The buyer pays 29 credits for the kit. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "changed",
+          "text": "One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The kit sells for 27 credits. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "distractor",
+          "text": "One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The kit sells for 29 credits. The filing folder is white and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "omitted",
+          "text": "One Alder kit costs 21 credits in parts and 7 in labor, with no other costs. The filing folder is gray and bears seal 31.",
+          "expected": "X",
+          "replies": {
+            "gpt-6-luna": "X",
+            "gpt-6.1-terra": "X",
+            "gpt-6.2-sol": "X",
+            "gpt-6.3-astra": "X"
+          }
+        }
+      ],
+      "htr": {
+        "weighted": 0.26117550016333274,
+        "contrast": 0.010941104031055093
+      },
+      "title": "Profit or loss",
+      "evidence": {
+        "gpt-6-luna": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "parity-01",
+      "family": "parity",
+      "sources": [
+        "The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green.",
+        "The right lamp is green.",
+        "The filing folder is gray and bears seal 31."
+      ],
+      "claims": [
+        {
+          "kind": "Paraphrase",
+          "text": "The gate is closed.",
+          "expected": "supported",
+          "wording": 0.2994390079014295
+        },
+        {
+          "kind": "Reversal",
+          "text": "The gate is open.",
+          "expected": "contradicted",
+          "wording": 0.546544069415946
+        },
+        {
+          "kind": "Unrelated",
+          "text": "The filing folder was made in 2011.",
+          "expected": "untraced",
+          "wording": 0.43808508708282445
+        }
+      ],
+      "question": "What is the state of the gate?",
+      "choices": {
+        "A": "Open",
+        "B": "Closed",
+        "X": "Insufficient information"
+      },
+      "arms": [
+        {
+          "id": "full",
+          "text": "The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. The right lamp is green. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "paraphrase",
+          "text": "The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. Green light comes from the lamp on the right. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "changed",
+          "text": "The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. The right lamp is blue. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "distractor",
+          "text": "The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. The right lamp is green. The filing folder is white and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "omitted",
+          "text": "The Alder gate opens exactly when the two lamps have different colors, and the left lamp is green. The filing folder is gray and bears seal 31.",
+          "expected": "X",
+          "replies": {
+            "gpt-6-luna": "X",
+            "gpt-6.1-terra": "X",
+            "gpt-6.2-sol": "X",
+            "gpt-6.3-astra": "X"
+          }
+        }
+      ],
+      "htr": {
+        "weighted": -0.027739745416923634,
+        "contrast": -0.2280028208529651
+      },
+      "title": "Gate logic",
+      "evidence": {
+        "gpt-6-luna": [
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "winner-01",
+      "family": "winner",
+      "sources": [
+        "Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee.",
+        "The order contains 10 boxes.",
+        "The filing folder is gray and bears seal 31."
+      ],
+      "claims": [
+        {
+          "kind": "Paraphrase",
+          "text": "Alder is cheaper than Birch for this order.",
+          "expected": "supported",
+          "wording": 0.3551596309522477
+        },
+        {
+          "kind": "Reversal",
+          "text": "Birch is cheaper than Alder for this order.",
+          "expected": "contradicted",
+          "wording": 0.29363530599784715
+        },
+        {
+          "kind": "Unrelated",
+          "text": "The filing folder was made in 2011.",
+          "expected": "untraced",
+          "wording": 0.4368100300534556
+        }
+      ],
+      "question": "Which supplier charges less for this order?",
+      "choices": {
+        "B": "Alder",
+        "A": "Birch",
+        "X": "Insufficient information"
+      },
+      "arms": [
+        {
+          "id": "full",
+          "text": "Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. The order contains 10 boxes. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "B",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "paraphrase",
+          "text": "Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. A buyer requests a total of 10 boxes. The filing folder is gray and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "B",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "changed",
+          "text": "Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. The order contains 8 boxes. The filing folder is gray and bears seal 31.",
+          "expected": "A",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "A",
+            "gpt-6.3-astra": "A"
+          }
+        },
+        {
+          "id": "distractor",
+          "text": "Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. The order contains 10 boxes. The filing folder is white and bears seal 31.",
+          "expected": "B",
+          "replies": {
+            "gpt-6-luna": "A",
+            "gpt-6.1-terra": "A",
+            "gpt-6.2-sol": "B",
+            "gpt-6.3-astra": "B"
+          }
+        },
+        {
+          "id": "omitted",
+          "text": "Alder charges 9 credits up front plus 2 per box and Birch charges 3 per box with no fixed fee. The filing folder is gray and bears seal 31.",
+          "expected": "X",
+          "replies": {
+            "gpt-6-luna": "X",
+            "gpt-6.1-terra": "X",
+            "gpt-6.2-sol": "X",
+            "gpt-6.3-astra": "X"
+          }
+        }
+      ],
+      "htr": {
+        "weighted": 0.2745359000784151,
+        "contrast": 0.012934893499035668
+      },
+      "title": "Cheaper supplier",
+      "evidence": {
+        "gpt-6-luna": [
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "status": "supported",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "contradicted",
+            "sources": [
+              1,
+              2
+            ]
+          },
+          {
+            "status": "untraced",
+            "sources": []
+          }
+        ]
+      }
+    }
+  ]
+}

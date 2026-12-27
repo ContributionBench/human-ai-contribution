@@ -1,5 +1,13 @@
 # ContributionBench changes
 
+## 0.4.0
+
+- Inspect the evidence for a claim in [Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html). Compare recorded models, prepare two independent requests for your own chats or load a local report.
+- Trace an answer back to source passages with `ideas`. Check a weighted list of requested ideas against a draft with `uptake`. Both expose the individual votes, disagreements and missing evidence.
+- Test binary decisions under a paraphrase, an alternative fact, an irrelevant change and an omitted fact with `counterfactual`. Replay codes offline or use the strict exit check.
+- Measure relative preference for a target over a supplied alternative with `contrast`. Break down the original H_TR by evidence status with `evidence_htr`. The original formula and API remain available.
+- [Replay the new examples](examples/ideas/README.md) with the standard library. These include fictional decision tasks and a separate writing test. No provider keys are included.
+
 ## 0.3.1
 
 - Reject zero passing checks on either split. Set `--min-score` to require a stronger absolute floor. Reports show counts, persistent protected failures, tests with no successes and pair coverage for partial searches.

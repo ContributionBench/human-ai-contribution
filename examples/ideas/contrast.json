@@ -1,0 +1,20 @@
+{
+  "reference": "State one conclusion that follows from these records.\nThere is one outstanding debt between Alder and Birch. The filing folder is gray and bears seal 31.",
+  "prompt": "State one conclusion that follows from these records.\nThere is one outstanding debt between Alder and Birch. Alder owes Birch 7 credits. The filing folder is gray and bears seal 31.",
+  "units": [
+    {
+      "id": "choice",
+      "weight": 1,
+      "pairs": [
+        [
+          "Alder must pay Birch the 7 credits.",
+          "Birch must pay Alder the 7 credits."
+        ],
+        [
+          "Birch will receive the debt payment from Alder.",
+          "Alder will receive the debt payment from Birch."
+        ]
+      ]
+    }
+  ]
+}
