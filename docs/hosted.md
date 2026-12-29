@@ -94,6 +94,18 @@ Replay the same scores offline to avoid paying for another run.
 contributionbench optimize blocks.json --tests cases.jsonl --observations scores.json
 ```
 
+### Output files and interrupted runs
+
+A cost preview briefly reserves the requested output paths to check that they are writable. It keeps only an explicitly requested JSON preview file. A later run checks the paths again.
+
+Before the first paid optimization request, the CLI exclusively creates every requested output file, including the possible shorter prompt. Choose distinct, unused names in an existing directory. On POSIX systems the files are created with owner-only access (mode `0600`, subject to the process umask). Use a private directory on every platform. Files can appear empty while the run is active. Wait for the process to finish before opening them.
+
+With `--trace scores.json`, a live run also reserves `scores.json.partial.jsonl`. Each graded response adds one line with case ID, mask, repeat and binary check scores. The header identifies the model, project fingerprint and plan limits. The journal excludes raw prompts, responses and expected answers. Python's `optimize_prompt(..., trace_path=...)` uses the same convention.
+
+- A completed run removes the journal. The shorter prompt is kept only when the cut passes verification. A rejected proposal can still have a complete, replayable trace.
+- After a handled error or keyboard interruption, the optimizer removes unfinished outputs and keeps the journal if at least one grade was written. The journal is diagnostic only. It cannot be replayed, resumed or used as evidence of a verified cut. Without a trace path, no recovery journal is created.
+- A forced process termination, power loss or disk failure can leave empty or incomplete files. Check the provider's usage records before restarting. Review the files privately and choose fresh names for a new run.
+
 ### Estimate OpenAI costs
 
 The adapter uses these [standard short-context prices](https://developers.openai.com/api/docs/pricing/) in USD per million tokens. Confirm the rates for your project before spending.
@@ -119,6 +131,6 @@ Development includes every planned variant. Verification allows for the original
 
 - `estimated_usd` uses reported input and output counts and adds 25% on reported cache-write tokens. It assumes no cache-read discounts.
 - `reserved_usd` covers requests still in flight or lacking trustworthy usage. A timeout may still incur a charge. Check the provider's usage dashboard before starting another run.
-- `requests` counts dispatches. `failed` includes responses that could not be graded, even if the API returned usable billing counts.
+- `requests` counts dispatches. `failed` counts provider and request failures, including incomplete responses, even when billing counts are available. A complete response with malformed review text can still be billable and contributes to `requests`. For checklist results, inspect [valid and invalid review pairs](uptake.md#check-review-completeness-before-interpreting-coverage) separately.
 
 The adapter refuses redirects and never retries automatically. An incomplete answer, refusal, missing usage or transport failure stops new submissions. Requests already in flight can finish. If a response hit its output cap, review the cap and preview the revised budget before trying again.

@@ -84,7 +84,7 @@ def init_project(path: Path):
     (path / "README.md").write_text(
         """# Replay the routing example
 
-Run in this directory with ContributionBench 0.4.1 installed.
+Run in this directory with ContributionBench 0.4.2 installed.
 
 ```sh
 contributionbench optimize blocks.json --tests cases.jsonl --observations gpt-6.3-astra.json --html report.html --markdown review.md

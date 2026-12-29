@@ -2,6 +2,7 @@
 
 import io
 import json
+import os
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
@@ -48,6 +49,16 @@ class ImportTests(unittest.TestCase):
                 for line in self.out.read_text(encoding="utf-8").split("\n")
                 if line
             ]
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions")
+    def test_private_import_even_with_permissive_umask(self):
+        self.dev.write_text("input,__expected\nDev,YES\n", encoding="utf-8")
+        previous = os.umask(0o022)
+        try:
+            self.invoke()
+        finally:
+            os.umask(previous)
+        self.assertEqual(self.out.stat().st_mode & 0o777, 0o600)
 
     def denied(self, *flags):
         self.invoke(*flags, status=2)

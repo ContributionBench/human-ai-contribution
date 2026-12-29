@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from contextlib import ExitStack
 from importlib.resources import files
@@ -146,10 +147,38 @@ def _new_paths(destinations):
             raise ValueError(f"Output directory does not exist for {path}.")
 
 
+def _private_file(path):
+    # Reports, prompts and imported cases may contain private material.
+    return open(
+        path, "x", encoding="utf-8", newline="\n",
+        opener=lambda name, flags: os.open(name, flags, 0o600),
+    )
+
+
 def _write(path, text):
-    with path.open("x", encoding="utf-8", newline="\n") as stream:
+    with _private_file(path) as stream:
         stream.write(text)
     print(f"Wrote {path}", file=sys.stderr)
+
+
+def _open_lab(page, html, name, prefix):
+    """Export explicitly or launch a fresh page without touching older files."""
+    if page:
+        _new_paths([page])
+        _write(page, html)
+        return
+    import webbrowser
+    from tempfile import NamedTemporaryFile
+
+    # The browser may not read the file until after the CLI has exited.
+    with NamedTemporaryFile(
+        mode="w", encoding="utf-8", newline="\n", delete=False,
+        prefix=f"contributionbench-{prefix}-", suffix=".html",
+    ) as stream:
+        stream.write(html)
+        path = Path(stream.name)
+    print(f"Open {name} at {path}", file=sys.stderr)
+    webbrowser.open(path.resolve().as_uri())
 
 
 def _records(path):
@@ -257,7 +286,7 @@ def _run(args):
         if args.prompts:
             _new_paths([args.prompts])
             fingerprint = case.fingerprint
-            with args.prompts.open("x", encoding="utf-8", newline="\n") as stream:
+            with _private_file(args.prompts) as stream:
                 for mask in masks:
                     obj = {
                         "mask": mask,

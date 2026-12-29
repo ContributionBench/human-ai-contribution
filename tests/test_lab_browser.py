@@ -283,6 +283,65 @@ class LabBrowserTests(unittest.TestCase):
                 p.click("#seed")
                 self.assertTrue(p.is_enabled("#manifest"))
 
+    def test_project_keeps_overlong_pastes_visible_until_corrected(self):
+        p = self.page
+        p.click("#own")
+        p.click("#seed")
+        for selector, limit in (
+            ("#source", 24000),
+            ("#d", 4000),
+            ("#v", 4000),
+            ("#da", 1000),
+            ("#va", 1000),
+        ):
+            with self.subTest(selector=selector):
+                prefix = "Task\n\n" if selector == "#source" else selector
+                value = prefix + "x" * (limit - len(prefix) - 1) + "🌲"
+                p.fill(selector, "")
+                p.keyboard.insert_text(value + "!")
+                self.assertEqual(p.input_value(selector), value + "!")
+                self.assertEqual(p.get_attribute(selector, "aria-invalid"), "true")
+                self.assertIn(f"{limit:,}", p.inner_text("#warning"))
+                self.assertTrue(p.is_disabled("#manifest"))
+                self.assertTrue(p.is_disabled("#cases"))
+                p.press(selector, "Backspace")
+                self.assertEqual(p.input_value(selector), value)
+                self.assertTrue(p.is_enabled("#manifest"))
+                self.assertTrue(p.is_enabled("#cases"))
+
+    def test_project_preserves_input_lines_and_rejects_answer_line_breaks(self):
+        p = self.page
+        p.click("#own")
+        p.click("#seed")
+        for field in ("#da", "#va"):
+            for text in ("yes\nno", "yes\n", "\nno", "a\u2029b"):
+                p.fill(field, text)
+                self.assertEqual(p.input_value(field), text)
+                self.assertIn("one line", p.inner_text(field + "Error"))
+                self.assertTrue(p.is_disabled("#cases"))
+                self.assertTrue(p.is_disabled("#manifest"))
+            p.fill(field, "OK")
+        inputs = ["One\n\nTwo\n", " One\nThree\n四\u2028五\u2029六\x85七 "]
+        p.fill("#d", inputs[0])
+        p.fill("#v", inputs[1])
+        text = self.download("#cases", "cases.jsonl")
+        cases = [parse_json(line) for line in text.splitlines()]
+        validate_cases(cases)
+        self.assertEqual([c["input"] for c in cases], inputs)
+
+    def test_project_revalidates_before_download(self):
+        p = self.page
+        p.click("#own")
+        p.click("#seed")
+        # A change without an input event leaves the buttons temporarily enabled.
+        for field, value in [("#va", r"bad\0answer"), ("#source", r"bad\uD800")]:
+            p.eval_on_selector(field, f"el => el.value = '{value}'")
+            p.click("#cases")
+            self.assertIn("invalid Unicode", p.inner_text("#warning"))
+            self.assertTrue(p.is_disabled("#manifest"))
+            self.assertTrue(p.is_disabled("#cases"))
+            p.click("#seed")
+
     def test_compare_preserves_tied_totals_and_shows_each_direction(self):
         p = self.page
         p.click("#compare")
@@ -380,6 +439,43 @@ class LabBrowserTests(unittest.TestCase):
         scores = self.download("#saveAnswers", "answer-comparison.csv")
         for text in ("private", "formula", "Missing", "img"):
             self.assertNotIn(text, scores)
+
+    def test_compare_incomplete_csv_flags_partial_scores_and_filters_cases(self):
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 740})
+        p.click("#compare")
+        p.set_input_files(
+            "#importFile",
+            {
+                "name": "partial.csv",
+                "mimeType": "text/csv",
+                "buffer": b"expected,full,candidate\nA,A,A\nB,B,\n,,\n",
+            },
+        )
+        p.wait_for_selector("#coverage:visible")
+        self.assertIn("Partial scores", p.inner_text("#matchScore"))
+        self.assertIn("1 of 2", p.inner_text("#coverageNote"))
+        self.assertIn("exclude", p.inner_text("#coverageNote"))
+        self.assertNotIn("every", p.inner_text("#matchNote"))
+        self.assertTrue(
+            p.locator("#comparison").evaluate("el => el.scrollWidth <= el.clientWidth")
+        )
+        p.click("#showIncomplete")
+        visible = p.locator("#answerRows fieldset:visible")
+        self.assertEqual(visible.count(), 1)
+        self.assertEqual(visible.locator("legend").inner_text(), "Case 02")
+        scores = self.download("#saveAnswers", "answer-comparison.csv")
+        self.assertIn("1,1,1,both_correct", scores)
+        self.assertIn("2,,,excluded", scores)
+        visible.locator("textarea[aria-invalid=true]").fill("B")
+        self.assertTrue(p.is_hidden("#coverage"))
+        self.assertIn("Candidate 2/2", p.inner_text("#matchScore"))
+        self.assertEqual(visible.count(), 3)
+        p.click("#clearAnswers")
+        p.locator("#answerRows textarea").first.fill("X")
+        self.assertIn("No complete cases", p.inner_text("#matchScore"))
+        self.assertIn("0 of 1", p.inner_text("#coverageNote"))
+        self.assertTrue(p.is_disabled("#saveAnswers"))
 
     def test_compare_invalid_csv_does_not_replace_rows(self):
         p = self.page

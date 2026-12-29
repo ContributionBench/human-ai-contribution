@@ -49,7 +49,7 @@ def _check_text(text, name):
         raise ValueError(f"{name} contains invalid Unicode.") from None
 
 
-def _internal_period(output, match):
+def _internal_period(output, match, legacy):
     """Check a single period with more text following it."""
     if match[0] == ".":
         return True  # Within a decimal, domain or other unspaced text.
@@ -60,6 +60,15 @@ def _internal_period(output, match):
     while start and output[start - 1] in _WORD_CHARS:
         start -= 1
     word = output[start : match.start()]
+    # A numbered list marker belongs to the item on the same line. Only
+    # consume a line-leading number, never the final number in "It cost 3."
+    if not legacy and word.isascii() and word.isdigit() and len(word) <= 9:
+        while start and output[start - 1].isspace():
+            if _LINE_BREAK.fullmatch(output[start - 1]):
+                return True
+            start -= 1
+        if not start:
+            return True
     lower = word.lower()
     if lower in _PREFIXES:
         return True
@@ -72,13 +81,13 @@ def _internal_period(output, match):
     return lower in _NUMBER_PREFIXES and output[end] in digits
 
 
-def _passages(output):
+def _passages(output, *, legacy=False):
     """Keep every character, combining neighboring sentences in long outputs."""
     parts = []
     start = 0
     for match in _BOUNDARY.finditer(output):
         end = match.end()
-        if match[1] == "." and end < len(output) and _internal_period(output, match):
+        if match[1] == "." and end < len(output) and _internal_period(output, match, legacy):
             continue
         if output[start:end].strip():
             parts.append(output[start:end])

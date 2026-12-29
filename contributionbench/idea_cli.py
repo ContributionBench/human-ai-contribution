@@ -174,10 +174,18 @@ def _summary(action, r):
         for k, v in r["parts"].items():
             print(f"{k:19} {pct(v):>14}   {r['counts'][k]} claims")
     elif action == "uptake":
-        lo, hi = r["sensitivity"]
         print(
-            f"Weighted checklist kept {lo:.1%}. If all uncertain ideas were kept: {hi:.1%}."
+            f"Valid review pairs: {r['valid_pairs']}/{len(r['ideas'])}. "
+            f"Missing or malformed pairs: {r['invalid_pairs']}."
         )
+        if not r["valid_pairs"]:
+            print("No complete review pairs. Weighted coverage unavailable.")
+        else:
+            lo, hi = r["sensitivity"]
+            print(
+                f"Weighted checklist kept {lo:.1%}. "
+                f"If all uncertain ideas were kept: {hi:.1%}."
+            )
         for item in r["ideas"]:
             refs = ", ".join(map(str, item["passages"])) or "-"
             print(
@@ -307,7 +315,8 @@ def _hosted(args, planned, measure):
             for k in ("requests", "failed", "estimated_usd", "reserved_usd")
         }
         print(
-            f"{stats['requests']} requests. Estimated ${stats['estimated_usd']:.9f}, "
+            f"{stats['requests']} requests. Provider failures: {stats['failed']}. "
+            f"Estimated ${stats['estimated_usd']:.9f}, "
             f"unresolved reserve ${stats['reserved_usd']:.9f}.",
             file=sys.stderr,
         )
@@ -319,18 +328,12 @@ def _hosted(args, planned, measure):
 
 
 def run(args):
-    from .cli import _dump, _new_paths, _write
+    from .cli import _dump, _new_paths, _open_lab
 
     if args.action == "idea-lab":
         from .idea_lab import ideas_html
 
-        page = args.html or Path("contributionbench-ideas.html")
-        _new_paths([page])
-        _write(page, ideas_html())
-        if not args.html:
-            import webbrowser
-
-            webbrowser.open(page.resolve().as_uri())
+        _open_lab(args.html, ideas_html(), "Idea Lab", "ideas")
         return 0
     if args.json and args.json != Path("-"):
         _new_paths([args.json])
@@ -342,6 +345,14 @@ def run(args):
         return 0
     if args.json != Path("-"):
         _summary(args.action, result)
+    if args.action == "uptake" and result["invalid_pairs"]:
+        print(
+            f"Review format warning. {result['valid_pairs']}/{len(result['ideas'])} "
+            "complete review pairs. Check missing or malformed votes.",
+            file=sys.stderr,
+        )
+        if not result["valid_pairs"]:
+            return 1
     return int(args.action == "counterfactual" and args.check and not result["passed"])
 
 

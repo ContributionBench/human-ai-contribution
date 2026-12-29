@@ -1,5 +1,13 @@
 # ContributionBench changes
 
+## 0.4.2
+
+- [Prompt Lab](docs/lab.md) keeps long pastes intact and explains what to shorten before export. Test inputs preserve multiple lines. Comparisons flag incomplete cases and show which rows were excluded.
+- [Optimization](docs/hosted.md#output-files-and-interrupted-runs) checks destinations before spending. A failed run with a trace can retain a private diagnostic journal of completed grades. Verification still requires complete evidence.
+- [Checklist reports](docs/uptake.md#check-review-completeness-before-interpreting-coverage) distinguish missing reviews from zero coverage. When no idea has two valid reviews, `supported_share` is null and the CLI exits 1. Check `valid_pairs` before using the score. Earlier reports still open in Idea Lab.
+- Numbered lists keep their markers in Python and the browser. Launch either lab repeatedly without overwriting earlier files. Promptfoo imports and CLI report exports now use owner-only permissions on POSIX.
+- Correct the [paired 95% interval](examples/ideas/README.md) for the original contrast comparison to −10.07 through −0.35 percentage points. The estimate remains −5.21 points. Document shortcuts in the frozen [idea](examples/ideas/SHORTCUTS.md) and [conversation](examples/updates/HISTORY.md) examples. No recorded model responses changed.
+
 ## 0.4.1
 
 - [Replay a correction](docs/history.md) on a dependency graph of conversation turns. Inspect real regenerated bookings and gates in [Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html).

@@ -57,6 +57,19 @@ class IdeaTests(unittest.TestCase):
             self.assertTrue(all(set(c) == {"id", "text"} for c in payload["claims"]))
         self.assertEqual(result["sources"][0]["text"], "Dr. Li paid $4.50.\n")
 
+    def test_numbered_lists_keep_markers_on_the_same_line(self):
+        for item in ("School opens on Monday.", "周一开学。"):
+            answer = "\r\n  ".join(f"{i}. {item}" for i in range(1, 6))
+            plan = plan_ideas("A seat costs 3. Seats sold out.\n1.\nEnd.", answer)
+            self.assertEqual(len(plan), 2)
+            data = json.loads(plan[0].rsplit("\n", 1)[1])
+            self.assertEqual([c["text"].strip() for c in data["claims"]], answer.split("\r\n  "))
+            self.assertEqual("".join(c["text"] for c in data["claims"]), answer)
+            self.assertEqual(
+                [s["text"] for s in data["sources"]],
+                ["A seat costs 3. ", "Seats sold out.\n", "1.\n", "End."],
+            )
+
     def test_partial_overlap_and_status_disagreement_do_not_pass(self):
         judge = Mock(side_effect=["1 A 1,2\n2 B 1", "1 R 1\n2 R 1"])
         data = trace_ideas("One. Two.", ["One.", "Two."], judge)

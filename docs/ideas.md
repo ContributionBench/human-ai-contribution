@@ -1,6 +1,6 @@
 # Trace an answer's claims to the prompt
 
-[Open Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html) · [Browser guide](idea-lab.md) · [Download for offline use](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.1/ContributionBench-Ideas.html)
+[Open Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html) · [Browser guide](idea-lab.md) · [Download for offline use](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Ideas.html)
 
 ## Try your own answer
 

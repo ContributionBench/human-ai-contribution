@@ -2,11 +2,12 @@
 
 **Yes, within the original templates.** A lookup table that never sees the decisive fact ranks all 32 test pairs correctly using the family, a normalized sentence and the seal number modulo four. This post-hoc check identifies a shortcut in the [v0.4.0 generator](design.py). It cannot tell us whether a model used it.
 
-Run both checks from a checkout with Python 3.10 or newer. They use the frozen cases and saved replies without any new model calls.
+Run the checks from a checkout with Python 3.10 or newer. They use the frozen cases and saved replies without any new model calls.
 
 ```sh
 python -B -S -m examples.ideas.shortcuts
 python -B -S -m unittest discover -s tests -p test_shortcuts.py
+python -B -S -m unittest discover -s tests -p test_recorded_shortcuts.py
 ```
 
 ## Predict the answer with the decisive fact hidden
@@ -24,6 +25,10 @@ For each wording, fit on cases 01 to 08 of each family. Score cases 09 to 12 of 
 This lookup uses template knowledge and 64 labeled training examples. The rule and split were chosen after inspecting the generator. The two wordings reuse the same 32 test cases. The table predicts which claim follows from the original complete record, where each candidate pair appears with only one truth assignment. It cannot pass the five-arm decision test using these features alone. Reversing the decisive fact changes the correct choice while leaving all the lookup features unchanged.
 
 The [regression test](../../tests/test_shortcuts.py) checks that appending the opposite truth assignment for every test pair reduces all three lookups to exactly half credit. In a new evaluation, supply the corresponding reversed fact to the model, hold the background and candidates fixed, and score both directions. Assign unrelated details independently of the key. Keep both directions and their paraphrases together when splitting data. A new template family provides a stronger test of transfer.
+
+## Identify an untraced claim without the source
+
+In all 96 original claim triples, exactly one claim contains the word "folder", "seal" or "filing" regardless of case. That claim is always the untraced one. This [post-hoc test](../../tests/test_recorded_shortcuts.py) uses only the displayed claim texts. It leaves support versus contradiction undecided and gives no evidence that a model used the shortcut.
 
 ## Compare one reviewer with two
 

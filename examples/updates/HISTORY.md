@@ -23,6 +23,10 @@ Luna's two independently generated drafts differed in 9 of 24 matched scripts. T
 
 The shared draft is fixed within a comparison. Subsequent answers are fresh generations. A change can reflect sampling noise. The assistant can read the complete permitted history and may use the correction directly during the gate lookup. This experiment tests the combined response to a correction under a scripted policy. It cannot isolate how much effect passed through the revised booking or attribute authorship.
 
+## A shortcut in the booking scripts
+
+A [post-hoc test](../../tests/test_recorded_shortcuts.py) recovers the correct hall and gate on all 96 branches of the 48 scripts, including the omitted branches. Choose A when the latest group count is divisible by three and B otherwise. For an initially blue card, map A to R and B to S. For green, swap the gates. This skips the capacity calculation and the stated gate mapping. The pattern limits what a perfect score establishes. We cannot infer whether any model used it.
+
 ## Replay
 
 Run `python -B -S -m examples.updates.history`. The [script](history.py) verifies the hash of every reconstructed request against [conversations.json](conversations.json). Each of 192 rows stores model, script ID and five ordered responses. Each response stores the prompt SHA-256, code, input tokens, output tokens and estimated USD. All 960 replies were valid single letters. The initial script supplies the interactive example for every model, regardless of success.

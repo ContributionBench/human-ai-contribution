@@ -3,6 +3,7 @@
 import json
 import random
 from collections import Counter
+from math import ceil
 from pathlib import Path
 from statistics import fmean
 
@@ -145,12 +146,14 @@ def average(rows):
 def paired_ci(diffs):
     # Same resampled indices across evaluators and both methods.
     rng = random.Random(40096)
+    draws = 5000
     strata = [diffs[i : i + 12] for i in range(0, len(diffs), 12)]
     dist = sorted(
         sum(sum(rng.choices(row, k=12)) for row in strata) / len(diffs)
-        for _ in range(5000)
+        for _ in range(draws)
     )
-    return [round(dist[i], 8) for i in (124, 4749)]
+    # Central 95% interval, using the nearest-rank empirical percentiles.
+    return [round(dist[ceil(p * draws) - 1], 8) for p in (0.025, 0.975)]
 
 
 def local(observations):

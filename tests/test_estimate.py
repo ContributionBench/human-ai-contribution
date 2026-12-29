@@ -204,6 +204,9 @@ class EstimateTests(unittest.TestCase):
 
     def test_python_and_browser_passage_parity(self):
         outputs = [
+            "1. School opens.\r\n   2. Tuition is waived.\n3. 今天不上课。\n4. 第四点。",
+            "1.\nNext.\n 12. A room for 3. Open at 2. Then leave.\n102. Done.",
+            "1.5 percent.\u2028\u30002.\u00a0中文。\u00853. Text.",
             "The U.S. President spoke. Markets closed early.",
             "Use this, e.g. this example. Use one line, i.e. keep it short.",
             "Dr. Lee met Prof. J. K. Bell at 4 p.m. sharp. They left at 5 p.m. It rained.",

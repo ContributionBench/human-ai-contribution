@@ -60,6 +60,7 @@ def trace_uptake(
 
     All four categories retain their weight. Sensitivity bounds vary only how
     uncertain items resolve. This describes the checklist and supplied draft.
+    supported_share is None if no idea received two valid review rows.
     Both input texts are included in the requests and returned report.
     """
     weights, texts = _prepare(ideas)
@@ -85,12 +86,19 @@ def trace_uptake(
     total = sum(mass.values())
     shares = {status: float(value / total) for status, value in mass.items()}
     upper = float((mass["kept"] + mass["uncertain"]) / total)
+    # A disagreement or abstention still supplies two well-formed votes.
+    invalid = sum(row["reason"] == "invalid_review" for row in rows)
+    valid = len(rows) - invalid
+    status = "complete" if not invalid else "partial" if valid else "no_valid_pairs"
     return {
         "passages": audit["sources"],
         "ideas": rows,
+        "review_status": status,
+        "valid_pairs": valid,
+        "invalid_pairs": invalid,
         "counts": {label: audit["counts"][key] for key, label in _STATUS.items()},
         "weighted_shares": shares,
-        "supported_share": shares["kept"],
+        "supported_share": shares["kept"] if valid else None,
         "sensitivity": [shares["kept"], upper],
         "requests": audit["requests"],
     }

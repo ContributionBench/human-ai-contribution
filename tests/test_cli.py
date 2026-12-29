@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, mock
@@ -79,6 +80,8 @@ class CliTests(TestCase):
     def test_plan_to_jsonl(self):
         f = self.work / "export.jsonl"
         self.run_cli("plan", self.case, "--prompts", f)
+        if os.name == "posix":
+            self.assertEqual(f.stat().st_mode & 0o077, 0)
         rows = [json.loads(l) for l in f.read_text().splitlines()]
         self.assertEqual(len(rows), 5)
         self.assertNotIn("QZ8472", rows[0]["prompt"])

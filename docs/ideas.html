@@ -40,6 +40,11 @@ header{background:white;border-bottom:1px solid var(--line)}
 .brand{font-size:20px;font-weight:720;letter-spacing:-.8px}
 .brand svg{width:34px;height:34px;stroke:none}
 .brand span{color:var(--green);border-left:1px solid var(--line);padding-left:13px;margin-left:3px;font-size:15px;letter-spacing:-.3px}
+.resources{display:flex;align-items:center;gap:20px;margin-left:auto;padding-right:20px;border-right:1px solid var(--line)}
+.resources a{display:inline-flex;align-items:center;gap:4px;min-height:36px;color:var(--green);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.resources a:hover,.resources a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.resources a span{position:relative;width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid}
+.resources a span::before{position:absolute;content:"";top:-1px;right:-1px;width:9px;border-top:1.5px solid;transform-origin:top right;transform:rotate(-45deg)}
 .small,.sub,footer{font-size:13px;color:var(--sub)}
 .label,.step,.tag{font:600 11px/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase}
 .label{color:var(--sub)}
@@ -219,6 +224,10 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
   .hero h1{font-size:34px}
   .hero p{max-width:480px}
 }
+@media(max-width:1060px){
+  .bar{flex-wrap:wrap;gap:4px;padding:10px 0 4px}
+  .resources{order:3;width:100%;border:0;padding:0;gap:24px}
+}
 @media(max-width:950px){
   .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .pad{padding:17px}
@@ -252,7 +261,8 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
   #claimList{max-height:220px}
 }
 @media(max-width:665px){
-  .bar{flex-wrap:wrap;padding:11px 0}
+  .bar{padding:11px 0 4px}
+  .resources{gap:8px;justify-content:space-between;border-top:1px solid var(--line)}
   .brand{font-size:18px}
   .brand svg{width:29px;height:29px}
   .brand span{font-size:14px;padding-left:9px;margin-left:0}
@@ -308,6 +318,11 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
       <svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#103138"/><path fill="#a4f2cc" d="M9 22h6v12H9zM19 10h6v24h-6z"/><path fill="#fbad72" d="M29 16h6v18h-6z"/></svg>
       ContributionBench <span>Idea Lab</span>
     </div>
+    <nav class="resources" aria-label="Online resources (open in new tabs)">
+      <a href="https://contributionbench.github.io/human-ai-contribution/calculator.html" target="_blank" rel="noopener noreferrer external" aria-label="Calculator (opens online in a new tab)">Calculator <span aria-hidden="true"></span></a>
+      <a href="https://github.com/ContributionBench/human-ai-contribution/blob/main/docs/idea-lab.md" target="_blank" rel="noopener noreferrer external" aria-label="Guide to Idea Lab (opens online in a new tab)">Guide <span aria-hidden="true"></span></a>
+      <a href="https://github.com/ContributionBench/human-ai-contribution" target="_blank" rel="noopener noreferrer external" aria-label="GitHub repository (opens online in a new tab)">GitHub <span aria-hidden="true"></span></a>
+    </nav>
     <div class="row">
       <button id="how" class="plain"><svg aria-hidden="true"><use href="#unknown"/></svg>How it works</button>
       <button id="import"><svg aria-hidden="true"><use href="#open"/></svg>Open report</button>
@@ -574,12 +589,20 @@ const CORRECTIONS = [{"id":"seats-01-placebo","kind":"placebo","events":[{"id":"
   const INITIALS = /^(?:[A-Z]\.)*[A-Z]$/u;
   const SENTENCE_START = /^(?:["'“‘「『]|(?:A|An|The|This|That|These|Those|I|It|He|She|We|They|You|But|And|Then|Next|However)\b(?!\.))/u;
 
-  function internalPeriod(output, match, end) {
+  function internalPeriod(output, match, end, legacy) {
     if (match[0] === ".") return true; // Decimals, domains and other unspaced text.
     if (/[\r\n\v\f\x85\u2028\u2029]/u.test(match[0])) return false;
     let start = match.index;
     while (start && /[\w.]/u.test(output[start - 1])) start--;
     const word = output.slice(start, match.index);
+    // Keep line-leading ordered list markers with their text, as in pair.py.
+    if (!legacy && /^[0-9]{1,9}$/u.test(word)) {
+      while (start && !NONBLANK.test(output[start - 1])) {
+        if (/[\r\n\v\f\x85\u2028\u2029]/u.test(output[start - 1])) return true;
+        start--;
+      }
+      if (!start) return true;
+    }
     const lower = word.toLowerCase();
     if (PREFIXES.has(lower)) return true;
     if (ABBREVIATIONS.has(lower)) return /[a-z0-9]/u.test(output[end]);
@@ -587,12 +610,12 @@ const CORRECTIONS = [{"id":"seats-01-placebo","kind":"placebo","events":[{"id":"
     return NUMBER_PREFIXES.has(lower) && /[0-9]/u.test(output[end]);
   }
 
-  function split(output) {
+  function split(output, legacy = false) {
     const boundary = /([.!?。！？…]+["')\]}\u2019\u201d」』】》）]*|[\r\n\v\f\x85\u2028\u2029])[\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*/gu;
     const cuts = [0];
     for (const match of output.matchAll(boundary)) {
       const end = match.index + match[0].length;
-      if (match[1] === "." && end < output.length && internalPeriod(output, match, end)) continue;
+      if (match[1] === "." && end < output.length && internalPeriod(output, match, end, legacy)) continue;
       if (NONBLANK.test(output.slice(cuts[cuts.length - 1], end))) cuts.push(end);
     }
     if (cuts[cuts.length - 1] < output.length) cuts.push(output.length);
@@ -709,6 +732,12 @@ const CORRECTIONS = [{"id":"seats-01-placebo","kind":"placebo","events":[{"id":"
     const claims = ideas.map((text, i) => ({id:i+1, text}));
     return assemble(sources, claims);
   };
+  globalThis.checklistPairs = function (ideas) {
+    const invalid_pairs = ideas.filter(item => item.reason === "invalid_review").length;
+    const valid_pairs = ideas.length - invalid_pairs;
+    const review_status = !invalid_pairs ? "complete" : valid_pairs ? "partial" : "no_valid_pairs";
+    return {valid_pairs, invalid_pairs, review_status};
+  };
   globalThis.reviewChecklist = function (plan, first, second) {
     const report = reviewManual(plan, first, second);
     const names = {supported:"kept", contradicted:"reversed", untraced:"untraced", unresolved:"uncertain"};
@@ -721,8 +750,9 @@ const CORRECTIONS = [{"id":"seats-01-placebo","kind":"placebo","events":[{"id":"
       id:"idea"+c.id, text:c.text, weight:1, status:names[c.status],
       passages:c.sources, reason:c.reason, reviews:c.reviews
     }));
-    return {ideas, passages:report.sources, counts, weighted_shares, requests:2,
-      supported_share:weighted_shares.kept,
+    const pairs = checklistPairs(ideas);
+    return {ideas, passages:report.sources, counts, weighted_shares, requests:2, ...pairs,
+      supported_share:pairs.valid_pairs ? weighted_shares.kept : null,
       sensitivity:[weighted_shares.kept, (counts.kept + counts.uncertain) / ideas.length]};
   };
 })();
@@ -989,7 +1019,8 @@ function checkMetadata(data, uptake) {
   const content = uptake ? ["passages", "ideas", "weighted_shares", "supported_share", "sensitivity"] :
     ["sources", "claims"];
   const names = ["model", "reviewer_model", "reviewer_provider"];
-  fields(data, [...content, "requests", "counts"], [...names, "usage"]);
+  const pairs = uptake ? ["review_status", "valid_pairs", "invalid_pairs"] : [];
+  fields(data, [...content, "requests", "counts"], [...names, "usage", ...pairs]);
   const rows = uptake ? data.ideas : data.claims;
   check(Array.isArray(rows) && rows.length > 0 && rows.length <= 64);
   // Both reviewers receive each batch, including a possibly shorter last batch.
@@ -1036,12 +1067,12 @@ function checkReport(report) {
     });
     check(length <= 20000);
   }
-  const passages = reviewPassages(report.sources.map(row => row.text).join(""));
-  check(passages.length === report.sources.length);
-  report.sources.forEach((row, i) => {
-    fields(row, ["id", "text"]);
-    check(row.text === passages[i]);
-  });
+  report.sources.forEach(row => fields(row, ["id", "text"]));
+  const source = report.sources.map(row => row.text).join("");
+  // Keep legacy citation IDs intact. Reject any noncanonical or mixed split.
+  const matches = parts => parts.length === report.sources.length &&
+    report.sources.every((row, i) => row.text === parts[i]);
+  check(matches(reviewPassages(source)) || matches(reviewPassages(source, true)));
   const review = vote => {
     check(typeof vote.status === "string" && Object.hasOwn(statuses, vote.status));
     const refs = vote.sources;
@@ -1110,7 +1141,13 @@ function normalizeReport(data) {
     shares[key] = mass(claims.filter(c => c.status === key)) / total;
     check(near(data.weighted_shares[uptakeLabels[key]], shares[key]));
   }
-  check(near(data.supported_share, shares.supported));
+  // Earlier reports used zero for an unavailable share and omitted pair counts.
+  const pairs = checklistPairs(claims);
+  const keys = Object.keys(pairs);
+  const legacy = keys.every(key => !Object.hasOwn(data, key));
+  if (!legacy) check(keys.every(key => data[key] === pairs[key]));
+  if (!legacy && !pairs.valid_pairs) check(data.supported_share === null);
+  else check(near(data.supported_share, shares.supported));
   check(Array.isArray(data.sensitivity) && data.sensitivity.length === 2);
   check(near(data.sensitivity[0], shares.supported));
   check(near(data.sensitivity[1], shares.supported + shares.unresolved));
@@ -1161,7 +1198,9 @@ function openReport(data, file = null) {
   const unit = report.uptake ? "idea" : "claim";
   set("reportHeading", report.uptake ? "Which requested ideas appear in the draft?" : "Trace each claim");
   set("sourceHeading", report.uptake ? "Draft passages" : "Prompt");
+  const pairs = report.uptake ? checklistPairs(report.claims) : null;
   set("reportSummary", count(report.claims.length, unit) + " · " +
+    (pairs ? pairs.valid_pairs + "/" + report.claims.length + " valid review pairs · " : "") +
     count(report.sources.length, report.uptake ? "draft passage" : "source") + " · Select a row to inspect both reviews.");
   const invalid = report.claims.filter(c => c.reason === "invalid_review").length;
   $("reportWarning").hidden = !invalid;

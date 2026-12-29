@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import random
 import shutil
 import unittest
 from pathlib import Path
@@ -13,6 +14,21 @@ from examples.ideas.design import FAMILIES, MODELS, cases
 
 
 class IdeaExamples(unittest.TestCase):
+    def test_paired_interval_tail_counts(self):
+        # One synthetic family with no ties at either endpoint. Draw indices
+        # independently of choices() and count the mass through each endpoint.
+        diffs = [(i / 12) ** 5 for i in range(12)]
+        rng = random.Random(40096)
+        draws = [
+            round(sum(diffs[int(12 * rng.random())] for _ in range(12)) / 12, 8)
+            for _ in range(5000)
+        ]
+        lower, upper = replay.paired_ci(diffs)
+        self.assertIn(lower, draws)
+        self.assertIn(upper, draws)
+        self.assertEqual(sum(x <= lower for x in draws), 125)
+        self.assertEqual(sum(x <= upper for x in draws), 4875)
+
     def test_all_records(self):
         base = replay.ROOT
         for row in (base / "SHA256SUMS").read_text(encoding="utf8").splitlines():

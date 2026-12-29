@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .blocks import PromptBlocks, decompose
 from .cases import parse_json
+from .optimize_files import PARTIAL_SCHEMA, reserve_outputs
 from .project import fingerprint, run_project, templates_for, trace_text
 from .providers import ALL_MODELS, PROVIDERS, client_for, validate_settings
 from .suite import plan_masks, validate_cases
@@ -97,7 +98,10 @@ def add_commands(actions):
         "--markdown", type=Path, help="Markdown summary with IDs and numbers."
     )
     p.add_argument(
-        "--trace", type=Path, help="Save numeric observations for offline replay."
+        "--trace",
+        type=Path,
+        help="Save numeric scores for replay. Interrupted live runs keep completed rows in FILE.partial.jsonl.",
+        metavar="FILE",
     )
     p.add_argument(
         "--write-prompt",
@@ -244,19 +248,18 @@ def _estimate(client, templates, cases, repeats):
 
 
 def _run_optimization(args):
-    from .cli import _new_paths, _records, _write
+    from .cli import _new_paths, _records
     from .suite_report import markdown
 
     stdout = args.json == Path("-")
-    _new_paths(
-        [
-            None if stdout else args.json,
-            args.html,
-            args.markdown,
-            args.trace,
-            args.write_prompt,
-        ]
-    )
+    destinations = [
+        None if stdout else args.json,
+        args.html,
+        args.markdown,
+        args.trace,
+        args.write_prompt,
+    ]
+    _new_paths(destinations)
     blocks = _template(args.prompt)
     cases = _records(args.tests)
     validate_cases(cases)
@@ -277,7 +280,12 @@ def _run_optimization(args):
             raise ValueError(
                 "API options cannot be combined with offline observations."
             )
-        data = parse_json(args.observations.read_text(encoding="utf-8-sig"))
+        raw = args.observations.read_text(encoding="utf-8-sig")
+        # A recovery journal is JSON Lines. Recognize its header before
+        # the single-object parser would give an opaque extra-data error.
+        if raw.startswith('{"schema":"' + PARTIAL_SCHEMA + '"'):
+            raise ValueError("An incomplete diagnostic journal cannot be replayed.")
+        data = parse_json(raw)
         replay = _replay(data, blocks, cases)
         for key in ("repeats", "max_masks"):
             if getattr(args, key) is not None and getattr(args, key) != data[key]:
@@ -349,9 +357,7 @@ def _run_optimization(args):
                 "Claude requests use global inference routing. Check your regional requirements.",
                 file=sys.stderr,
             )
-        if stdout and not args.execute:
-            sys.stdout.write(_dump(preview))
-        else:
+        if args.execute or not stdout:
             print(
                 f"{client.provider} / {model} / {len(templates)} variants / {ndev} development + {nverify} verification cases\n"
                 f"Locked: {', '.join(blocks.locked)}\nOptional: {', '.join(blocks.fields)}\n"
@@ -361,8 +367,15 @@ def _run_optimization(args):
             )
         client.preflight(bound)
         if not args.execute:
-            if args.json and not stdout:
-                _write(args.json, _dump(preview))
+            # Test every planned destination, including the recovery journal.
+            # Only an explicitly requested preview JSON file survives.
+            with reserve_outputs(destinations, trace=args.trace) as files:
+                if args.json and not stdout:
+                    files.write(args.json, _dump(preview))
+            if stdout:
+                sys.stdout.write(_dump(preview))
+            elif args.json:
+                print(f"Wrote {args.json}", file=sys.stderr)
             print(
                 f"Preview only. Review the blocks and add --execute to submit to {client.provider}.",
                 file=sys.stderr,
@@ -390,54 +403,61 @@ def _run_optimization(args):
             flush=True,
         )
 
-    try:
-        result, trace = run_project(
-            blocks,
-            cases,
-            templates,
-            predict=predict,
-            replay=replay,
-            model=model,
-            repeats=repeats,
-            max_masks=max_masks,
-            max_drop=max_drop,
-            min_score=min_score,
-            workers=args.workers,
-            on_freeze=freeze,
-            record=bool(args.trace),
-            settings=settings,
-        )
-    finally:
-        if client:
-            print(
-                "API usage",
-                json.dumps(client.stats(), allow_nan=False),
-                file=sys.stderr,
+    journal = args.trace if client else None
+    with reserve_outputs(destinations, trace=journal) as files:
+        if journal:
+            files.start(fingerprint(blocks, cases), model, repeats, max_masks)
+        try:
+            result, trace = run_project(
+                blocks,
+                cases,
+                templates,
+                predict=predict,
+                replay=replay,
+                model=model,
+                repeats=repeats,
+                max_masks=max_masks,
+                max_drop=max_drop,
+                min_score=min_score,
+                workers=args.workers,
+                on_freeze=freeze,
+                on_row=files.record if journal else None,
+                record=bool(args.trace),
+                settings=settings,
             )
-    if client:
-        result["usage"] = client.stats()
-    if args.trace:
-        _write(args.trace, trace_text(trace, args.trace))
-    if args.html:
-        from .suite_report import render_suite
+        finally:
+            if client:
+                print(
+                    "API usage",
+                    json.dumps(client.stats(), allow_nan=False),
+                    file=sys.stderr,
+                )
+        if client:
+            result["usage"] = client.stats()
+        if args.trace:
+            files.write(args.trace, trace_text(trace, args.trace))
+        if args.html:
+            from .suite_report import render_suite
 
-        _write(args.html, render_suite(result))
-    summary = markdown(result)
-    if args.markdown:
-        _write(args.markdown, summary)
-    if args.write_prompt:
-        if (
-            result["status"] == "verified"
-            and result["selected_cost"] < result["full_cost"]
-        ):
-            _write(args.write_prompt, templates[result["mask"]])
-        else:
-            print("No verified reduction. No prompt written.", file=sys.stderr)
+            files.write(args.html, render_suite(result))
+        summary = markdown(result)
+        if args.markdown:
+            files.write(args.markdown, summary)
+        if args.write_prompt:
+            if (
+                result["status"] == "verified"
+                and result["selected_cost"] < result["full_cost"]
+            ):
+                files.write(args.write_prompt, templates[result["mask"]])
+            else:
+                print("No verified reduction. No prompt written.", file=sys.stderr)
+        if args.json and not stdout:
+            files.write(args.json, _dump(result))
+    for path in files.written:
+        print(f"Wrote {path}", file=sys.stderr)
     if stdout:
         sys.stdout.write(_dump(result))
     else:
-        if args.json:
-            _write(args.json, _dump(result))
         # The UTF-8 Markdown file keeps its typography on a legacy console.
         try:
             print(summary)
@@ -450,7 +470,7 @@ def _run_optimization(args):
 
 
 def run(args):
-    from .cli import _new_paths, _write
+    from .cli import _new_paths, _open_lab, _write
 
     if args.action == "split":
         _new_paths([args.json])
@@ -467,12 +487,6 @@ def run(args):
             init_project(args.init)
             print(f"Created {args.init}. See README.md inside for the replay command.")
         else:
-            page = args.html or Path("contributionbench-lab.html")
-            _new_paths([page])
-            _write(page, lab_html())
-            if not args.html:
-                import webbrowser
-
-                webbrowser.open(page.resolve().as_uri())
+            _open_lab(args.html, lab_html(), "Prompt Lab", "lab")
         return 0
     return _run_optimization(args)

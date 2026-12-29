@@ -18,6 +18,8 @@ To preview a [second provider](ideas.md#use-two-providers), replace `--reviewer-
 
 Keep the JSON private. It includes the draft, the full checklist, the weights and the individual votes. [Open the report in Idea Lab](idea-lab.md) to inspect the evidence.
 
+After installing, run `contributionbench idea-lab` as often as needed. Each launch opens a fresh temporary HTML file and prints its location. The file contains the offline lab and examples. It stays on disk so the browser can load it after the command exits. To save a permanent copy without opening a browser, use `contributionbench idea-lab --html ideas.html` with a new filename.
+
 For examples of reversed or omitted ideas see the [144-story check](../examples/ideas/WRITING.md).
 
 ## What the share measures
@@ -51,6 +53,9 @@ for idea in report["ideas"]:
     print(idea["id"], idea["status"], evidence)
 assert report["supported_share"] == 0.4
 assert report["sensitivity"] == [0.4, 0.7]
+assert report["review_status"] == "complete"
+assert report["valid_pairs"] == 4
+assert report["invalid_pairs"] == 0
 ```
 
 | Requested idea | Weight | Result | What the reviewers saw |
@@ -78,6 +83,20 @@ Pass a stateless text function as `predict` and optionally a second as `reviewer
 Use `plan_uptake(ideas, draft, batch_size=8)` to see the exact requests before execution. The order alternates between first reviewer and second reviewer for each batch of up to eight ideas by default. With 17 ideas this costs six requests. Each contains the entire draft and the current batch of idea texts. Checklist IDs and weights stay local. The draft is split into numbered passages using the [calculator's boundaries](calculator.md#passage-contributions-and-h_tr).
 
 The report preserves exact passages, including whitespace. Each idea has a final status, agreed passage IDs, a reason and the two parsed reviews. The reviews use the original claim-tracing labels and `sources` IDs. Disagreements about either the status or the source set, abstentions and malformed reviews all result in `uncertain`. The report includes simple `counts` and `weighted_shares` for each status. Only kept and reversed ideas carry agreed links.
+
+### Check review completeness before interpreting coverage
+
+Each idea needs one valid row from **each** reviewer. The fields `valid_pairs` and `invalid_pairs` count ideas, regardless of priority or batch size. A disagreement or abstention can still form a valid pair. A missing or malformed vote gives the idea the reason `invalid_review`. Two reviewers who reply about different ideas can leave the checklist with no complete pairs.
+
+| `review_status` | Meaning | CLI exit |
+| --- | --- | --- |
+| `complete` | All ideas received two valid votes. | 0 |
+| `partial` | Some pairs are missing or invalid. Inspect the uncertain items. All weights remain in the denominator. | 0 |
+| `no_valid_pairs` | Coverage is unavailable. Review the diagnostic JSON before trying again. | 1 |
+
+With no valid pairs, `supported_share` is JSON `null` (Python `None`). All weight is uncertain and `sensitivity` spans `[0, 1]`. A numeric zero means at least one pair was valid and no idea received agreed support. Check the upper bound for unresolved items. Idea Lab recognizes older reports without the pair fields and reconstructs completeness from their votes.
+
+Malformed review text can arrive in an otherwise successful, billable response. The CLI retains the requested report and counts these cases separately from provider failures in `usage.failed`. A transport or provider error stops the run with exit code 2 and leaves no partial report. Check the usage and unresolved reserve on stderr before repeating a paid request. A successful preview exits 0 without scoring.
 
 Store planned requests and reports as carefully as the draft itself. A remote callback sends the text to its provider. Embedded instructions can influence reviewers. Use fresh text-only sessions without secrets or tools.
 

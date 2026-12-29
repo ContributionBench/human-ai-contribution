@@ -109,6 +109,12 @@
     const claims = ideas.map((text, i) => ({id:i+1, text}));
     return assemble(sources, claims);
   };
+  globalThis.checklistPairs = function (ideas) {
+    const invalid_pairs = ideas.filter(item => item.reason === "invalid_review").length;
+    const valid_pairs = ideas.length - invalid_pairs;
+    const review_status = !invalid_pairs ? "complete" : valid_pairs ? "partial" : "no_valid_pairs";
+    return {valid_pairs, invalid_pairs, review_status};
+  };
   globalThis.reviewChecklist = function (plan, first, second) {
     const report = reviewManual(plan, first, second);
     const names = {supported:"kept", contradicted:"reversed", untraced:"untraced", unresolved:"uncertain"};
@@ -121,8 +127,9 @@
       id:"idea"+c.id, text:c.text, weight:1, status:names[c.status],
       passages:c.sources, reason:c.reason, reviews:c.reviews
     }));
-    return {ideas, passages:report.sources, counts, weighted_shares, requests:2,
-      supported_share:weighted_shares.kept,
+    const pairs = checklistPairs(ideas);
+    return {ideas, passages:report.sources, counts, weighted_shares, requests:2, ...pairs,
+      supported_share:pairs.valid_pairs ? weighted_shares.kept : null,
       sensitivity:[weighted_shares.kept, (counts.kept + counts.uncertain) / ideas.length]};
   };
 })();

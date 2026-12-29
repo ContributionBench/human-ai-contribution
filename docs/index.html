@@ -144,6 +144,12 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 #config .item+.item{margin-top:7px}
 #config .item label{display:flex;gap:7px;align-items:center}
 #config .item p{white-space:pre-wrap;font-size:13px;padding-top:4px}
+#config .inside{grid-template-columns:minmax(0,1fr)}
+#config textarea{resize:vertical}
+#config textarea[aria-invalid=true],#answerRows [data-kind=incomplete] textarea[aria-invalid=true]{border-color:var(--coral);background:#fffaf7}
+#config .fieldError,#config .bad{color:var(--coral)}
+#config .fieldError{display:block;font-size:13px;margin-top:4px}
+#config .fieldError:empty{display:none}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#122d32;color:white;border-radius:12px;padding:11px 18px;box-shadow:var(--shadow);z-index:5;text-align:center;pointer-events:none;max-width:92%}
 #toast:empty{display:none}
 @media(max-width:1060px){main,.nav,footer{width:calc(100% - 40px)}.grid{grid-template-columns:1fr 1.15fr;gap:14px}#tilelist{gap:4px}.statgrid{gap:10px}#snapshot,#inspect{padding:16px}.block{font-size:13px}#blocks{padding:7px 16px}.titlebar{padding:12px 14px}.nav .plain span{display:none}th,td{padding:11px}}
@@ -163,6 +169,10 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 .matchStats{background:#10373b;color:white;padding:16px 18px;border-radius:12px}
 #comparison .matchStats p{font-size:13px;color:#d0ebe6;margin-top:5px}
 #comparison .matchStats .attention{color:#ffcbab}
+#coverage{margin-top:10px;padding:10px 12px;background:#fff0ca;color:#623c00;border-radius:8px;font-size:13px}
+#coverage span{flex:1 1 260px}
+#coverage button{color:#623c00;border-color:#c8a15a}
+#coverage button[aria-pressed=true]{background:#623c00;color:white}
 #matchCount{font-size:13px;color:#d0ebe6}
 #matchScore{font-size:19px;letter-spacing:-.3px}
 #outcomes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0 0}
@@ -180,6 +190,7 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 .caseResult{font-size:12px;border-radius:5px;padding:3px 7px;background:var(--soft);color:var(--sub);font-weight:600}
 [data-kind=win] .caseResult,[data-kind=both] .caseResult{background:#dcf5e9;color:var(--green)}
 [data-kind=loss] .caseResult,[data-kind=miss] .caseResult{background:var(--peach);color:var(--coral)}
+[data-kind=incomplete] .caseResult{background:#fff0ca;color:#623c00}
 .answerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .answerGrid label{font-size:13px;color:var(--sub);font-weight:550}
 .answerGrid textarea{resize:vertical;font-weight:400;color:var(--ink);min-height:50px;line-height:1.4;padding:8px}
@@ -219,7 +230,7 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 <symbol id="repo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></symbol>
 </svg>
 <header><div class="nav">
-<div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ContributionBench<span class="release">v0.4.1</span></div>
+<div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ContributionBench<span class="release">v0.4.2</span></div>
 <div class="controls">
 <a class="button" href="https://contributionbench.github.io/human-ai-contribution/ideas.html">Idea Lab</a>
 <button class="plain help">How it works</button>
@@ -271,7 +282,7 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 </main>
 <footer class="spread">
 <div class="controls"><button class="plain help">How it works</button><a href="https://github.com/ContributionBench/human-ai-contribution/blob/main/docs/lab.md">Data &amp; methods</a><a href="https://contributionbench.github.io/human-ai-contribution/calculator.html">Influence calculator</a></div>
-<div class="controls"><a href="https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.1/ContributionBench-Lab.html">Download offline lab</a><a href="https://github.com/ContributionBench/human-ai-contribution">GitHub</a></div>
+<div class="controls"><a href="https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Lab.html">Download offline lab</a><a href="https://github.com/ContributionBench/human-ai-contribution">GitHub</a></div>
 </footer>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="titlebar"><h2 id="guideTitle">How this replay works</h2><button class="close">Close</button></div>
 <div class="inside">
@@ -286,15 +297,15 @@ textarea,input[type=text]{display:block;width:100%;font-family:var(--mono);font-
 <div class="titlebar"><h2 id="configTitle">Build a test for your prompt</h2><button class="close">Close</button></div>
 <div class="inside">
 <p>Prepare a local project for the Python CLI. The browser keeps your text on this page. It makes no model calls. This starter supports plain paragraphs and one exact answer per input.</p>
-<label><strong>1. Paste your reusable instructions</strong><textarea id="source" rows="5" maxlength="24000" autocomplete="off" spellcheck="false" placeholder="Separate removable sections with a blank line."></textarea></label>
+<label><strong>1. Paste your reusable instructions</strong> <small>Up to 24,000 characters</small><textarea id="source" rows="5" data-limit="24000" autocomplete="off" spellcheck="false" aria-describedby="blockHint" placeholder="Separate removable sections with a blank line."></textarea></label>
 <div class="spread"><button id="seed">Load sample</button><button class="plain" id="clear">Clear all</button></div>
 <div><h3>2. Lock required paragraphs</h3><p id="blockHint"></p><div id="preview"></div></div>
-<div><h3>3. Add two different test cases</h3><p>The CLI appends each input on a new line. Keep the answer out of the input. Add more cases to the downloaded file before relying on results.</p></div>
-<label>Development input<input id="d" type="text" autocomplete="off" maxlength="4000"></label>
-<label>Expected answer<input id="da" type="text" autocomplete="off" maxlength="1000"></label>
-<label>Held-out input<input id="v" type="text" autocomplete="off" maxlength="4000"></label>
-<label>Expected held-out answer<input id="va" type="text" autocomplete="off" maxlength="1000"></label>
-<div class="flex"><button id="manifest" class="btn">Save blocks.json</button><button id="cases">Save cases.jsonl</button></div>
+<div><h3>3. Add two different test cases</h3><p>The CLI appends each input on a new line. Inputs can span several lines, up to 4,000 characters each. Keep each expected answer on one line, up to 1,000 characters. Keep the answer out of the input.</p></div>
+<div><label for="d">Development input</label><textarea id="d" rows="2" autocomplete="off" data-limit="4000" aria-describedby="dError"></textarea><span class="fieldError" id="dError"></span></div>
+<div><label for="da">Expected answer</label><textarea id="da" rows="1" autocomplete="off" data-limit="1000" aria-describedby="daError"></textarea><span class="fieldError" id="daError"></span></div>
+<div><label for="v">Held-out input</label><textarea id="v" rows="2" autocomplete="off" data-limit="4000" aria-describedby="vError"></textarea><span class="fieldError" id="vError"></span></div>
+<div><label for="va">Expected held-out answer</label><textarea id="va" rows="1" autocomplete="off" data-limit="1000" aria-describedby="vaError"></textarea><span class="fieldError" id="vaError"></span></div>
+<div class="flex"><button id="manifest" class="btn" disabled>Save blocks.json</button><button id="cases" disabled>Save cases.jsonl</button></div>
 <p id="warning" role="status"></p>
 <div><h3>4. Preview the cost locally</h3><p>After <a href="https://github.com/ContributionBench/human-ai-contribution#install-the-python-toolkit" target="_blank" rel="noopener">installing ContributionBench</a>, run this in the folder with both files.</p></div>
 <pre>contributionbench optimize blocks.json --tests cases.jsonl --model gpt-6.3-astra --budget 5 --html report.html</pre>
@@ -316,6 +327,7 @@ WEST,SOUTH,WEST</pre>
 <p id="importNote" role="alert"></p>
 <div class="matchStats">
 <div class="spread" aria-live="polite"><strong id="matchScore"></strong><span id="matchCount"></span></div>
+<div class="spread" id="coverage" hidden><span role="status" id="coverageNote"></span><button id="showIncomplete" data-kind="incomplete" aria-pressed="false">Review incomplete cases</button></div>
 <p id="matchNote"></p>
 <div id="outcomes" role="group" aria-label="Filter cases by outcome">
 <button data-kind="loss" aria-pressed="false">New errors <strong>0</strong></button>
@@ -478,30 +490,65 @@ $('export').onclick=()=>{
   notify('Exported '+(lines.length-1).toLocaleString('en-US')+' recorded responses.');
 };
 let blocks=[];
-const answerCases=()=>['d','v'].map(id=>({id:id+'1',split:id==='d'?'dev':'verify',input:$(id).value,expected:{answer:$(id+'a').value.trim()}}));
+// Match Python str.strip(), including control separators and excluding U+FEFF.
+const trimmed=text=>text.replace(/^[\p{White_Space}\x1c-\x1f]+|[\p{White_Space}\x1c-\x1f]+$/gu,'');
+const answerCases=()=>['d','v'].map(id=>({id:id+'1',split:id==='d'?'dev':'verify',input:$(id).value,expected:{answer:trimmed($(id+'a').value)}}));
+function fieldIssue(id){
+  const field=$(id),text=field.value,limit=Number(field.dataset.limit);
+  // Count Unicode code points, without allocating an array for a huge paste.
+  if(text.length>2*limit||text.length>limit&&Array.from(text).length>limit)
+    return 'Shorten this field to '+limit.toLocaleString('en-US')+' characters or fewer. Your text is still here.';
+  if(/[\0\uD800-\uDFFF]/u.test(text))return 'Remove NUL characters or invalid Unicode.';
+  if(id.endsWith('a')&&/[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/.test(text))
+    return 'Enter one line per expected answer. Remove all line breaks.';
+  return '';
+}
 function validate(){
-  const [d,v]=answerCases(),optional=blocks.filter(b=>!b.locked).length;
-  const invalidAnswer=[d,v].some(c=>/[\0\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/.test(c.expected.answer));
-  const issue=invalidAnswer?'Enter one line per expected answer.':d.input.includes('\0')||v.input.includes('\0')?'Remove NUL characters from the inputs.':!optional?'Unlock at least one removable paragraph.':optional>16?'Keep at most 16 paragraphs optional for this starter.':!d.input.trim()||!v.input.trim()||!d.expected.answer||!v.expected.answer?'Fill both inputs and answers to export.':d.input.trim()===v.input.trim()?'Use different inputs for development and verification.':'';
+  let issue=fieldIssue('source');
+  for(const id of ['d','da','v','va']){
+    const message=fieldIssue(id);
+    $(id+'Error').textContent=message;
+    $(id).setAttribute('aria-invalid',!!message);
+    if(message&&!issue)issue=$(id).labels[0].textContent+'. '+message;
+  }
+  if(!issue){
+    const [d,v]=answerCases(),optional=blocks.filter(b=>!b.locked).length;
+    if(!blocks.length)issue=$('blockHint').textContent;
+    else if(blocks.map(b=>b.text).join('')!==$('source').value)issue='Edit the prompt to refresh the paragraph locks.';
+    else if(!optional)issue='Unlock at least one removable paragraph.';
+    else if(optional>16)issue='Keep at most 16 paragraphs optional for this starter.';
+    else if(!trimmed(d.input)||!trimmed(v.input)||!d.expected.answer||!v.expected.answer)issue='Fill both inputs and answers to export.';
+    else if(trimmed(d.input)===trimmed(v.input))issue='Use different inputs for development and verification.';
+  }
   $('warning').textContent=issue||'Ready. Save both files in the same folder. They contain your text.';
+  $('warning').classList.toggle('bad',!!issue);
   $('manifest').disabled=$('cases').disabled=!!issue;
+  return !issue;
 }
 function preview(){
   const raw=$('source').value;
   $('preview').replaceChildren();blocks=[];
+  const issue=fieldIssue('source');
+  $('source').setAttribute('aria-invalid',!!issue);
+  $('blockHint').classList.toggle('bad',!!issue);
+  if(issue){$('blockHint').textContent=issue;validate();return}
   const fence=/^[ \t]*(?:\x60{3}|~{3}|#{1,6}\s)/m.test(raw);
   const starts=[];
   for(const m of raw.matchAll(/\n(?:[ \t]*\n)+(?=[ \t]*\S)/g)){
     if(starts.length||raw.slice(0,m.index).trim())starts.push(m.index);
     if(starts.length>=64)break;
   }
-  if(fence||!starts.length||starts.length>=64||raw.includes('\0')){
+  if(fence||!starts.length||starts.length>=64){
     $('blockHint').textContent=fence?'Use the CLI splitter for Markdown headings or code fences.':'Use 2 to 64 plain paragraphs separated by blank lines. The first stays locked.';validate();return;
   }
   const edges=[0,...starts,raw.length];
+  const parts=edges.slice(1).map((end,i)=>raw.slice(edges[i],end));
+  if(parts.some(text=>!trimmed(text))){
+    $('blockHint').textContent='Remove paragraphs containing only whitespace.';validate();return;
+  }
   $('blockHint').textContent='The first stays locked. Check each paragraph that must remain. Editing the prompt resets these locks.';
-  for(let i=0;i<edges.length-1;i++){
-    const text=raw.slice(edges[i],edges[i+1]),id='b'+pad(i+1);
+  for(const [i,text] of parts.entries()){
+    const id='b'+pad(i+1);
     const block={id,text,locked:!i||/\b(must|required|never|always|do not|output format)\b|必须|不得|务必|禁止|输出格式/i.test(text)};
     blocks.push(block);
     const item=document.createElement('div'),label=document.createElement('label'),box=document.createElement('input'),p=document.createElement('p');
@@ -522,8 +569,13 @@ $('seed').onclick=()=>{
   preview();
 };
 $('clear').onclick=()=>{for(const id of ['source','d','da','v','va'])$(id).value='';preview();$('source').focus()};
-$('manifest').onclick=()=>save('blocks.json',JSON.stringify({blocks},null,2)+'\n','application/json');
-$('cases').onclick=()=>save('cases.jsonl',answerCases().map(c=>JSON.stringify(c)).join('\n')+'\n','application/x-ndjson');
+$('manifest').onclick=()=>{if(validate())save('blocks.json',JSON.stringify({blocks},null,2)+'\n','application/json')};
+$('cases').onclick=()=>{
+  if(!validate())return;
+  // Keep a record on one line even for readers that split on Unicode separators.
+  const lines=answerCases().map(c=>JSON.stringify(c).replace(/[\x85\u2028\u2029]/g,ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0')));
+  save('cases.jsonl',lines.join('\n')+'\n','application/x-ndjson');
+};
 // This comparison uses only the visitor's replies. It never changes the recorded experiment.
 const maxCases=200,answerRows=$('answerRows'),comparison=$('comparison');
 const columns=['Expected','Full reply','Candidate reply'];
@@ -531,14 +583,16 @@ const matches={loss:'New error',win:'Fixed',miss:'Still wrong',both:'Both correc
 let filter='',scores=[],revision=0;
 const entries=()=>[...answerRows.children];
 const inputs=row=>[...row.querySelectorAll('textarea')];
-const values=row=>inputs(row).map(input=>input.value.trim());
+const filters=[...document.querySelectorAll('.matchStats button[data-kind]')];
 function updateAnswers(){
   const totals={loss:0,win:0,miss:0,both:0,incomplete:0,empty:0};
   scores=entries().map((row,i)=>{
-    const [expected,full,candidate]=values(row);
+    const fields=inputs(row),answers=fields.map(field=>field.value.trim());
+    const [expected,full,candidate]=answers;
     const a=full===expected,b=candidate===expected;
     const kind=!(expected||full||candidate)?'empty':!(expected&&full&&candidate)?'incomplete':a?(b?'both':'loss'):(b?'win':'miss');
     totals[kind]++;
+    fields.forEach((field,j)=>field.setAttribute('aria-invalid',kind==='incomplete'&&!answers[j]));
     row.dataset.kind=kind;
     row.querySelector('legend').textContent='Case '+pad(i+1);
     row.querySelector('button').ariaLabel='Remove case '+(i+1);
@@ -547,20 +601,23 @@ function updateAnswers(){
   });
   const {loss,win,miss,both,incomplete}=totals;
   const n=loss+win+miss+both,a=both+loss,b=both+win;
-  $('matchScore').textContent=n?'Full '+a+'/'+n+'   →   Candidate '+b+'/'+n:'Compare matching answers';
+  $('matchScore').textContent=n?(incomplete?'Partial scores · ':'')+'Full '+a+'/'+n+'   →   Candidate '+b+'/'+n:incomplete?'No complete cases':'Compare matching answers';
   $('matchCount').textContent=n+' scored · '+incomplete+' incomplete';
+  $('coverage').hidden=!incomplete;
+  $('coverageNote').textContent=incomplete?'Only '+n+' of '+(n+incomplete)+' cases scored. Both scores exclude incomplete cases. Missing replies may hide failures.':'';
   $('matchNote').textContent=!n?'Complete a row or load the example to see results.':
     !a&&!b?'Neither version matched any expected answer. Check your labels and response format.':
     !b?'The candidate matched no expected answers.':
     loss&&win?'The candidate fixed '+win+' and lost '+loss+' previously correct '+(loss===1?'answer.':'answers.'):
     loss?'The candidate lost '+loss+' previously correct '+(loss===1?'answer.':'answers.'):
     miss?'Both replies missed the expected answer on '+miss+' '+(miss===1?'case.':'cases.'):
+    incomplete?'The candidate matched '+b+' scored '+(b===1?'case.':'cases.')+' Check the incomplete cases before drawing conclusions.':
     'The candidate matched every complete case shown here.';
-  $('matchNote').classList.toggle('attention',!!n&&(!b||loss>0||miss>0));
+  $('matchNote').classList.toggle('attention',!!incomplete||!!n&&(!b||loss>0||miss>0));
   if(!totals[filter])filter='';
-  for(const button of $('outcomes').children){
+  for(const button of filters){
     const kind=button.dataset.kind;
-    button.querySelector('strong').textContent=totals[kind];
+    if(kind!=='incomplete')button.querySelector('strong').textContent=totals[kind];
     button.disabled=!totals[kind];
     button.setAttribute('aria-pressed',filter===kind);
   }
@@ -612,7 +669,7 @@ $('addAnswer').onclick=$('addLast').onclick=()=>{
 };
 $('backToScores').onclick=()=>{comparison.scrollTop=0;$('comparisonTitle').focus()};
 $('allAnswers').onclick=()=>{filter='';updateAnswers()};
-for(const button of $('outcomes').children)button.onclick=()=>{
+for(const button of filters)button.onclick=()=>{
   filter=filter===button.dataset.kind?'':button.dataset.kind;
   updateAnswers();
 };

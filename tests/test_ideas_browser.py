@@ -5,6 +5,7 @@ import os
 import unittest
 from pathlib import Path
 
+from contributionbench.calculator import calculator_html
 from contributionbench.idea_lab import ideas_html
 from contributionbench.ideas import plan_ideas, trace_ideas
 from contributionbench.providers import PROVIDERS, client_for
@@ -55,6 +56,31 @@ class IdeaBrowserTests(unittest.TestCase):
             "#file",
             {"name": "report.json", "mimeType": "application/json", "buffer": data},
         )
+
+    def test_offline_header_resources_remain_visible_and_private(self):
+        p = self.page
+        repo = "https://github.com/ContributionBench/human-ai-contribution"
+        site = "https://contributionbench.github.io/human-ai-contribution"
+        for demo, guide in [("calculator", "idea-lab"), ("ideas", "calculator")]:
+            if guide == "calculator":
+                p.goto("about:blank")
+                p.set_content(calculator_html())
+            links = p.locator("header .resources a")
+            self.assertEqual(
+                links.evaluate_all("nodes => nodes.map(a => a.href)"),
+                [f"{site}/{demo}.html", f"{repo}/blob/main/docs/{guide}.md", repo],
+            )
+            for link in links.all():
+                self.assertEqual(link.get_attribute("target"), "_blank")
+                self.assertIn("new tab", link.get_attribute("aria-label"))
+                rel = link.get_attribute("rel").split()
+                self.assertTrue({"noreferrer", "noopener"}.issubset(rel))
+            for width in (320, 768, 1280):
+                p.set_viewport_size({"width": width, "height": 720})
+                self.assertEqual(p.locator("header .resources a:visible").count(), 3)
+                self.assertTrue(
+                    p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                )
 
     def test_claims_controls_and_local_comparison(self):
         p = self.page
@@ -377,6 +403,62 @@ class IdeaBrowserTests(unittest.TestCase):
         p.wait_for_selector("#coverage")
         self.assertIn("No complete review pairs", p.inner_text("#kept"))
         self.assertIn("2 of 2 ideas", p.inner_text("#reportWarning"))
+
+    def test_numbered_lists_and_legacy_report_citations(self):
+        p = self.page
+        draft = "1. First.\n2. Second."
+        items = "\n".join(f"{n}. 周一上课。" for n in range(1, 6))
+        plan = p.evaluate("([s, a]) => planManual(s, a)", [draft, items])
+        self.assertEqual(plan["requests"], plan_ideas(draft, items))
+        self.assertEqual(len(plan["claims"]), 5)
+        self.assertEqual(len(plan["sources"]), 2)
+        legacy = p.evaluate(
+            """s => {
+              const plan = planChecklist(s, 'First.');
+              plan.sources = ['1. ', 'First.\\n', '2. ', 'Second.'].map((text, i) => ({id:i+1, text}));
+              return reviewChecklist(plan, '1 A 2', '1 R 2');
+            }""", draft,
+        )
+        for key in ("review_status", "valid_pairs", "invalid_pairs"):
+            legacy.pop(key)
+        restored = p.evaluate("d => normalizeReport(d)", legacy)
+        self.assertEqual(restored["sources"], legacy["passages"])
+        self.assertEqual(restored["claims"][0]["sources"], [2])
+        legacy["passages"][0]["text"] = "1."
+        legacy["passages"][1]["text"] = " First.\n"
+        with self.assertRaisesRegex(Error, "Invalid report"):
+            p.evaluate("d => normalizeReport(d)", legacy)
+
+    def test_checklist_pair_metadata_and_legacy_unavailable_score(self):
+        p = self.page
+        draft = "It rains."
+        ideas = [{"id": "idea1", "text": "It rains."}]
+        report = trace_uptake(ideas, draft, lambda _: "bad")
+        generated = p.evaluate(
+            "() => reviewChecklist(planChecklist('It rains.', 'It rains.'), 'bad', 'bad')"
+        )
+        self.assertEqual(generated, report)
+        self.assertIsNone(report["supported_share"])
+        for invalid in [
+            dict(report, valid_pairs=1),
+            dict(report, invalid_pairs=False),
+            dict(report, review_status="complete"),
+            dict(report, supported_share=0),
+            {k: v for k, v in report.items() if k != "invalid_pairs"},
+        ]:
+            p.click("#import")
+            self.upload(json.dumps(invalid).encode())
+            p.wait_for_selector("#fileError:visible")
+            p.keyboard.press("Escape")
+        for key in ("review_status", "valid_pairs", "invalid_pairs"):
+            report.pop(key)
+        report["supported_share"] = 0
+        p.click("#import")
+        self.upload(json.dumps(report).encode())
+        p.wait_for_selector("#coverage")
+        self.assertIn("0/1 valid review pairs", p.inner_text("#reportSummary"))
+        self.assertIn("No complete review pairs", p.inner_text("#kept"))
+        self.assertNotIn("%", p.inner_text("#coverage"))
 
     def test_import_report_metadata_boundaries_and_duplicate_keys(self):
         p = self.page

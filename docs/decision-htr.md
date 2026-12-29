@@ -1,6 +1,6 @@
 # Measure a decision with H_TR
 
-[Explore recorded choices](https://contributionbench.github.io/human-ai-contribution/decisions.html) · [Download the offline page](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.1/ContributionBench-Decisions.html) · [Read the evaluation](../examples/updates/README.md)
+[Explore recorded choices](https://contributionbench.github.io/human-ai-contribution/decisions.html) · [Download the offline page](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Decisions.html) · [Read the evaluation](../examples/updates/README.md)
 
 A route can become more likely after a new fact arrives, even when it is the wrong route. This experimental command measures how much the update moves a particular **choice**. Use [claim reviews](ideas.md) or an executable rule to check whether that choice follows from the facts.
 

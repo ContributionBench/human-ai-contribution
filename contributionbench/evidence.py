@@ -65,6 +65,11 @@ def _citations(row, size):
         raise ValueError("Invalid review status or source IDs.")
 
 
+def _matches_passages(text, parts):
+    # Preserve old source IDs and exact unit boundaries on v0.4.0/1 replay.
+    return _passages(text) == parts or _passages(text, legacy=True) == parts
+
+
 def _validate_review(report, texts):
     """Check structure, local citation ranges and the original agreement rule."""
     required = {"sources", "claims", "counts", "requests"}
@@ -90,7 +95,7 @@ def _validate_review(report, texts):
         passages.append(row["text"])
     source = "".join(passages)
     _check_text(source, "prompt")
-    if _passages(source) != passages:
+    if not _matches_passages(source, passages):
         raise ValueError("Source passages do not match trace_ideas boundaries.")
     n = len(texts)
     if not isinstance(claims, list) or len(claims) != n:
@@ -306,7 +311,7 @@ def rescore_htr(
         texts.append(text)
     answer = "".join(texts)
     _check_text(answer, "answer")
-    if _passages(answer) != texts:
+    if not _matches_passages(answer, texts):
         raise ValueError(
             "Expected automatic answer boundaries. Use evidence_htr for custom claims."
         )

@@ -5,10 +5,11 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from threading import Lock
+from threading import Event, Lock
 
 from .blocks import PromptBlocks
 from .core import MAX_CELLS, MAX_EVALS
+from .optimize_files import reserve_outputs
 from .suite import grade, optimize, plan_masks, validate_cases
 
 
@@ -122,6 +123,7 @@ def run_project(
     min_score=0.0,
     workers=1,
     on_freeze=None,
+    on_row=None,
     record=False,
     settings=None,
 ):
@@ -137,8 +139,20 @@ def run_project(
     check_overlap = _overlap_check(templates, cases)
     rows = []
     lock = Lock()
+    stopped = Event()
 
     def evaluate(case, mask, repeat):
+        # Workers already dispatched may finish. Keep queued work from
+        # spending more when prediction, grading or a journal write fails.
+        if stopped.is_set():
+            raise ValueError("Optimization stopped after an earlier failure.")
+        try:
+            return measure(case, mask, repeat)
+        except BaseException:
+            stopped.set()
+            raise
+
+    def measure(case, mask, repeat):
         if predict is None:
             scores = replay(case, mask, repeat)
         else:
@@ -146,10 +160,11 @@ def run_project(
                 predict(templates[mask] + "\n" + case["input"]), case["expected"]
             )
         if record:
+            row = {"id": case["id"], "mask": mask, "repeat": repeat, "scores": scores}
             with lock:
-                rows.append(
-                    {"id": case["id"], "mask": mask, "repeat": repeat, "scores": scores}
-                )
+                if on_row is not None:
+                    on_row(row)
+                rows.append(row)
         return scores
 
     def freeze(mask):
@@ -221,20 +236,23 @@ def optimize_prompt(
     ):
         raise ValueError("Choose a new trace path in an existing directory.")
     templates = templates_for(blocks, cases, repeats, max_masks)
-    result, trace = run_project(
-        blocks,
-        cases,
-        templates,
-        predict=predict,
-        repeats=repeats,
-        max_masks=max_masks,
-        max_drop=max_drop,
-        min_score=min_score,
-        workers=workers,
-        on_freeze=on_freeze,
-        record=path is not None,
-    )
-    if path is not None:
-        with path.open("x", encoding="utf-8", newline="\n") as f:
-            f.write(trace_text(trace, path))
+    with reserve_outputs([path], trace=path) as files:
+        if path is not None:
+            files.start(fingerprint(blocks, cases), "custom", repeats, max_masks)
+        result, trace = run_project(
+            blocks,
+            cases,
+            templates,
+            predict=predict,
+            repeats=repeats,
+            max_masks=max_masks,
+            max_drop=max_drop,
+            min_score=min_score,
+            workers=workers,
+            on_freeze=on_freeze,
+            on_row=files.record if path is not None else None,
+            record=path is not None,
+        )
+        if path is not None:
+            files.write(path, trace_text(trace, path))
     return result

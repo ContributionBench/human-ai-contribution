@@ -49,7 +49,7 @@ Each local model scores the same two pairs, once with the decisive fact and once
 | SmolLM2 360M | 52.1% | 47.9% | 46.9% | 52.1% |
 | **Overall** | **60.1%** | **59.0%** | **54.9%** | **53.8%** |
 
-**The contrast did worse.** Its difference from the original was −5.21 percentage points, with a 95% paired resampling range of −10.07 to −1.04. The replay makes 5,000 draws of twelve whole cases with replacement within each family, retaining all three evaluators together (seed 40096). These ranges describe variation within the templates. The eight rule families and three checkpoints are fixed.
+**The contrast did worse.** Its difference from the original was −5.21 percentage points, with a central 95% paired bootstrap interval of −10.07 to −0.35 percentage points. The replay makes 5,000 draws of twelve whole cases with replacement within each family, retaining all three evaluators together (seed 40096). The 2.5th and 97.5th percentiles are the 125th and 4,875th sorted draws using the nearest-rank method. This interval describes variation within the templates. The eight rule families and three checkpoints are fixed.
 
 Original H_TR was positive on 82.6% of true claims and 83.0% of false alternatives when averaged over wordings. The sign of a gain is a poor test for truth. A positive preference shift for one alternative implies a negative shift for the other by construction. Only 54.9% of those shifts favored the correct alternative. See the [evidence follow-up](BRIDGE.md) for an explicit separation between gains on new facts and gains on contradictory text.
 

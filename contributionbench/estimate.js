@@ -40,12 +40,20 @@
     }
   }
 
-  function internalPeriod(output, match, end) {
+  function internalPeriod(output, match, end, legacy) {
     if (match[0] === ".") return true; // Decimals, domains and other unspaced text.
     if (/[\r\n\v\f\x85\u2028\u2029]/u.test(match[0])) return false;
     let start = match.index;
     while (start && /[\w.]/u.test(output[start - 1])) start--;
     const word = output.slice(start, match.index);
+    // Keep line-leading ordered list markers with their text, as in pair.py.
+    if (!legacy && /^[0-9]{1,9}$/u.test(word)) {
+      while (start && !NONBLANK.test(output[start - 1])) {
+        if (/[\r\n\v\f\x85\u2028\u2029]/u.test(output[start - 1])) return true;
+        start--;
+      }
+      if (!start) return true;
+    }
     const lower = word.toLowerCase();
     if (PREFIXES.has(lower)) return true;
     if (ABBREVIATIONS.has(lower)) return /[a-z0-9]/u.test(output[end]);
@@ -53,12 +61,12 @@
     return NUMBER_PREFIXES.has(lower) && /[0-9]/u.test(output[end]);
   }
 
-  function split(output) {
+  function split(output, legacy = false) {
     const boundary = /([.!?。！？…]+["')\]}\u2019\u201d」』】》）]*|[\r\n\v\f\x85\u2028\u2029])[\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*/gu;
     const cuts = [0];
     for (const match of output.matchAll(boundary)) {
       const end = match.index + match[0].length;
-      if (match[1] === "." && end < output.length && internalPeriod(output, match, end)) continue;
+      if (match[1] === "." && end < output.length && internalPeriod(output, match, end, legacy)) continue;
       if (NONBLANK.test(output.slice(cuts[cuts.length - 1], end))) cuts.push(end);
     }
     if (cuts[cuts.length - 1] < output.length) cuts.push(output.length);

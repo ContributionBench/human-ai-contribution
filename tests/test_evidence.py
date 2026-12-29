@@ -39,6 +39,22 @@ def report(units, codes, prompt="Private source. Second passage."):
 
 
 class PartitionTests(unittest.TestCase):
+    def test_rescore_preserves_legacy_list_boundaries_and_citations(self):
+        parts = ["1. ", "First.\n", "2. ", "Second."]
+        reports = []
+        for _ in range(2):
+            votes = iter(["1 C -\n2 A 2\n3 C -\n4 A 4", "1 P -\n2 R 2\n3 P -\n4 R 4"])
+            with patch("contributionbench.ideas._passages", return_value=parts):
+                reports.append(trace_ideas("".join(parts), parts, lambda _: next(votes)))
+        scorer = Mock(return_value=[1, 2, 3, 4])
+        result = rescore_htr(*reports, scorer)
+        self.assertEqual(result["prompt_review"], reports[1])
+        self.assertEqual(scorer.call_args.args[1], parts)
+        reports[0]["sources"][0]["text"] = "1."
+        reports[0]["sources"][1]["text"] = " First.\n"
+        with self.assertRaisesRegex(ValueError, "boundaries"):
+            rescore_htr(*reports, scorer)
+
     def test_all_16_ordered_transitions_and_core_equivalence(self):
         pairs = list(product("ABCD", repeat=2))
         before, after = zip(*pairs)
