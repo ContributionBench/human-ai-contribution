@@ -8,6 +8,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from .cases import parse_json
+from .gguf import GGUFScorer, _InputError
 from .pair import MAX_CHARS, influence
 
 # A JSON-escaped supplementary character can require two six-byte escapes.
@@ -129,8 +130,13 @@ class _Handler(BaseHTTPRequestHandler):
                 baseline=data.get("baseline", ""),
             )
         except ValueError as error:
-            # Input and context errors are shown only to the originating page.
-            return self._error(400, str(error) or "Check the inputs.")
+            # A custom evaluator may put private data in any exception type.
+            # Only our own known text-free diagnostics can reach the page.
+            if type(self.server.scorer) is GGUFScorer and isinstance(error, _InputError):
+                return self._error(400, str(error))
+            return self._error(
+                400, "Check the input text, comparison prompt and model settings."
+            )
         except Exception:  # noqa: BLE001 - a custom scorer may raise with private input
             return self._error(500, "The local model could not score these inputs.")
         try:

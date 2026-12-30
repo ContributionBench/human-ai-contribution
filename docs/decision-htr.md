@@ -1,6 +1,6 @@
 # Measure a decision with H_TR
 
-[Explore recorded choices](https://contributionbench.github.io/human-ai-contribution/decisions.html) · [Download the offline page](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Decisions.html) · [Read the evaluation](../examples/updates/README.md)
+[Explore recorded choices](https://contributionbench.github.io/human-ai-contribution/decisions.html) · [Download the offline page](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.3/ContributionBench-Decisions.html) · [Read the evaluation](../examples/updates/README.md)
 
 A route can become more likely after a new fact arrives, even when it is the wrong route. This experimental command measures how much the update moves a particular **choice**. Use [claim reviews](ideas.md) or an executable rule to check whether that choice follows from the facts.
 
@@ -29,7 +29,7 @@ Start with a JSON file like this. The target index is zero-based.
 }
 ```
 
-Choose two mutually exclusive, exhaustive outcomes. Use a stable instruction and change one fact at a time. Keep the alternatives visible in both records. A forced choice with incomplete information is a guess. If abstention matters, use the [five-arm test](counterfactual.md). For free writing, use the [idea checklist](uptake.md).
+Choose two mutually exclusive, exhaustive outcomes. Give each a distinct single-line label without leading or trailing whitespace. Use a stable instruction and change one fact at a time. Keep the alternatives visible in both records. A forced choice with incomplete information is a guess. If abstention matters, use the [five-arm test](counterfactual.md). For free writing, use the [idea checklist](uptake.md).
 
 Preview the exact request count and maximum estimated cost first.
 
@@ -45,9 +45,13 @@ The numeric trace omits the input texts but includes their request fingerprint a
 
 Each record is evaluated twice with response labels K and V. The second mapping swaps their meanings. The command always tracks the token assigned to your target, regardless of which token was generated. The order is reference KV, update KV, update VK, reference VK.
 
+The response must begin with the exact K or V token reported by the scorer. Trailing whitespace is allowed. Leading whitespace, a mismatched first token or extra words leave the observation unavailable.
+
 1. Read the absolute first-token probability of the target code for each request. Do not renormalize away other tokens. Clip each to 0.01 through 0.99. By default, if the target is absent from the top list, use 0.01 only when the smallest returned probability is at most 0.01. Otherwise leave it missing.
 2. Average the two clipped probabilities per record. Let B be the negative natural log of the reference mean and C that of the updated mean.
 3. Report H_TR as 1 − C/B, and the probability change as the updated mean minus the reference mean. Show each mapping's shift. Opposite signs flag sensitivity to label assignment.
+
+If the two mean probabilities differ but floating-point rounding gives a zero ratio change, the Python scorer recomputes that change as `log1p((updated - reference) / reference) / B`. This equivalent expression preserves the direction of very small changes. Differences near machine precision have little practical meaning.
 
 H_TR measures a relative reduction in surprise. It can be negative and can exceed 100% in magnitude for a near-certain reference. A positive sign is equivalent to a rise in target probability. No extra evidence about truth follows from transforming the scale. This method requires a specified outcome and introduces label and prompting effects. It does not replace [fixed-wording H_TR](methods.md) or assign authorship.
 

@@ -1,6 +1,6 @@
 # Trace an answer's claims to the prompt
 
-[Open Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html) · [Browser guide](idea-lab.md) · [Download for offline use](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Ideas.html)
+[Open Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html) · [Browser guide](idea-lab.md) · [Download for offline use](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.3/ContributionBench-Ideas.html)
 
 ## Try your own answer
 
@@ -38,6 +38,18 @@ For the two-provider example, set `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` local
 The private report contains **both original texts** and the individual votes. `usage.by_model` lists provider, model, settings, request counts and estimated costs. Keep the command and batch size with your private records to reproduce the request grouping.
 
 For hypotheses and creative directions, [check your brief against a draft](uptake.md). For direct tests of how changing a fact affects a choice, use a [controlled decision](counterfactual.md).
+
+### Check review completeness
+
+Each claim needs a valid vote from each reviewer. The CLI warns on stderr if any claim has a missing or malformed vote. The warning counts complete pairs across all batches. For example, if the first reviewer covers only claim 1 and the second covers only claim 2, neither claim has a complete pair.
+
+| Result | CLI exit code | Report |
+| --- | --- | --- |
+| At least one complete pair | 0 | All claims, with a warning if any pair is incomplete |
+| No complete pairs | 1 | All claims retained for diagnosis |
+| Provider or configuration error | 2 | No partial review report |
+
+A successful preview exits 0 without scoring. In a saved report, count claims with `reason` equal to `invalid_review` to find incomplete pairs. A disagreement about status or citations, or an abstention, can leave a claim unresolved even when both votes are valid. Malformed votes in completed responses can still incur charges. They do not increase `usage.failed`.
 
 ## Understand the evidence
 

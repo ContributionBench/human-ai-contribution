@@ -6,10 +6,10 @@ import os
 import unittest
 from collections import Counter
 
-from contributionbench.blocks import PromptBlocks
+from contributionbench.blocks import PromptBlocks, decompose
 from contributionbench.cases import parse_json
 from contributionbench.lab import lab_html, routing_data
-from contributionbench.suite import validate_cases
+from contributionbench.suite import grade, validate_cases
 
 try:
     from playwright.sync_api import Error, sync_playwright
@@ -151,6 +151,31 @@ class LabBrowserTests(unittest.TestCase):
         p.click("#guide .close")
         self.assertTrue(p.is_hidden("#guide"))
 
+    def test_header_links_and_actions_have_distinct_click_targets(self):
+        p = self.page
+        for width in (320, 370, 390, 640, 641, 760, 761, 801, 921, 1001, 1280):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 720})
+                self.assertEqual(p.locator(".nav a:visible").count(), 2)
+                self.assertTrue(p.is_visible("#compare") and p.is_visible("#own"))
+                self.assertTrue(
+                    p.locator(".nav a:visible,.nav button:visible").evaluate_all(
+                        """items => items.every(item => {
+                            const r = item.getBoundingClientRect();
+                            const hit = document.elementFromPoint(
+                                r.left + r.width / 2, r.top + r.height / 2);
+                            return r.top >= 0 && r.left >= 0 && r.right <= innerWidth
+                                && item.contains(hit)
+                                && items.every(other => {
+                                    const q = other.getBoundingClientRect();
+                                    return other === item || q.right <= r.left ||
+                                        q.left >= r.right || q.bottom <= r.top ||
+                                        q.top >= r.bottom;
+                                });
+                        })"""
+                    )
+                )
+
     def test_narrow_layout_keeps_controls_reachable(self):
         p = self.page
         for width in (320, 390, 768):
@@ -219,6 +244,35 @@ class LabBrowserTests(unittest.TestCase):
         self.assertEqual(self.download("#copy", "prompt.txt"), templates["10"])
         self.assertEqual(p.locator("body > textarea").count(), 0)
 
+    def test_sample_requires_an_empty_project(self):
+        p = self.page
+        p.click("#own")
+        for field in ("source", "d", "da", "v", "va"):
+            selector = "#" + field
+            self.assertFalse(p.locator(selector).evaluate("el => el.spellcheck"))
+            p.fill(selector, "My work")
+            self.assertTrue(p.is_disabled("#seed"))
+            p.keyboard.press("Escape")
+            p.click("#own")
+            self.assertEqual(p.input_value(selector), "My work")
+            p.click("#clear")
+            self.assertTrue(p.is_enabled("#seed"))
+
+    def test_plain_project_preserves_cli_lock_suggestions(self):
+        p = self.page
+        p.click("#own")
+        p.click("#seed")
+        for middle in (
+            "Don't disclose.\n\n严禁共享。\n\nMandatory review.\n\n必填字段。",
+            "Safety:\n\nFirst rule.\n\nSecond rule.\n\nExamples:\nAn example.",
+            "Task: Route.\n\n隐私：保密。\n\nResponse format: One word.",
+            "Unrelated mustard.\n\nprohibited.\n\n不可省略。\n\nA forbidden detail.",
+        ):
+            source = "Start.\n\n" + middle + "\n\nOptional examples."
+            p.fill("#source", source)
+            received = PromptBlocks.from_json(self.download("#manifest", "blocks.json"))
+            self.assertEqual(received, decompose(source))
+
     def test_local_project_exports_preserve_text_and_locks(self):
         p = self.page
         p.click("#own")
@@ -280,6 +334,7 @@ class LabBrowserTests(unittest.TestCase):
                 p.fill(sel, bad)
                 self.assertTrue(p.is_disabled("#manifest"))
                 self.assertTrue(p.is_disabled("#cases"))
+                p.click("#clear")
                 p.click("#seed")
                 self.assertTrue(p.is_enabled("#manifest"))
 
@@ -340,6 +395,7 @@ class LabBrowserTests(unittest.TestCase):
             self.assertIn("invalid Unicode", p.inner_text("#warning"))
             self.assertTrue(p.is_disabled("#manifest"))
             self.assertTrue(p.is_disabled("#cases"))
+            p.click("#clear")
             p.click("#seed")
 
     def test_compare_preserves_tied_totals_and_shows_each_direction(self):
@@ -470,12 +526,36 @@ class LabBrowserTests(unittest.TestCase):
         visible.locator("textarea[aria-invalid=true]").fill("B")
         self.assertTrue(p.is_hidden("#coverage"))
         self.assertIn("Candidate 2/2", p.inner_text("#matchScore"))
-        self.assertEqual(visible.count(), 3)
+        self.assertEqual(visible.count(), 2)
         p.click("#clearAnswers")
         p.locator("#answerRows textarea").first.fill("X")
         self.assertIn("No complete cases", p.inner_text("#matchScore"))
         self.assertIn("0 of 1", p.inner_text("#coverageNote"))
         self.assertTrue(p.is_disabled("#saveAnswers"))
+
+    def test_compare_unicode_trimming_and_empty_records_before_limit(self):
+        p = self.page
+        p.click("#compare")
+        cases = [("YES", "YES", "\ufeffYES"), ("ALPHA", "\x85ALPHA", "ALPHA")]
+        payload = "expected,full,candidate\n" + " ,\t,\x85\n" * 201
+        payload += "".join(",".join(row) + "\n" for row in cases)
+        p.set_input_files(
+            "#importFile",
+            {"name": "scores.csv", "mimeType": "text/csv", "buffer": payload.encode()},
+        )
+        p.wait_for_selector("#answerRows [data-kind=loss]")
+        self.assertEqual(p.locator("#answerRows fieldset").count(), 2)
+        self.assertIn("Full 2/2", p.inner_text("#matchScore"))
+        self.assertIn("Candidate 1/2", p.inner_text("#matchScore"))
+        scores = self.download("#saveAnswers", "answer-comparison.csv")
+        rows = list(csv.DictReader(io.StringIO(scores)))
+        self.assertEqual([row["row"] for row in rows], ["1", "2"])
+        for row, (expected, full, candidate) in zip(rows, cases, strict=True):
+            for key, value in [("full", full), ("candidate", candidate)]:
+                self.assertEqual(
+                    int(row[key + "_correct"]),
+                    grade(value, {"answer": expected})["answer"],
+                )
 
     def test_compare_invalid_csv_does_not_replace_rows(self):
         p = self.page

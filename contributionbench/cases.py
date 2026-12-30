@@ -174,13 +174,14 @@ class Observations:
         if not isinstance(data, list) or not data:
             raise ValueError("Expected a nonempty list of observations.")
         self.rows = {}
+        self.truncated = {}
         kind = None
         for row in data:
             if not isinstance(row, dict) or "mask" not in row:
                 raise ValueError("Each row needs mask and one measurement object.")
             if "case_sha256" in row and row["case_sha256"] != case.fingerprint:
                 raise ValueError("Observation belongs to a different case or order.")
-            names = set(row) - {"mask", "case_sha256"}
+            names = set(row) - {"mask", "case_sha256", "truncated"}
             if len(names) != 1 or not names <= {"scores", "answers", "losses"}:
                 raise ValueError(
                     "Each row needs exactly one of answers, scores or losses."
@@ -195,7 +196,16 @@ class Observations:
                 raise ValueError(
                     f"Duplicate mask {mask}. Aggregate repeated scores first."
                 )
-            self.rows[mask] = _decode(case, kind, row[kind])
+            values = _decode(case, kind, row[kind])
+            if "truncated" in row:
+                if kind != "scores" or type(row["truncated"]) is not bool:
+                    raise ValueError("Only scores can carry a boolean truncated flag.")
+                if row["truncated"] and any(values):
+                    raise ValueError("Truncated responses must score zero on every unit.")
+                self.truncated[mask] = row["truncated"]
+            self.rows[mask] = values
+        if self.truncated and len(self.truncated) != len(self.rows):
+            raise ValueError("Include truncated flags for every row or none.")
         self.mode = "loss" if kind == "losses" else "utility"
 
     def __call__(self, mask):
@@ -209,4 +219,14 @@ class Observations:
 def replay(case: Case, rows, **options):
     """Attribute saved observations. Extra valid masks may support other methods."""
     obs = Observations(case, rows)
-    return analyze(list(case.fields), case.weights, obs, mode=obs.mode, **options)
+    capped = []
+
+    def measure(mask):
+        if obs.truncated.get(mask):
+            capped.append(mask)
+        return obs(mask)
+
+    result = analyze(list(case.fields), case.weights, measure, mode=obs.mode, **options)
+    if obs.truncated:
+        result["truncated_masks"] = capped
+    return result

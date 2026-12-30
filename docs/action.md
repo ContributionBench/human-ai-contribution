@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: ContributionBench/human-ai-contribution@v0.4.2
+      - uses: ContributionBench/human-ai-contribution@v0.4.3
         with:
           prompt: examples/registration/blocks.json
           tests: examples/registration/cases.json
@@ -28,7 +28,7 @@ jobs:
           min-score: "1.0"
 ```
 
-Run this step immediately after checkout. The Action reads the files on disk and does not inspect Git history. Each path must resolve to a regular file in the workspace. Absolute paths, parent directory components and links outside the checkout fail.
+Run this step immediately after checkout. The Action reads the files on disk and does not inspect Git history. Each path must resolve to a regular file in the workspace. Absolute paths, parent directory components and links outside the checkout fail. Both the CLI and the Action reject symlinks that change how a file is parsed. A prompt ending in `.json` selects a block manifest. A suite ending in `.jsonl` or `.ndjson` selects JSON Lines. Links inside the checkout that preserve the input format are allowed.
 
 ## Read the result
 

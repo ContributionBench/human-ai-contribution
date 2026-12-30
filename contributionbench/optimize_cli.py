@@ -6,12 +6,20 @@ import json
 import math
 import re
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from .blocks import PromptBlocks, decompose
-from .cases import parse_json
+from .cases import _object, parse_json
 from .optimize_files import PARTIAL_SCHEMA, reserve_outputs
-from .project import fingerprint, run_project, templates_for, trace_text
+from .project import (
+    check_rendered_overlap,
+    fingerprint,
+    resolve_project_input,
+    run_project,
+    templates_for,
+    trace_text,
+)
 from .providers import ALL_MODELS, PROVIDERS, client_for, validate_settings
 from .suite import plan_masks, validate_cases
 
@@ -78,13 +86,11 @@ def add_commands(actions):
     )
     p.add_argument(
         "--max-drop",
-        type=float,
         default=None,
         help="Allowed mean loss on a 0 to 1 scale. Protected checks remain hard.",
     )
     p.add_argument(
         "--min-score",
-        type=float,
         help="Required absolute candidate accuracy on both splits, from 0 to 1. Zero passes always fails.",
     )
     p.add_argument(
@@ -117,6 +123,31 @@ def add_commands(actions):
 
 def _fraction(x):
     return type(x) in (int, float) and 0 <= x <= 1
+
+
+def _parse_trace(raw):
+    # Keep saved thresholds exact until the same precision check used by the
+    # CLI. Every other numeric field in a valid trace is an integer.
+    from .cli import parse_threshold
+
+    def decimal(raw):
+        try:
+            value = Decimal(raw)
+        except InvalidOperation:
+            raise ValueError("Expected a finite JSON number.") from None
+        if not value.is_finite():
+            raise ValueError("Expected a finite JSON number.")
+        return value
+
+    data = json.loads(
+        raw, object_pairs_hook=_object, parse_float=decimal, parse_constant=decimal
+    )
+    if isinstance(data, dict) and isinstance(data.get("policy"), dict):
+        for key in ("min_score", "max_drop"):
+            value = data["policy"].get(key)
+            if isinstance(value, Decimal):
+                data["policy"][key] = parse_threshold(str(value), f"Saved {key}")
+    return data
 
 
 def _validate_metadata(data):
@@ -218,10 +249,6 @@ def _replay(data, blocks, cases):
     return evaluate
 
 
-def _dump(data):
-    return json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-
-
 def _template(path):
     source = path.read_bytes().decode(
         "utf-8-sig" if path.suffix.lower() == ".json" else "utf-8"
@@ -248,9 +275,11 @@ def _estimate(client, templates, cases, repeats):
 
 
 def _run_optimization(args):
-    from .cli import _new_paths, _records
+    from .cli import _dump, _new_paths, _records, parse_threshold
     from .suite_report import markdown
 
+    args.min_score = parse_threshold(args.min_score)
+    args.max_drop = parse_threshold(args.max_drop, "--max-drop")
     stdout = args.json == Path("-")
     destinations = [
         None if stdout else args.json,
@@ -260,8 +289,8 @@ def _run_optimization(args):
         args.write_prompt,
     ]
     _new_paths(destinations)
-    blocks = _template(args.prompt)
-    cases = _records(args.tests)
+    blocks = _template(resolve_project_input(args.prompt))
+    cases = _records(resolve_project_input(args.tests, tests=True))
     validate_cases(cases)
     if not 1 <= len(blocks.fields) <= 20:
         raise ValueError("Use 1 to 20 optional blocks. Run split to review the locks.")
@@ -285,7 +314,7 @@ def _run_optimization(args):
         # the single-object parser would give an opaque extra-data error.
         if raw.startswith('{"schema":"' + PARTIAL_SCHEMA + '"'):
             raise ValueError("An incomplete diagnostic journal cannot be replayed.")
-        data = parse_json(raw)
+        data = _parse_trace(raw)
         replay = _replay(data, blocks, cases)
         for key in ("repeats", "max_masks"):
             if getattr(args, key) is not None and getattr(args, key) != data[key]:
@@ -335,6 +364,8 @@ def _run_optimization(args):
     calls = (len(templates) * ndev + 2 * nverify) * repeats
     settings = data.get("settings")
     if client:
+        if not args.execute:
+            check_rendered_overlap(templates, cases)
         bound = _estimate(client, templates, cases, repeats)
         preview = {
             "provider": client.provider,
@@ -361,7 +392,7 @@ def _run_optimization(args):
             print(
                 f"{client.provider} / {model} / {len(templates)} variants / {ndev} development + {nverify} verification cases\n"
                 f"Locked: {', '.join(blocks.locked)}\nOptional: {', '.join(blocks.fields)}\n"
-                f"At most {calls} requests. Conservative estimate ${bound:.6f} / ${args.budget:.6f}.",
+                f"At most {calls} requests. Conservative estimate ${bound:.9f} / ${args.budget:.9f}.",
                 file=sys.stderr,
                 flush=True,
             )
@@ -373,7 +404,7 @@ def _run_optimization(args):
                 if args.json and not stdout:
                     files.write(args.json, _dump(preview))
             if stdout:
-                sys.stdout.write(_dump(preview))
+                sys.stdout.write(_dump(preview, stdout=True))
             elif args.json:
                 print(f"Wrote {args.json}", file=sys.stderr)
             print(
@@ -456,7 +487,7 @@ def _run_optimization(args):
     for path in files.written:
         print(f"Wrote {path}", file=sys.stderr)
     if stdout:
-        sys.stdout.write(_dump(result))
+        sys.stdout.write(_dump(result, stdout=True))
     else:
         # The UTF-8 Markdown file keeps its typography on a legacy console.
         try:
@@ -470,9 +501,11 @@ def _run_optimization(args):
 
 
 def run(args):
-    from .cli import _new_paths, _open_lab, _write
+    from .cli import _dump, _new_paths, _open_lab, _write
 
     if args.action == "split":
+        if args.json.suffix.lower() != ".json":
+            raise ValueError("Use a .json destination for the block manifest.")
         _new_paths([args.json])
         b = decompose(args.prompt.read_bytes().decode("utf-8"))
         _write(args.json, _dump(b.to_dict()))

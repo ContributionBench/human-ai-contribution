@@ -6,7 +6,7 @@ import json
 from importlib.resources import files
 from pathlib import Path
 
-from .blocks import PromptBlocks
+from .blocks import _DIRECTIVE, _REQUIRED, _TASK, PromptBlocks
 from .project import make_trace
 
 _ROUTES = {"P": "PINE", "M": "MAPLE", "R": "RIVER"}
@@ -25,7 +25,16 @@ def lab_html():
     data = json.dumps(routing_data(), ensure_ascii=True, separators=(",", ":")).replace(
         "<", r"\u003c"
     )
-    return page.replace("__ROUTING__", data)
+    # JavaScript's word boundary is ASCII-based. Translate the CLI's Unicode
+    # word boundaries around each English cue before embedding the patterns.
+    cues = [
+        cue.pattern.replace(r"\b", r"(?<![\p{L}\p{N}_])", 1).replace(
+            r"\b", r"(?![\p{L}\p{N}_])"
+        )
+        for cue in (_REQUIRED, _DIRECTIVE, _TASK)
+    ]
+    patterns = json.dumps(cues).replace("<", r"\u003c")
+    return page.replace("__LOCK_CUES__", patterns).replace("__ROUTING__", data)
 
 
 def init_project(path: Path):
@@ -84,7 +93,7 @@ def init_project(path: Path):
     (path / "README.md").write_text(
         """# Replay the routing example
 
-Run in this directory with ContributionBench 0.4.2 installed.
+Run in this directory with ContributionBench 0.4.3 installed.
 
 ```sh
 contributionbench optimize blocks.json --tests cases.jsonl --observations gpt-6.3-astra.json --html report.html --markdown review.md

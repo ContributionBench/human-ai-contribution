@@ -12,10 +12,16 @@ from tempfile import TemporaryDirectory
 
 
 def input_file(root, key):
+    from contributionbench.project import resolve_project_input
+
     path = Path(os.environ[key])
     if path.is_absolute() or ".." in path.parts or ".git" in path.parts:
         raise ValueError
-    path = (root / path).resolve(strict=True)
+    requested = root / path
+    if key in ("CB_PROMPT", "CB_TESTS"):
+        path = resolve_project_input(requested, tests=key == "CB_TESTS")
+    else:
+        path = requested.resolve(strict=True)
     if not path.is_relative_to(root) or not path.is_file():
         raise ValueError
     if ".git" in path.relative_to(root).parts:

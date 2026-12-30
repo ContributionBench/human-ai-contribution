@@ -4,6 +4,18 @@
 
 To try a [multi-turn replay](history.md), expand **Does the edit change the gate?** below the five prompt variants. Compare the recorded hall and gate choices after a correction to the group count, then switch to a change in card color. Choose **Recorded model** at the top to inspect a different run.
 
+## Check whether the facts matter
+
+Expand **Can a reviewer guess from the wording?** below the recorded claim comparison. The claim stays fixed throughout the [first development group](../examples/claim_pairs/README.md). The page calculates each verdict directly from the rule. No model runs.
+
+- **Office** changes which office supplies Mika's readings. Try Oak, Sun and Bay with the cutoff fixed at 43.
+- **Cutoff** keeps Sun's two possible totals, 42 and 55. With a cutoff of 35 both fail, at 43 only one qualifies, and at 69 both qualify.
+- **Readings** keeps Sun and a cutoff of 43. Select each of the three sets to see the two possible totals.
+
+All three variations include the same untraced record at Sun. The joint score requires correct verdicts on all seven distinct records, with exact citations whenever the facts settle the claim.
+
+The original recorded examples have a [known shortcut](../examples/ideas/SHORTCUTS.md#recover-all-three-verdicts-without-the-source). A lookup using only the claims recovered 144 of 144 verdicts on a post-hoc split. That result alone cannot show which clues the reviewers used.
+
 ## Replay a writing example
 
 1. Choose **Try your own** and **Check a draft**. Paste the [harbor scene](../examples/ideas/draft.txt) into **Finished draft**.

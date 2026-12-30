@@ -123,7 +123,7 @@ class CliTests(TestCase):
         self.assertFalse(path.exists())
         self.assertIn("Atlas", self.case.read_text())
 
-    def test_line_scoring_counts_every_response(self):
+    def test_line_scoring_fails_truncated_responses(self):
         class Fake:
             truncated = True
 
@@ -147,7 +147,8 @@ class CliTests(TestCase):
             out, err = self.run_cli(
                 "run", self.case, "--model", "dummy", "--generate", "--json", "-"
             )
-            self.assertEqual(json.loads(out)["full"], [1, 1])
+            self.assertEqual(json.loads(out)["full"], [0, 0])
+            self.assertEqual(len(json.loads(out)["truncated_masks"]), 5)
             self.assertIn("Truncated: 5", err)
             self.assertIn("mismatches: 5", err)
 

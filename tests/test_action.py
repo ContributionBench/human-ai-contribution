@@ -101,6 +101,42 @@ class ActionTests(unittest.TestCase):
         )
         self.assertIn("protected check regressed", self.run_action(CB_MIN_SCORE="0"))
 
+    def test_symlinks_cannot_change_the_parser_in_action_or_cli(self):
+        self.record(lambda _: "YES\nR7")
+        for name, role, valid in [
+            ("same.txt", "PROMPT", True),
+            ("wrong.json", "PROMPT", False),
+            ("wrong.jsonl", "TESTS", False),
+            ("wrong.ndjson", "TESTS", False),
+        ]:
+            key = "CB_" + role
+            (self.root / name).symlink_to(self.env[key])
+            self.run_action(valid, **{key: name})
+            paths = {**self.env, key: name}
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-S",
+                    "-m",
+                    "contributionbench",
+                    "optimize",
+                    str(self.root / paths["CB_PROMPT"]),
+                    "--tests",
+                    str(self.root / paths["CB_TESTS"]),
+                    "--observations",
+                    str(self.root / paths["CB_OBSERVATIONS"]),
+                    "--require-cut",
+                ],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(proc.returncode, 0 if valid else 2, proc.stderr)
+            if not valid:
+                self.assertIn("symlink changes", proc.stderr)
+
     def test_invalid_paths_and_invalid_trace(self):
         self.record(lambda _: "YES\nR7")
         external = self.root.parent / "outside"

@@ -86,7 +86,7 @@ footer a{font-size:inherit}
 <body>
 <header><div class="bar">
 <div class="brand"><svg aria-hidden="true" width="33" height="33" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#103138"/><path fill="#a4f2cc" d="M9 22h6v12H9zM19 10h6v24h-6z"/><path fill="#fbad72" d="M29 16h6v18h-6z"/></svg>ContributionBench <span>Decision H<sub>TR</sub></span></div>
-<div class="links"><a href="https://contributionbench.github.io/human-ai-contribution/ideas.html">Idea Lab</a><a href="https://github.com/ContributionBench/human-ai-contribution/blob/v0.4.2/docs/decision-htr.md">Guide</a></div>
+<div class="links"><a href="https://contributionbench.github.io/human-ai-contribution/ideas.html">Idea Lab</a><a href="https://github.com/ContributionBench/human-ai-contribution/blob/v0.4.3/docs/decision-htr.md">Guide</a></div>
 </div></header>
 <main>
 <div class="hero"><div class="kicker">Recorded decisions &nbsp; / &nbsp; Experimental</div>
@@ -142,7 +142,7 @@ footer a{font-size:inherit}
 <p>The probe used K and V. The two fresh replies used J and R under a different instruction. A model may act on a fact and still choose incorrectly. Two replies can be noisy. These fictional examples cannot establish authorship or who originated an idea.</p>
 </details>
 </main>
-<footer>All data and calculations are local. No API key required. &nbsp; <a href="https://github.com/ContributionBench/human-ai-contribution/tree/v0.4.2/examples/updates">Methods, limitations and recorded responses</a></footer>
+<footer>All data and calculations are local. No API key required. &nbsp; <a href="https://github.com/ContributionBench/human-ai-contribution/tree/v0.4.3/examples/updates">Methods, limitations and recorded responses</a></footer>
 <script>
 "use strict";
 const rows=//RECORDED_DATA//;
@@ -160,7 +160,10 @@ function signed(v,suffix){
 const pair=(x,y)=>x===null||y===null?null:(Math.min(.99,Math.max(.01,x))+Math.min(.99,Math.max(.01,y)))/2;
 function score([x,y,z,w]){
  const a=pair(x,z),b=pair(y,w);
- return {a,b,delta:a===null||b===null?null:b-a,htr:a===null||b===null?null:1-Math.log(b)/Math.log(a),conflict:(a!==null&&b!==null&&(pair(y,y)-pair(x,x))*(pair(w,w)-pair(z,z))<0)};
+ const delta=a===null||b===null?null:b-a;
+ let htr=delta===null?null:1-Math.log(b)/Math.log(a);
+ if(htr===0 && delta!==0)htr=Math.log1p(delta/a)/(-Math.log(a));
+ return {a,b,delta,htr,conflict:(a!==null&&b!==null&&(pair(y,y)-pair(x,x))*(pair(w,w)-pair(z,z))<0)};
 }
 let branch=1, saved=[];
 const ids=["p0","p1","p2","p3"];

@@ -65,7 +65,9 @@ def _prepare(case, repeats, seed):
         raise ValueError("Provide choices A, B and X.")
     for label in labels.values():
         _check_text(label, "choice")
-    if len({label.strip() for label in labels.values()}) != len(_CODES):
+        if len(label.splitlines()) != 1 or label != label.strip():
+            raise ValueError("Use a single trimmed line per choice.")
+    if len(set(labels.values())) != len(_CODES):
         raise ValueError("Choices must be distinct.")
 
     arms = case["arms"]

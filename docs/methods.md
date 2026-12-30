@@ -57,7 +57,9 @@ The baseline stays fixed when taking differences. Leave-one-out effects can doub
 
 Sampling defaults to 128 orders and seed 42. When the sampled plan covers **every subset**, the engine uses exact Shapley weights on those same observations. The callback order and number of calls stay unchanged. The result records `method="exact"`, `requested_method="sample"`, `samples` and `seed`. This removes order sampling error. A single observation of a stochastic model can still be noisy.
 
-With partial coverage, each field has a `permutation_se` object with `weighted` and `pooled` standard errors. For each order, take the score after adding the field minus the score just before it. The standard error is the sample standard deviation of those differences divided by the square root of the number of orders. The engine aggregates units before taking differences so the calculation accounts for their covariance. A missing score or fewer than two orders gives `null`. The report shows these errors for the original priorities and control only.
+Starting in v0.4.3, negative seeds use their unsigned 64-bit representation. Positive seeds and zero retain their previous sequences. Earlier releases sampled the same orders for positive and negative seeds of equal magnitude. To reproduce an earlier negative-seed plan, use its absolute value. For the minimum signed seed, −2⁶³, use that same negative value.
+
+With partial coverage, each field has a `permutation_se` object with `weighted` and `pooled` standard errors. For each order, take the score after adding the field minus the score just before it. The standard error is the sample standard deviation of those differences divided by the square root of the number of orders. The engine aggregates units before taking differences so the calculation accounts for their covariance. A missing field score, including one outside the finite float range, or fewer than two orders gives `null`. The report shows these errors for the original priorities and control only.
 
 An observed SE of zero means the sampled differences were identical. Unseen orders can still differ. These errors describe order sampling with the model responses held fixed. They exclude variation across generations, prompts, models and grading rules. For stochastic systems, repeat the entire comparison with independent generations. Report that variation separately and record the evaluator, decoding settings, field order, weights and seed.
 
@@ -73,6 +75,7 @@ Pass the same options and `unit_count=len(units)` to `plan` to check the budget 
 
 - Use 1 to 128 unique field IDs and 1 to 4,096 unit IDs. Each ID must match `[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}`. Weights must be finite and nonnegative with a positive total.
 - Use finite, nonnegative losses. Invalid inputs are rejected even on a zero-weight unit. A sampled run needs a positive integer sample count and a signed 64-bit integer seed.
+- Integer losses and weights must convert exactly to the floating-point values used in reports. An integer such as 9,007,199,254,740,993 would silently round down and is rejected. The CLI also rejects a `select --min-score` threshold whose decimal value would change during conversion, such as `0.50000000000000001`.
 - The engine allows up to 1,048,576 mask-unit values, 1,000,000 sampled field additions and 16,777,216 unit comparisons. The last count is the number of field additions times the number of units. Exact attribution uses n × 2ⁿ⁻¹ additions.
 
 See the [local scoring guide](local-models.md) for token boundaries and the [research scoring rules](../research/study/METRICS.md) for the original four-unit benchmark.

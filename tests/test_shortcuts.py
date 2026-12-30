@@ -13,6 +13,16 @@ class ShortcutsTests(unittest.TestCase):
     def setUpClass(cls):
         cls.report = audit.results()
 
+    def test_source_blind_claim_order_and_permutation_control(self):
+        result = self.report["claim_order"]
+        self.assertEqual((result["training_triples"], result["held_out_triples"]), (48, 48))
+        self.assertEqual(result["original"], {
+            "correct": 144, "n": 144, "grounded": 96, "needs_citation": 96,
+        })
+        shuffled = result["all_orders"]
+        self.assertEqual(shuffled["n"], 864)
+        self.assertEqual(shuffled["correct"] * 3, shuffled["n"])
+
     def test_original_shortcuts_and_negative_control(self):
         for wording in self.report["shortcuts"]:
             for key, credit, ties in (

@@ -88,7 +88,7 @@ Copy the [JSON example](../examples/ideas/decision.json) and keep its four top-l
 - `choices` maps A and B to distinct outcomes and X to an insufficient-information option.
 - `arms` contains exactly five objects, each with `id`, `text` and `expected`. Supply them in any order. Give each arm the complete record. If the full answer is B, the key in canonical order must be B, B, A, B, X.
 
-The question, each choice and each record must contain nonblank text of at most 20,000 Unicode code points without NUL bytes. Labels must be distinct after trimming, as must the five records. The repeat count must be an integer from 1 to 13,107.
+The question, each choice and each record must contain nonblank text of at most 20,000 Unicode code points without NUL bytes. Use three distinct single-line choice labels without leading or trailing whitespace. A line break could otherwise insert another option into the rendered question. The five records must be distinct after trimming. The repeat count must be an integer from 1 to 13,107.
 
 Validation checks structure and the pattern of expected codes. It cannot establish what the records imply. Derive the answer key independently, for example by calculating each offer's cost. Verify that only the selected fact changes the decision, that both controls preserve the correct answer and that removing the fact really leaves the question open. Keep clues to the key out of all text fields. Across a suite, balance the correct labels and vary the order in which options appear.
 

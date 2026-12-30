@@ -150,6 +150,30 @@ class PromptProjects(unittest.TestCase):
             self.replay("--write-prompt", str(self.cut), code=2)
             self.assertFalse(self.cut.exists())
 
+    def test_precision_of_replayed_thresholds(self):
+        optimize_prompt(
+            self.blocks,
+            self.cases,
+            lambda _: "PRIVATE-KEY",
+            trace_path=self.trace,
+            min_score=0.5,
+            max_drop=0.5,
+        )
+        source = self.trace.read_text(encoding="utf-8")
+        for key, value in [
+            ("min_score", "0.50000000000000001"),
+            ("max_drop", "0.49999999999999999"),
+        ]:
+            raw = source.replace(f'"{key}": 0.5', f'"{key}": {value}')
+            self.assertNotEqual(raw, source)
+            self.trace.write_text(raw, encoding="utf-8")
+            self.replay(code=2)
+        self.trace.write_text(source, encoding="utf-8")
+        self.assertEqual(
+            self.replay("--min-score", "0.50", "--max-drop", "5e-1")["status"],
+            "verified",
+        )
+
     def test_empty_evidence_never_exports_or_passes_ci(self):
         for split in ("both", "verification"):
 

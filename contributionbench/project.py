@@ -13,6 +13,15 @@ from .optimize_files import reserve_outputs
 from .suite import grade, optimize, plan_masks, validate_cases
 
 
+def resolve_project_input(path, *, tests=False):
+    """Keep CLI and Action parsing consistent for in-workspace aliases."""
+    resolved = path.resolve(strict=True)
+    suffixes = {".jsonl", ".ndjson"} if tests else {".json"}
+    if (path.suffix.lower() in suffixes) != (resolved.suffix.lower() in suffixes):
+        raise ValueError("A symlink changes the input format. Use the target directly.")
+    return resolved
+
+
 def fingerprint(blocks, cases):
     raw = json.dumps(
         [blocks.fingerprint, cases], ensure_ascii=True, separators=(",", ":")
@@ -72,7 +81,8 @@ def templates_for(blocks, cases, repeats, max_masks):
     return {mask: blocks.prompt(mask) for mask in masks}
 
 
-def _overlap_check(templates, cases):
+def check_rendered_overlap(templates, cases):
+    """Check known cross-split collisions and return any deferred mask check."""
     # Different inputs can render identically if the longer one starts with a
     # removed paragraph. Equal rendered prompts must share the final line.
     dev = [c["input"] for c in cases if c["split"] == "dev"]
@@ -136,7 +146,7 @@ def run_project(
     # Keep both the scored cases and the fingerprint stable if a callback
     # changes the caller's original objects.
     cases = json.loads(json.dumps(cases, allow_nan=False))
-    check_overlap = _overlap_check(templates, cases)
+    check_overlap = check_rendered_overlap(templates, cases)
     rows = []
     lock = Lock()
     stopped = Event()

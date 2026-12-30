@@ -121,7 +121,7 @@ def run(args):
     with _report_file(args.json) as stream:
         result = _measure(args)
         if stream:
-            stream.write(_dump(result))
+            stream.write(_dump(result, stdout=stream is sys.stdout))
     if result.get("residual_bound"):
         message = "Residual bound enabled."
         if "residual_recoveries" in result:

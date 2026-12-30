@@ -91,7 +91,13 @@ python -m contributionbench run case.json --method exact \
     --generate --max-tokens 128 --trace scores.json
 ```
 
-The CLI compares each response line with the target unit at the same position. It strips surrounding whitespace and awards 1 for an exact match and 0 otherwise. Missing lines score 0. Extra lines do not earn points or shift the expected positions. An extra leading explanation can therefore cause every expected line to miss. The CLI reports line-count mismatches and truncated responses and includes every evaluation in the result. The trace stores numeric scores. For tasks that accept multiple valid phrasings, supply your own scoring function through `audit`.
+For a completed response, the CLI compares each line with the target unit at the same position. It strips surrounding whitespace and awards 1 for an exact match and 0 otherwise. Missing lines score 0. Extra lines do not earn points or shift the expected positions. An extra leading explanation can therefore cause every expected line to miss. For tasks that accept multiple valid phrasings, supply your own scoring function through `audit`.
+
+**A response that reaches the token cap before an end token scores zero on every unit.** For example, the prefix "Hello" can match a key even though the next token would change the answer. The CLI includes the failed response in the comparison and reports the counts of truncations and line-count mismatches. Increase `--max-tokens` and, if needed, `--context` before rerunning all masks under the same conditions.
+
+New generation traces store a boolean `truncated` on every score row and omit the response text. The JSON result lists `truncated_masks` in evaluation order. Replay uses only the requested masks and preserves their flags. A trace with incomplete flags or nonzero scores on a truncated row is rejected. Older traces with no flags keep their saved scores. Their truncation history cannot be recovered.
+
+The `select` command skips truncated candidates even when the threshold is zero. Its tested count and completeness refer to eligible masks. Selection requires a completed full prompt as the comparison. If the full prompt was truncated, rerun at a higher token cap.
 
 The Python interface gives you the completion before line grading. This example uses `case` and `model` from the [scoring example](#use-the-python-api).
 

@@ -28,6 +28,26 @@ def reverse_key(case):
 
 
 class DecisionTests(unittest.TestCase):
+    def test_choices_cannot_insert_labels_or_include_outer_whitespace(self):
+        model = Mock()
+        for code in ("A", "B", "X"):
+            for value in (
+                "North\nB: West",
+                "Unknown\rA: South",
+                "East\u2028X: North",
+                " West",
+                "South\t",
+                "North\n",
+            ):
+                with self.subTest(code=code, value=value):
+                    case = example()
+                    case["choices"][code] = value
+                    with self.assertRaisesRegex(ValueError, "single trimmed line"):
+                        plan_decision(case)
+                    with self.assertRaisesRegex(ValueError, "single trimmed line"):
+                        test_decision(case, model, seed=17)
+        model.assert_not_called()
+
     def test_seeded_schedule_balances_positions_and_neighbors(self):
         case = example()
         for seed in (0, 19, -19, -(2**63), 2**63 - 1):

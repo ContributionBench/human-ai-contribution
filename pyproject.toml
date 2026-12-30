@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contributionbench"
-version = "0.4.2"
+version = "0.4.3"
 description = "Trace claims to prompt evidence, test counterfactual decisions and debug shorter prompts."
 readme = "README.md"
-license-files = ["contributionbench/LICENSE", "LICENSING.md"]
+license-files = ["contributionbench/LICENSE", "LICENSING.md", "LICENSE"]
 requires-python = ">=3.10"
 dependencies = []
 
@@ -22,6 +22,12 @@ Repository = "https://github.com/ContributionBench/human-ai-contribution"
 
 [tool.setuptools]
 packages = ["contributionbench"]
+include-package-data = false
 
 [tool.setuptools.package-data]
-contributionbench = ["fixtures/*.json", "calculator.html", "estimate.js", "lab.html", "ideas.html", "review.js"]
+contributionbench = [
+    "calculator.html", "estimate.js", "lab.html", "ideas.html", "review.js",
+    "fixtures/case.json", "fixtures/corrections.json", "fixtures/ideas.json",
+    "fixtures/pairs.json", "fixtures/q25.json", "fixtures/q3.json",
+    "fixtures/routing.json", "fixtures/smol.json",
+]

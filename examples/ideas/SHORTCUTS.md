@@ -28,7 +28,22 @@ The [regression test](../../tests/test_shortcuts.py) checks that appending the o
 
 ## Identify an untraced claim without the source
 
-In all 96 original claim triples, exactly one claim contains the word "folder", "seal" or "filing" regardless of case. That claim is always the untraced one. This [post-hoc test](../../tests/test_recorded_shortcuts.py) uses only the displayed claim texts. It leaves support versus contradiction undecided and gives no evidence that a model used the shortcut.
+In all 96 original claim triples, exactly one claim contains the word "folder", "seal" or "filing" regardless of case. That claim is always the untraced one. This [post-hoc test](../../tests/test_recorded_shortcuts.py) uses only the displayed claim texts. This vocabulary check alone leaves support versus contradiction undecided. Adding the order of the claims recovers both verdicts in the next test.
+
+## Recover all three verdicts without the source
+
+**The order reveals more than the filing vocabulary alone.** The generator chooses the filing sentence with `i % 6` and the order of the three claims with `(i + f) % 6`, where `f` is fixed within a family. The second six examples therefore repeat the first six order patterns.
+
+We fit a table on cases 01 to 06 of each family and tested cases 07 to 12. The key consists of a family clue such as "must pay" and the filing sentence with digits masked. The table stores the three verdicts in display order. The predictor sees only the displayed claims. For a supported or contradicted verdict, it always cites passage 2 for debt and sequence and passages 1 and 2 otherwise. These citation positions were chosen with knowledge of the templates.
+
+| Evaluation on the same 48 held-out triples | Correct verdicts | Correct with sufficient citations among those requiring evidence |
+| --- | ---: | ---: |
+| Original order | 144 / 144 | 96 / 96 |
+| Every possible display order | 288 / 864 | 192 / 576 |
+
+The [control](shortcuts.py) constructs replies for both guides and runs them through the original [parser and grader](replay.py). The second row evaluates all six permutations per triple. Those permutations reuse the same facts. Changing order breaks this specific lookup, while the unrelated sentence is still recognizable.
+
+We designed the lookup after inspecting the generator. It shows that the original three-claim results alone cannot establish use of the source. It cannot tell us how the recorded models reached their answers. The [new evaluation](../claim_pairs/README.md) presents the same single claim in seven separate records. It requires the correct verdict on all seven and exact citations on all six decidable records.
 
 ## Compare one reviewer with two
 

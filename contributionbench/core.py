@@ -27,13 +27,22 @@ def _number(value, label, utility=False):
     if type(value) not in (int, float):
         raise ValueError(f"{label} must be numeric")
     try:
-        value = float(value)
+        converted = float(value)
     except OverflowError as exc:
         raise ValueError(f"{label} is outside the float range") from exc
+    if type(value) is int and converted != value:
+        raise ValueError(f"{label} integer would lose precision as a float")
+    value = converted
     if not math.isfinite(value) or value < 0 or (utility and value > 1):
         limits = "in [0, 1]" if utility else "nonnegative"
         raise ValueError(f"{label} must be finite and {limits}")
     return value
+
+
+def _decimal(value):
+    # A float's shortest round-tripping string can differ from its exact
+    # integer value above 2**53, even for a lossless integer conversion.
+    return Decimal(int(value)) if value >= 2**53 else Decimal(str(value))
 
 
 def validate_value(value, *, utility: bool) -> float:
@@ -88,7 +97,8 @@ def _design(n, method, samples, seed, max_evals, unit_count):
     else:
         if n * samples > MAX_STEPS:
             raise ValueError(f"samples times field count exceeds {MAX_STEPS}")
-        rng = random.Random(seed)
+        # Random uses abs(seed) for integer seeds. Use all 64 bits instead.
+        rng = random.Random(seed % (1 << 64))
         counts = [Counter() for _ in range(n)]
         for _ in range(samples):
             order = list(range(n))
@@ -176,12 +186,12 @@ def _summarize(delta, baseline, weights, loss):
     }
 
 
-def _permutation_se(n, i, counts, scores, samples):
+def _permutation_se(n, i, counts, scores, samples, estimate):
     """Standard errors over iid random orders, conditional on the fixed mask table."""
     bit = 1 << (n - i - 1)
     errors = {}
     for col, label in enumerate(("weighted", "pooled")):
-        if samples < 2 or scores[0][col] is None:
+        if samples < 2 or estimate[label] is None:
             errors[label] = None
             continue
         # Welford's recurrence with predecessor multiplicities. Aggregate the
@@ -220,7 +230,7 @@ def analyze(
 
     # Snapshot the schema and each response, even if the caller reuses a buffer.
     names, ids = list(fields), list(units)
-    weights = [Decimal(str(float(w))) for w in units.values()]
+    weights = [_decimal(float(w)) for w in units.values()]
     loss = mode == "loss"
     rows = {}
     for mask in masks:
@@ -232,7 +242,7 @@ def analyze(
         ):
             raise ValueError(f"expected {m} unit values for mask {mask}")
         rows[int(mask, 2)] = tuple(
-            Decimal(str(_number(v, f"{mode} for mask {mask}", not loss)))
+            _decimal(_number(v, f"{mode} for mask {mask}", not loss))
             for v in values
         )
 
@@ -285,6 +295,8 @@ def analyze(
                 "units": score["gains"],
             }
             if method == "sample":
-                row["permutation_se"] = _permutation_se(n, i, counts, scores, samples)
+                row["permutation_se"] = _permutation_se(
+                    n, i, counts, scores, samples, score
+                )
             result["attributions"].append(row)
     return result

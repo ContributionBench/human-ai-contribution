@@ -3,10 +3,11 @@
 import json
 import re
 from collections import Counter
+from itertools import permutations
 
 from .check_bridge import review
-from .design import FAMILIES, MODELS, cases
-from .replay import EVALUATORS, contrast, data
+from .design import FAMILIES, MODELS, cases, idea_input
+from .replay import EVALUATORS, contrast, data, grade_claims, read_claims
 
 
 def _template(family, omitted, claim):
@@ -72,6 +73,60 @@ def lookup(groups, marker):
     }
 
 
+def _claim_key(texts):
+    """Use only the three strings displayed to the reviewer."""
+    words = " ".join(texts)
+    clues = ("must pay", "finished earlier", "permit", "depot",
+             "membership", "sold at", "gate", "cheaper")
+    clue, = [word for word in clues if word in words]
+    note, = [s for s in texts if re.search(r"\b(folder|seal|filing)\b", s, re.I)]
+    return clue, re.sub(r"\d+", "#", note)
+
+
+def _blind_replies(texts, table):
+    key = _claim_key(texts)
+    statuses = table[key]
+    refs = "2" if key[0] in ("must pay", "finished earlier") else "1,2"
+    for letters in ("ABC", "RSP"):
+        code = dict(zip(("supported", "contradicted", "untraced"), letters))
+        yield "\n".join(
+            f"{i} {code[status]} {'-' if status == 'untraced' else refs}"
+            for i, status in enumerate(statuses, 1)
+        )
+
+
+def claim_order_control():
+    """Fit cases 01-06, grade 07-12 through both archived review guides."""
+    table, held = {}, []
+    for case in cases():
+        texts = idea_input(case)[1]
+        if int(case["id"].split("-")[-1]) <= 6:
+            key = _claim_key(texts)
+            if key in table:
+                raise ValueError("Repeated training feature.")
+            table[key] = tuple(case["claims"][i]["expected"] for i in case["order"])
+        else:
+            held.append(case)
+
+    def score(reorder):
+        totals = Counter()
+        for case in held:
+            orders = permutations(range(3)) if reorder else [case["order"]]
+            for order in orders:
+                item = dict(case, order=order)
+                replies = _blind_replies(idea_input(item)[1], table)
+                # Only the official parser and grader have access to the sources.
+                codes = {("lookup", item["id"], "review" + str(i)): reply
+                         for i, reply in enumerate(replies)}
+                parsed = read_claims(item, "lookup", codes)
+                for claim, gold in zip(parsed, item["claims"], strict=True):
+                    grade_claims(totals, claim, gold["expected"], item["family"])
+        return {k: totals[k] for k in ("correct", "n", "grounded", "needs_citation")}
+
+    return {"training_triples": len(table), "held_out_triples": len(held),
+            "original": score(False), "all_orders": score(True)}
+
+
 def _status(claim, slot):
     if slot == 2:
         return claim["status"]
@@ -125,6 +180,7 @@ def _common_error():
 
 def results():
     return {
+        "claim_order": claim_order_control(),
         "shortcuts": [
             {key: lookup(group, key) for key in ("none", "color", "seal_mod_4")}
             for group in (_examples(0), _examples(1))

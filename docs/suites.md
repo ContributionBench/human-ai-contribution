@@ -21,6 +21,8 @@ For your own project, [review the blocks](blocks.md), define the cases below and
 
 ## Prepare the cases
 
+Use `contributionbench split prompt.md --json blocks.json` to create an editable manifest. The output name must end in `.json` because the optimizer reads other prompt files as plain text. Symlinks for prompts or cases must preserve the input format.
+
 Put fixed instructions in the template and changing inputs in a UTF-8 JSON array. Save the following as `cases.json` to run the Python example below. The CLI also accepts one object per line in a `.jsonl` or `.ndjson` file.
 
 ```json
@@ -64,7 +66,7 @@ assert result["status"] == "rejected"
 print(result["verify"]["protected_failures"])
 ```
 
-The callback sees neither the answer key nor the split name. It controls where it sends the rendered text. Use a new trace path or omit it to keep scores in memory. This interface uses the CLI's character costs and 20-block limit. It checks for identical rendered prompts across the two splits. In large plans the exact check for the selected candidate can run after development and before verification. Related cases still require careful grouping.
+The callback sees neither the answer key nor the split name. It controls where it sends the rendered text. Use a new trace path or omit it to keep scores in memory. This interface uses the CLI's character costs and 20-block limit. It checks for identical rendered prompts across the two splits. Cost previews run the same initial overlap check. For large plans, the exact check for the selected candidate can run after development and before verification. A preview cannot check that choice in advance. Related cases still require careful grouping.
 
 For a real local example, follow [the GGUF predictor](../examples/local_predictor.py). For custom scoring, use the lower-level interface below.
 
@@ -102,7 +104,7 @@ For an application, pass `evaluate(case, mask, repeat)` to `optimize`. Call your
 
 For each mask the score is the fraction of passed checks across all cases and repeats in the split. Each case has the same number of checks and repeats. The signed change is the candidate score minus the original score.
 
-Set the acceptance rules before inspecting responses. The optimizer measures every planned mask on development cases and applies three rules.
+Set the acceptance rules before inspecting responses. The CLI rejects a threshold if converting it to a floating-point number and back changes its decimal value. This applies to both command-line flags and saved policies. For example, `0.5` is valid and `0.50000000000000001` would lose precision. The optimizer measures every planned mask on development cases and applies three rules.
 
 1. **Minimum score.** The selected version must pass at least one check and score at least `min_score` on each split. The default of `0.0` still rejects zero passes. For example, `--min-score 0.95` requires at least 19 passes out of 20 checks on each split. Set `min_score=1` in Python or `--min-score 1` on the CLI to require every check to pass. A candidate can qualify even when the original falls below the minimum.
 2. **Protected checks.** A protected check that passed on the original must still pass for the same case and repeat index. If both versions fail a check, it earns zero on both versions. Protection alone permits those persistent failures.
@@ -119,6 +121,8 @@ The optional Python hook `on_freeze(mask)` runs once before any verification cal
 | `unchanged` | Development selected the original and it met the minimum score on both splits. |
 
 The CLI option `--check` returns exit code 1 for a rejected result. Use `--require-cut` to also fail when the original wins. A cost preview cannot satisfy either flag and exits 2 when combined with one. Other invalid inputs also exit 2. `--write-prompt` writes only a verified, shorter template. Keep this file private. The numeric report includes IDs, masks, outcomes and sizes. Inspect them before sharing.
+
+Cost previews show the estimate and budget in USD to nine decimal places. Use fresh output paths in a private directory. The optimizer checks reserved files before writing and verifies their contents before reporting success. If it detects an external edit, it fails and leaves the changed file in place. With a trace requested and at least one completed grade, it keeps a diagnostic `.partial.jsonl` journal. This journal cannot be replayed. Avoid concurrent writes to these paths.
 
 ## Check an offline trace
 

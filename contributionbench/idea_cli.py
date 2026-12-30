@@ -340,19 +340,22 @@ def run(args):
     with _report_file(args.json) as output:
         result = _measure(args)
         if output is not None:
-            output.write(_dump(result))
+            output.write(_dump(result, stdout=output is sys.stdout))
     if result.get("mode") == "preview":
         return 0
     if args.json != Path("-"):
         _summary(args.action, result)
-    if args.action == "uptake" and result["invalid_pairs"]:
-        print(
-            f"Review format warning. {result['valid_pairs']}/{len(result['ideas'])} "
-            "complete review pairs. Check missing or malformed votes.",
-            file=sys.stderr,
-        )
-        if not result["valid_pairs"]:
-            return 1
+    if args.action in ("ideas", "uptake"):
+        rows = result["claims" if args.action == "ideas" else "ideas"]
+        valid = sum(row["reason"] != "invalid_review" for row in rows)
+        if valid < len(rows):
+            print(
+                f"Review format warning. {valid}/{len(rows)} complete review pairs. "
+                "Check missing or malformed votes.",
+                file=sys.stderr,
+            )
+            if not valid:
+                return 1
     return int(args.action == "counterfactual" and args.check and not result["passed"])
 
 

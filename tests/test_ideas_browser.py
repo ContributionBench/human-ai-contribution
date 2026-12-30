@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import unittest
 from pathlib import Path
 
@@ -57,6 +58,42 @@ class IdeaBrowserTests(unittest.TestCase):
             {"name": "report.json", "mimeType": "application/json", "buffer": data},
         )
 
+    def test_same_claim_changes_with_the_record(self):
+        from examples.claim_pairs import triples
+
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 770})
+        p.locator("#matched summary").press("Enter")
+        seen = set()
+        for variation in ("assignment", "threshold", "reading"):
+            p.select_option("#recordVariation", variation)
+            buttons = p.locator("#recordOptions button")
+            self.assertEqual(buttons.count(), 3)
+            for index, world in enumerate(next(triples("dev", variation=variation))):
+                self.assertEqual(p.text_content("#fixedClaim"), world["claim"])
+                source = world["prompt"]
+                seen.add(source)
+                office = source.split("Mika to ")[1].split()[0]
+                cutoff = source.split("at most ")[1].split(",")[0]
+                line = source.split(f"At {office} ")[1].split(".")[0]
+                a, b, c = map(int, re.findall(r"\d+", line))
+                choice = buttons.nth(index)
+                choice.press("Enter")
+                self.assertEqual(choice.get_attribute("aria-pressed"), "true")
+                self.assertEqual(
+                    p.text_content("#pairResult strong"),
+                    world["status"].capitalize() + ".",
+                )
+                self.assertEqual(
+                    p.text_content("#pairFacts"), f"{office} office · Cutoff {cutoff}"
+                )
+                self.assertIn(
+                    f"{a} + {b} = {a + b} or {a} + {c} = {a + c}.",
+                    p.text_content("#pairMath"),
+                )
+                self.assertLessEqual(p.evaluate("document.body.scrollWidth"), 320)
+        self.assertEqual(len(seen), 7)
+
     def test_offline_header_resources_remain_visible_and_private(self):
         p = self.page
         repo = "https://github.com/ContributionBench/human-ai-contribution"
@@ -68,7 +105,7 @@ class IdeaBrowserTests(unittest.TestCase):
             links = p.locator("header .resources a")
             self.assertEqual(
                 links.evaluate_all("nodes => nodes.map(a => a.href)"),
-                [f"{site}/{demo}.html", f"{repo}/blob/main/docs/{guide}.md", repo],
+                [f"{site}/{demo}.html", f"{repo}/blob/v0.4.3/docs/{guide}.md", repo],
             )
             for link in links.all():
                 self.assertEqual(link.get_attribute("target"), "_blank")

@@ -8,11 +8,11 @@
 
 Alder owes Birch seven credits. **"Alder must pay Birch"** and **"Birch must pay Alder"** share almost every word. Only one gets the debt right. [Switch to Reversal](https://contributionbench.github.io/human-ai-contribution/ideas.html) to see what a wording score misses. Then change the fact itself and check how the model answers.
 
-**New in [v0.4.2](CHANGELOG.md)** · Check for incomplete replies, preserve long inputs and catch unwritable output paths before a paid run.
+**New in [v0.4.3](CHANGELOG.md)** · Try the [matched claim benchmark](examples/claim_pairs/README.md). Keep one claim fixed and change the facts until the right verdict changes.
 
 ## Try your own writing
 
-Choose **Try your own** in [Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html) or [download the offline page](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Ideas.html). No installation or API key is needed. The page prepares two requests for separate chats. Copy them to a model you trust and paste the replies back. That service sees what you paste. The page makes no model calls. [Try a recorded writing example](docs/idea-lab.md).
+Choose **Try your own** in [Idea Lab](https://contributionbench.github.io/human-ai-contribution/ideas.html) or [download the offline page](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.3/ContributionBench-Ideas.html). No installation or API key is needed. The page prepares two requests for separate chats. Copy them to a model you trust and paste the replies back. That service sees what you paste. The page makes no model calls. [Try a recorded writing example](docs/idea-lab.md).
 
 | Your question | What to use |
 | --- | --- |
@@ -24,6 +24,14 @@ Choose **Try your own** in [Idea Lab](https://contributionbench.github.io/human-
 | How much easier did the exact words become to predict? | [Original H_TR](docs/methods.md), [contrast with an alternative](docs/contrast.md) or [group gains by evidence](docs/evidence.md). |
 
 The checklist score is the fraction of requested idea weight that two reviews find in the draft. It cannot establish a person's share of authorship. Agreement can still be wrong. [Inspect the experiments and limitations](examples/ideas/README.md).
+
+## Can a reviewer guess without reading the prompt?
+
+A [lookup using only the displayed claims](examples/ideas/SHORTCUTS.md#recover-all-three-verdicts-without-the-source) recovered 144 of 144 verdicts on a post-hoc split of our original examples. The order and wording revealed the answers. We kept those observations available for replay.
+
+The [replacement benchmark](examples/claim_pairs/README.md) tests one claim against seven separate records. Change just the assignment, the rule or the readings. For each change the facts can support the claim, contradict it or leave it open. A case passes only if both reviews get all seven right with exact citations. Development and test use different rules and names.
+
+From a checkout, run `python -B -S -m examples.claim_pairs` for the offline control. A reviewer that always says "untraced" gets 72 of 504 test verdicts right and passes 0 of 72 cases. These are automatic checks. No new model results are claimed.
 
 ## Test a correction
 
@@ -45,7 +53,7 @@ On [72 fresh pairs](examples/updates/README.md#fresh-test-on-six-more-families),
 
 Lock the instructions you need, test the rest in combinations, then check the shortest passing version on fresh cases.
 
-[**Try Prompt Lab**](https://contributionbench.github.io/human-ai-contribution/) · [Download the offline demo](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Lab.html) · [Compare your answers](https://contributionbench.github.io/human-ai-contribution/#compare)
+[**Try Prompt Lab**](https://contributionbench.github.io/human-ai-contribution/) · [Download the offline demo](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.3/ContributionBench-Lab.html) · [Compare your answers](https://contributionbench.github.io/human-ai-contribution/#compare)
 
 [![Prompt Lab shows a billing rule crossed out. Development still scores 64 of 64, but the cut fails on 53 held-out responses.](docs/lab.webp)](https://contributionbench.github.io/human-ai-contribution/)
 
@@ -78,7 +86,7 @@ Each example uses 8 fictional development cases, 12 verification cases and two r
 Use Python 3.10 or newer. The core toolkit and all three hosted adapters use the standard library. From a checkout, you can also run `python -m contributionbench` in place of `contributionbench` without installing.
 
 ```sh
-python -m pip install https://github.com/ContributionBench/human-ai-contribution/archive/refs/tags/v0.4.2.zip
+python -m pip install https://github.com/ContributionBench/human-ai-contribution/archive/refs/tags/v0.4.3.zip
 contributionbench idea-lab
 contributionbench lab --init routing
 contributionbench optimize routing/blocks.json --tests routing/cases.jsonl \
@@ -89,7 +97,7 @@ The first command after installation opens Idea Lab locally. Open `report.html` 
 
 ## Test your own prompt
 
-1. Choose **Use your prompt** in the [lab](https://contributionbench.github.io/human-ai-contribution/#start) to create `blocks.json` and `cases.jsonl`. For Markdown, use `contributionbench split prompt.md --json blocks.json`. Review the [block boundaries and locks](docs/blocks.md).
+1. Work in a private folder outside your checkout. Choose **Use your prompt** in the [lab](https://contributionbench.github.io/human-ai-contribution/#start) to create `blocks.json` and `cases.jsonl`. For Markdown, use `contributionbench split prompt.md --json blocks.json`. Review the [block boundaries and locks](docs/blocks.md).
 2. Add [test cases](docs/suites.md). Use exact answers, one line per check. Include realistic exceptions and keep related cases in the same split. For your own grader, use the [Python callback](docs/suites.md#run-an-offline-example-in-python).
 3. Preview the request count and estimated cost locally. This command needs no key.
 
@@ -111,7 +119,7 @@ The [GitHub Action](docs/action.md) compares the proposed file byte for byte wit
 
 **Paste your prompt and the AI's answer to estimate how much the prompt influenced the wording.** See which passages account for the change. You can also compare two prompts against the same answer or give key passages more weight.
 
-[**Download the offline calculator**](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Calculator.html) · [How the score works](docs/calculator.md) · [Run a local model](docs/local-models.md)
+[**Download the offline calculator**](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.3/ContributionBench-Calculator.html) · [How the score works](docs/calculator.md) · [Run a local model](docs/local-models.md)
 
 Open the downloaded HTML in your browser, choose **Clear both**, paste the two texts and click **Measure influence**. No installation, API key or uploads. The built-in estimate uses character patterns and can miss ideas expressed in different words.
 
@@ -222,9 +230,9 @@ Start with `--method loo` to remove one field at a time. Use `--method exact` to
 
 ## Privacy and development
 
-The standard toolkit runs locally. The field audit report contains IDs and numbers. The calculator displays your pasted text locally and offers a numeric export without the text. Prompt export writes the original text, and a callback you supply can send data elsewhere. Choose anonymous IDs if sharing a report. Keep input files and traces private.
+The standard toolkit runs locally. The field audit report contains IDs and numbers. The calculator displays your pasted text locally and offers a numeric export without the text. Prompt export writes the original text, and a callback you supply can send data elsewhere. Choose anonymous IDs if sharing a report. Keep input files and traces private. If working inside this checkout, put them in the ignored `private/` directory. Check staged files before pushing. Ignore rules cannot protect a file already tracked by Git.
 
-Run `python -B -S -m unittest discover -s tests` for the toolkit tests. Node.js enables the JavaScript estimator tests. [CI](.github/workflows/tests.yml) also checks the installed package, Chromium interactions and research replay. The [native CPU tests](docs/local-models.md#run-the-optional-cpu-tests) require a local checkpoint. See [changes in 0.4.2](CHANGELOG.md). The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
+Run `python -B -S -m unittest discover -s tests` for the toolkit tests. Node.js enables the JavaScript estimator tests. [CI](.github/workflows/tests.yml) also checks the installed package, Chromium interactions and research replay. The [native CPU tests](docs/local-models.md#run-the-optional-cpu-tests) require a local checkpoint. See [changes in 0.4.3](CHANGELOG.md). The [research archive](research/README.md) contains a separate benchmark, its replication code, and the earlier dashboard.
 
 The toolkit code is [MIT licensed](contributionbench/LICENSE). The grant excludes data files, third-party models, and the archived research. [License scope](LICENSING.md)
 

@@ -248,6 +248,74 @@ class OptimizeFileTests(unittest.TestCase):
             set(self.root.iterdir()), {self.prompt, self.tests, self.journal, path}
         )
 
+    def test_in_place_edit_to_reservation_preserves_edit_and_journal(self):
+        edited = b"x" * 2000
+
+        def write_in_place(_):
+            if self.client.call_count == 1:
+                self.trace.write_bytes(edited)
+            return self.good
+
+        self.client.side_effect = write_in_place
+        _, err = self.invoke(status=2)
+        self.assertIn("changed during optimization", err)
+        self.assertIn("Partial diagnostic", err)
+        self.assertEqual(self.trace.read_bytes(), edited)
+        self.check_files(self.trace, self.journal)
+        self.assertEqual(len(self.journal.read_text().splitlines()), 5)
+
+    def test_same_size_edit_after_write_still_fails(self):
+        def edit_trace(_):
+            stat = self.trace.stat()
+            self.trace.write_bytes(b"x" * stat.st_size)
+            os.utime(self.trace, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            return "<html></html>"
+
+        with patch("contributionbench.suite_report.render_suite", edit_trace):
+            _, err = self.invoke(status=2)
+        self.assertIn("changed during optimization", err)
+        self.check_files(self.trace, self.journal)
+        self.assertGreater(self.trace.stat().st_size, 0)
+        self.assertEqual(set(self.trace.read_bytes()), {ord("x")})
+
+    def test_preview_and_execution_check_rendered_overlap(self):
+        self.cases[1]["input"] = "\nOptional note.\nprivate-dev"
+        self.tests.write_text(json.dumps(self.cases))
+        for preview in (True, False):
+            _, err = self.invoke(preview=preview, status=2)
+            self.assertIn("identical across splits", err)
+            self.check_files()
+        self.client.assert_not_called()
+
+    def test_preview_reports_nine_decimal_places(self):
+        self.client.estimate.return_value = 0.000000123
+        _, err = self.invoke(preview=True)
+        self.assertIn("$0.000000492 / $1.000000000", err)
+        self.client.assert_not_called()
+
+    def test_rejects_rounded_thresholds_before_any_call(self):
+        for flag, value in [
+            ("--min-score", "0.50000000000000001"),
+            ("--max-drop", "0.49999999999999999"),
+        ]:
+            _, err = self.invoke(flag, value, status=2)
+            self.assertIn("precision", err)
+            self.check_files()
+        self.client.assert_not_called()
+
+    def test_split_manifest_needs_json_suffix(self):
+        for filename, expected in [
+            ("blocks.jsonl", 2),
+            ("blocks.txt", 2),
+            ("blocks", 2),
+            ("blocks.JSON", 0),
+        ]:
+            target = self.root / filename
+            with redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+                status = main(["split", str(self.prompt), "--json", str(target)])
+            self.assertEqual(status, expected)
+            self.assertEqual(target.exists(), expected == 0)
+
     def test_rejected_cut_removes_prompt_reservation(self):
         self.client.return_value = {"answer": "wrong"}
         self.invoke("--require-cut", status=1)

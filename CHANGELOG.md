@@ -1,5 +1,17 @@
 # ContributionBench changes
 
+## 0.4.3
+
+- [Check one claim against seven records](examples/claim_pairs/README.md). Each comparison changes one passage about an assignment, a cutoff or a reading. A strict pass requires both reviews to get every verdict right with exact citations. Try the example in [Idea Lab](docs/idea-lab.md). The new results are automated controls only.
+- [Reproduce the original shortcut](examples/ideas/SHORTCUTS.md#recover-all-three-verdicts-without-the-source). Wording and order alone recover 144 of 144 verdicts in a post-hoc split. The original data and model results remain available unchanged.
+- [Local generation](docs/local-models.md#generate-and-grade-answers) scores capped responses as zero and records which masks were truncated. Selection excludes incomplete candidates and requires a complete baseline. Older traces lack this information. Rerun if truncation could affect your comparison.
+- [Claim reviews](docs/ideas.md) warn on missing or malformed pairs and exit 1 when none are usable. JSON sent to standard output escapes Unicode for legacy consoles. Named reports remain UTF-8. Invalid provider totals and token breakdowns stop further requests and keep their cost reserved.
+- [Prompt Lab](docs/lab.md) protects edits when loading samples, checks mandatory language consistently with Python, uses the same Unicode whitespace rules, skips blank CSV records and separates navigation links on narrow screens.
+- [Prompt optimization](docs/suites.md) checks overlap during previews, prints nine decimal places for budgets and detects in-place output edits before accepting a trace. The CLI and [Action](docs/action.md) reject file aliases that change the parser. Save split manifests with a `.json` extension.
+- [Scoring](docs/methods.md) rejects integer inputs and decimal thresholds that would silently lose precision. Missing effects have unavailable sampling errors. Negative sample seeds now use a separate sequence. Positive seeds retain their existing behavior.
+- [Decision probes](docs/decision-htr.md) check the leading token and preserve tiny changes in direction. [Counterfactual choices](docs/counterfactual.md) must each fit one trimmed line.
+- The source distribution includes the inputs needed by the offline tests. Release guides are versioned. The root [license](LICENSE) states the existing toolkit-only scope. More generated files are ignored and the local calculator hides custom scorer error details.
+
 ## 0.4.2
 
 - [Prompt Lab](docs/lab.md) keeps long pastes intact and explains what to shorten before export. Test inputs preserve multiple lines. Comparisons flag incomplete cases and show which rows were excluded.

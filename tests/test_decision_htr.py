@@ -58,6 +58,18 @@ class DecisionScoreTests(unittest.TestCase):
         self.assertFalse(lost["opposite_directions"])
         self.assertEqual(decision_htr([0, 1], [0, 1])["htr"], 0)
 
+    def test_adjacent_probabilities_keep_the_direction_of_the_shift(self):
+        for start in (0.048, 0.1, 0.3):
+            for direction in (0.0, 1.0):
+                end = math.nextafter(start, direction)
+                result = decision_htr([start, start], [end, end])
+                self.assertEqual(result["shift"], end - start)
+                self.assertGreater(result["htr"] * result["shift"], 0)
+        self.assertEqual(decision_htr([0.048] * 2, [0.048] * 2)["htr"], 0)
+        # A well-separated pair still uses the original expression exactly.
+        large = decision_htr([0.23] * 2, [0.79] * 2)
+        self.assertEqual(large["htr"], 1 - math.log(0.79) / math.log(0.23))
+
     def test_missing_mapping_and_malformed_probabilities(self):
         result = decision_htr([None, 0.3], [0.4, 0.8])
         for key in ("htr", "shift", "opposite_directions", "reference_nats"):
@@ -120,6 +132,17 @@ class DecisionScoreTests(unittest.TestCase):
         ):
             with self.subTest(evidence=evidence), self.assertRaises(ValueError):
                 code_probability("K", evidence)
+
+    def test_first_token_must_begin_the_reply(self):
+        for k, v in ((0.8, 0.1), (0.1, 0.8)):
+            first = first_step(k, v)
+            code = first["token"]
+            self.assertIsNotNone(token_evidence(code + "\r\n", first))
+            for prefix in (" ", "\n", "\t", "\u3000"):
+                with self.subTest(code=code, prefix=prefix):
+                    self.assertIsNone(token_evidence(prefix + code, first))
+                    spaced = {**first, "token": prefix + code}
+                    self.assertIsNone(token_evidence(prefix + code, spaced))
 
     def test_token_evidence_checks_the_entire_top_list_before_discarding_text(self):
         first = first_step(*PROBS[0])

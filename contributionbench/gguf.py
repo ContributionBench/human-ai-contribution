@@ -14,9 +14,13 @@ _END = "<|im_end|>"
 _CHAT_PIECES = {_START.encode(), _END.encode(), b"<think>", b"</think>"}
 
 
+class _InputError(ValueError):
+    """An input or context diagnostic containing no caller-supplied text."""
+
+
 def _literal(text):
     if any(t in text for t in ("\x00", "<|", "<think>", "</think>")):
-        raise ValueError("NULs and reserved template markers are not allowed")
+        raise _InputError("NULs and reserved template markers are not allowed")
     return text.encode("utf-8")
 
 
@@ -238,7 +242,7 @@ class _LocalModel:
 
     def _check_context(self, required):
         if required > self._active.context:
-            raise ValueError(
+            raise _InputError(
                 f"Need {required} tokens, exceeding context {self._active.context}"
             )
 

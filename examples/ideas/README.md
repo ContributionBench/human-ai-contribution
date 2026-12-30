@@ -25,6 +25,8 @@ The four models answered 1,855 of 1,920 questions correctly. The strict check pa
 
 ## 2. Check the explanation
 
+**Historical result with a known shortcut.** A [source-blind lookup](SHORTCUTS.md#recover-all-three-verdicts-without-the-source) recovered 144/144 verdicts and 96/96 required citations on a post-hoc split using the wording and order of the claims. These figures describe the original templates. For a new evaluation use [matched claims with changed facts](../claim_pairs/README.md).
+
 The claim reviews receive the source text and three propositions, with one supported, one contradicted and one unrelated. The automatic keys come from the underlying relation. A second call uses different instructions and codes. A usable verdict requires agreement on the status and exact citations. The reviewer is the same model in both passes here. There are no independent human labels.
 
 | Reviewer | First pass correct / 288 | Agreed and correct | Agreed and wrong | Unresolved |

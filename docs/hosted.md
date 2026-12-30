@@ -129,8 +129,10 @@ Development includes every planned variant. Verification allows for the original
 
 ## Read the usage summary after a failure
 
+OpenAI input and output counts must be positive integers. When the provider supplies a total, it must equal input plus output. Cache reads and writes together must fit within the input count. Reasoning tokens must fit within the output count. The adapter accepts responses that omit these optional breakdowns. Missing or inconsistent required counts, or contradictory details, stop the run and leave the full request reservation outstanding.
+
 - `estimated_usd` uses reported input and output counts and adds 25% on reported cache-write tokens. It assumes no cache-read discounts.
 - `reserved_usd` covers requests still in flight or lacking trustworthy usage. A timeout may still incur a charge. Check the provider's usage dashboard before starting another run.
-- `requests` counts dispatches. `failed` counts provider and request failures, including incomplete responses, even when billing counts are available. A complete response with malformed review text can still be billable and contributes to `requests`. For checklist results, inspect [valid and invalid review pairs](uptake.md#check-review-completeness-before-interpreting-coverage) separately.
+- `requests` counts dispatches. `failed` counts provider and request failures, including incomplete responses, even when billing counts are available. A complete response with malformed review text can still be billable and contributes to `requests`. Check [claim review pairs](ideas.md#check-review-completeness) and [checklist review pairs](uptake.md#check-review-completeness-before-interpreting-coverage) separately.
 
 The adapter refuses redirects and never retries automatically. An incomplete answer, refusal, missing usage or transport failure stops new submissions. Requests already in flight can finish. If a response hit its output cap, review the cap and preview the revised budget before trying again.

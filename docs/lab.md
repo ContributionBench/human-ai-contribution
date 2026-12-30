@@ -2,7 +2,7 @@
 
 ## Compare your own recorded answers
 
-Open [Prompt Lab](https://contributionbench.github.io/human-ai-contribution/#compare) or the [offline HTML file](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.2/ContributionBench-Lab.html). From the main screen, choose **Compare answers**. Select **Load example**. Both versions score 2/4, yet one previous success became an error and one previous error was fixed. Select **New errors** to inspect the lost match. Select **Show all** to return to every case.
+Open [Prompt Lab](https://contributionbench.github.io/human-ai-contribution/#compare) or the [offline HTML file](https://github.com/ContributionBench/human-ai-contribution/releases/download/v0.4.3/ContributionBench-Lab.html). From the main screen, choose **Compare answers**. Select **Load example**. Both versions score 2/4, yet one previous success became an error and one previous error was fixed. Select **New errors** to inspect the lost match. Select **Show all** to return to every case.
 
 Choose **Clear all** to start with your own data. Paste the expected text and each version's reply for the same input into one row. Choose **Add case** for more rows. Alternatively, use **Import CSV** with a UTF-8 file of up to 1 MiB and 200 cases. Include this header in this order.
 
@@ -14,7 +14,7 @@ EAST,NORTH,WEST
 SOUTH,SOUTH,SOUTH
 ```
 
-Wrap fields containing commas, line breaks or quotes in double quotes. Double any quotes within the field. The comparison normalizes line endings and trims outer whitespace, then checks exact, case-sensitive equality. Internal spacing and punctuation count. A blank or whitespace-only field excludes the entire case from both scores. Empty rows are ignored.
+Wrap fields containing commas, line breaks or quotes in double quotes. Double any quotes within the field. The comparison normalizes line endings and trims outer whitespace using Python's `str.strip()` rules, then checks exact, case-sensitive equality. Internal spacing and punctuation count. A blank or whitespace-only field excludes the entire case from both scores. On import, blank lines and records with three empty or whitespace-only fields are skipped before numbering cases and applying the 200-case limit.
 
 **Partial scores** means at least one nonempty case is incomplete. If one of two candidate replies is missing and the other matches, the candidate score is 1/1. Only one of the two cases was scored. A missing reply may itself indicate a failure. Choose **Review incomplete cases** to find the excluded rows and their missing fields. Enter a missing value only if you have the original record. With no complete rows, the lab shows no scores and disables export.
 
@@ -103,7 +103,9 @@ Each exported model trace has 160 observations. The optimizer uses 64 developmen
 
 ## Prepare a new project
 
-**Use your prompt** prepares local files. Paste 2 to 64 plain paragraphs separated by blank lines. Lock the requirements and leave 1 to 16 paragraphs optional. Recheck the locks after editing the prompt. For Markdown headings or code fences, use the [CLI splitter](blocks.md).
+**Use your prompt** prepares local files. Paste plain paragraphs separated by blank lines. The browser uses the CLI's lock cues, including "don't", "mandatory" and "严禁". A standalone label such as "Rules:" can keep several paragraphs together in one locked block. Review the suggested locks, keep 2 to 64 blocks in total and leave 1 to 16 optional. Recheck the locks after editing the prompt. For Markdown headings or code fences, use the [CLI splitter](blocks.md).
+
+Closing the dialog keeps your inputs in the tab. **Load sample** is available only when all five fields are empty. Save your work before using **Clear all**.
 
 The starter accepts up to 24,000 characters of instructions, 4,000 per test input and 1,000 per expected answer. These limits count Unicode code points. Longer pastes stay visible for editing. Both downloads stay disabled until you correct the highlighted fields.
 

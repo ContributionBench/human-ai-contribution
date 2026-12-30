@@ -89,13 +89,19 @@ def decision_htr(reference: list, prompt: list) -> dict:
     after = sum(p) / 2 if None not in p else None
     base = None if before is None else -math.log(before)
     current = None if after is None else -math.log(after)
+    shift = after - before if available else None
+    htr = 1 - current / base if available else None
+    # Adjacent probabilities can round to the same log loss. Only redo
+    # that cancellation, preserving the recorded arithmetic otherwise.
+    if htr == 0.0 and shift != 0.0:
+        htr = math.log1p(shift / before) / base
     return {
         "reference_probability": before,
         "prompt_probability": after,
         "reference_nats": base,
         "prompt_nats": current,
-        "htr": 1 - current / base if available else None,
-        "shift": after - before if available else None,
+        "htr": htr,
+        "shift": shift,
         "by_mapping": shifts,
         "opposite_directions": shifts[0] * shifts[1] < 0 if available else None,
         "clip": FLOOR,
@@ -155,7 +161,9 @@ def token_evidence(reply: str, first: dict) -> list | None:
     """Extract only code log probabilities and the top-list cutoff."""
     if not isinstance(reply, str):
         return None
-    code = reply.strip()
+    # A newline after the label is harmless. Leading whitespace cannot
+    # precede a first token that is exactly the emitted one-letter code.
+    code = reply.rstrip()
     if (
         code not in ("K", "V")
         or not isinstance(first, dict)

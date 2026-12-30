@@ -129,7 +129,19 @@ details[open] summary .chevron{transform:rotate(180deg)}
 .local .metrics strong{color:var(--ink);font:600 14px var(--mono)}
 .local .chevron{margin-left:7px}
 .local .copy{padding:0 21px 17px;color:var(--sub);max-width:1000px;font-size:14px}
-#decisionLink{color:var(--green);font-weight:600;text-underline-offset:3px}
+#matched .between{margin:10px 0;gap:10px;flex-wrap:wrap}
+#matched label{display:flex;gap:10px;align-items:center;font-weight:600}
+#matched select{min-width:120px}
+#matched .segment{max-width:100%}
+#matched h3{font-size:17px;color:var(--ink);margin-top:16px}
+#pairResult{padding:12px 14px;background:var(--moss);border-radius:8px;color:var(--ink)}
+#pairResult[data-status="Contradicted"]{background:var(--wash)}
+#pairResult[data-status="Untraced"]{background:#f1f2ed}
+#pairResult .between{margin:0 0 4px;gap:4px 12px}
+#pairFacts{font-size:13px;font-weight:600}
+#pairMath{font-variant-numeric:tabular-nums}
+#pairResult+p{margin-top:12px}
+#decisionLink,#matched a{color:var(--green);font-weight:600;text-underline-offset:3px}
 .copy p+p{margin-top:9px}
 #historyDemo .pad{border-top:1px solid var(--line)}
 #historyDemo .grid{margin-top:14px;gap:24px;font-size:14px}
@@ -320,7 +332,7 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
     </div>
     <nav class="resources" aria-label="Online resources (open in new tabs)">
       <a href="https://contributionbench.github.io/human-ai-contribution/calculator.html" target="_blank" rel="noopener noreferrer external" aria-label="Calculator (opens online in a new tab)">Calculator <span aria-hidden="true"></span></a>
-      <a href="https://github.com/ContributionBench/human-ai-contribution/blob/main/docs/idea-lab.md" target="_blank" rel="noopener noreferrer external" aria-label="Guide to Idea Lab (opens online in a new tab)">Guide <span aria-hidden="true"></span></a>
+      <a href="https://github.com/ContributionBench/human-ai-contribution/blob/v0.4.3/docs/idea-lab.md" target="_blank" rel="noopener noreferrer external" aria-label="Guide to Idea Lab (opens online in a new tab)">Guide <span aria-hidden="true"></span></a>
       <a href="https://github.com/ContributionBench/human-ai-contribution" target="_blank" rel="noopener noreferrer external" aria-label="GitHub repository (opens online in a new tab)">GitHub <span aria-hidden="true"></span></a>
     </nav>
     <div class="row">
@@ -386,6 +398,33 @@ pre{font:13px/1.65 var(--mono);background:var(--moss);padding:10px 13px;border-r
         <p><b>H<sub>TR</sub></b> measures the relative drop in surprise for the paraphrase alone. A positive value means the paraphrase became easier to predict.</p>
         <p><b>Preference shift</b> measures how much the paraphrase gained or lost in percentage points (pp) when the model could choose only between the paraphrase and the reversal. The two likelihoods are normalized to sum to one.</p>
         <p><a id="decisionLink" href="https://contributionbench.github.io/human-ai-contribution/decisions.html" target="_blank" rel="noopener noreferrer external">Explore recorded decision H<sub>TR</sub> online</a> <span class="small">(opens in a new tab)</span></p>
+      </div>
+    </details>
+    <details class="panel local" id="matched">
+      <summary>
+        <span><strong>Can a reviewer guess from the wording?</strong></span>
+        <span class="metrics">One claim, seven records</span>
+        <svg aria-hidden="true" class="chevron"><use href="#down"/></svg>
+      </summary>
+      <div class="copy">
+        <p>In the original examples above, a lookup using the claims alone recovered 144 of 144 verdicts on a post-hoc split. The order of the claims and the filing sentence gave away the answers. We cannot tell whether a model used those clues.</p>
+        <p>Try this rule-based example. An office approves an application when its two readings add up to the cutoff or less. The second reading has two possible values. Change one fact and check both totals.</p>
+        <h3 id="fixedClaim">Mika's application is approved.</h3>
+        <div class="between">
+          <label for="recordVariation">Change
+            <select id="recordVariation">
+              <option value="assignment">Office</option>
+              <option value="threshold">Cutoff</option>
+              <option value="reading">Readings</option>
+            </select>
+          </label>
+          <div class="segment" role="group" id="recordOptions"></div>
+        </div>
+        <div id="pairResult" role="status" aria-atomic="true">
+          <div class="between"><strong></strong><span id="pairFacts"></span></div>
+          <p id="pairMath"></p>
+        </div>
+        <p>All three variations share the same untraced record at Sun. The joint score requires correct verdicts on all seven distinct records and exact citations whenever the facts settle the claim. <a href="https://github.com/ContributionBench/human-ai-contribution/tree/v0.4.3/examples/claim_pairs" target="_blank" rel="noopener noreferrer external">Inspect the benchmark on GitHub</a>.</p>
       </div>
     </details>
     <section id="experiment" aria-labelledby="decisionTitle">
@@ -584,6 +623,45 @@ function el(tag, text, className) {
   if (className) node.className = className;
   return node;
 }
+// The first development group shares one undecidable record across all three edits.
+const sharedRecord = {office:"Sun", cutoff:43, readings:[17,25,38]};
+const recordGroups = {
+  assignment: [
+    {...sharedRecord, office:"Oak", readings:[25,11,13]},
+    sharedRecord,
+    {...sharedRecord, office:"Bay", readings:[41,48,38]}
+  ],
+  threshold: [sharedRecord, {...sharedRecord, cutoff:35}, {...sharedRecord, cutoff:69}],
+  reading: [sharedRecord, {...sharedRecord, readings:[29,19,17]}, {...sharedRecord, readings:[23,16,14]}]
+};
+function showRecord(choice, {office, cutoff, readings}) {
+  for (const b of $("recordOptions").children) pressed(b, b === choice);
+  const [a,b,c] = readings;
+  const first = a + b, second = a + c;
+  const [status, reason] = Math.max(first, second) <= cutoff ? ["Supported", "Both totals qualify."] :
+    Math.min(first, second) > cutoff ? ["Contradicted", "Both totals exceed the cutoff."] :
+    ["Untraced", "Only one total qualifies. We need the second reading."];
+  $("pairResult").dataset.status = status;
+  $("pairResult").querySelector("strong").textContent = status + ".";
+  set("pairFacts", office + " office · Cutoff " + cutoff);
+  set("pairMath", a + " + " + b + " = " + first + " or " + a + " + " + c + " = " + second + ". " + reason);
+}
+function changeVariation() {
+  const selector = $("recordVariation"), group = $("recordOptions");
+  const variation = selector.value;
+  group.setAttribute("aria-label", selector.selectedOptions[0].textContent + " choices");
+  group.replaceChildren();
+  recordGroups[variation].forEach((record, i) => {
+    const label = variation === "assignment" ? record.office :
+      variation === "threshold" ? record.cutoff : "Set " + (i + 1);
+    const choice = button(label, () => showRecord(choice, record));
+    group.append(choice);
+    if (!i) showRecord(choice, record);
+    else pressed(choice, false);
+  });
+}
+$("recordVariation").onchange = changeVariation;
+changeVariation();
 function icon(name) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");

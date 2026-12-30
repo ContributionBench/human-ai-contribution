@@ -7,6 +7,7 @@ import json
 import os
 import sys
 from contextlib import ExitStack
+from decimal import Decimal, InvalidOperation
 from importlib.resources import files
 from pathlib import Path
 
@@ -18,6 +19,24 @@ from .report import render_html
 from .select import select_prompt
 
 
+def parse_threshold(text, option="--min-score"):
+    """Reject decimal thresholds that would change during float conversion."""
+    if text is None:
+        return None
+    try:
+        requested = Decimal(text)
+    except InvalidOperation:
+        raise ValueError(f"{option} must be a decimal from 0 to 1.") from None
+    if not requested.is_finite() or not 0 <= requested <= 1:
+        raise ValueError(f"{option} must be a decimal from 0 to 1.")
+    value = float(requested)
+    if Decimal(str(value)) != requested:
+        raise ValueError(
+            f"{option} would lose precision. Use fewer significant digits."
+        )
+    return value
+
+
 def _fixture(name):
     return (
         files("contributionbench")
@@ -26,8 +45,10 @@ def _fixture(name):
     )
 
 
-def _dump(obj):
-    return json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+def _dump(obj, *, stdout=False):
+    # A redirected terminal can silently replace unencodable characters.
+    # JSON escapes survive both strict and lossy legacy encodings.
+    return json.dumps(obj, ensure_ascii=stdout, indent=2, allow_nan=False) + "\n"
 
 
 def _strategy(parser, default):
@@ -120,7 +141,6 @@ def _parser():
     select.add_argument("--observations", type=Path, required=True, metavar="FILE")
     select.add_argument(
         "--min-score",
-        type=float,
         help="Minimum acceptable task score. Defaults to best observed.",
     )
     select.add_argument("--cost", choices=["chars", "fields"], default="chars")
@@ -204,8 +224,8 @@ def _summary(result):
     display = "<99%" if 0.9895 <= coverage < 0.99 else f"{coverage:.1%}"
     width = max([12] + [len(x["field"]) for x in rows])
     print(
-        f"{result['mode']} / {result['method']}  ·  {result['evaluations']} evaluations"
-        f"  ·  {display} weight coverage"
+        f"{result['mode']} / {result['method']}  |  {result['evaluations']} evaluations"
+        f"  |  {display} weight coverage"
     )
     if result.get("requested_method") == "sample":
         print(
@@ -250,18 +270,21 @@ def _run(args):
     if args.action == "select":
         _new_paths([args.write_prompt])
         choice = select_prompt(
-            case, _records(args.observations), min_score=args.min_score, cost=args.cost
+            case,
+            _records(args.observations),
+            min_score=parse_threshold(args.min_score),
+            cost=args.cost,
         )
         if args.write_prompt:
             _write(args.write_prompt, case.prompt(choice["mask"]))
         if args.json:
-            sys.stdout.write(_dump(choice))
+            sys.stdout.write(_dump(choice, stdout=True))
         else:
             print(
                 f"Keep: {', '.join(choice['keep']) or '(none)'}   Drop: {', '.join(choice['drop']) or '(none)'}"
             )
             print(
-                f"Mask {choice['mask']}  ·  Score {choice['score']:.4f} (full {choice['full_score']:.4f})"
+                f"Mask {choice['mask']}  |  Score {choice['score']:.4f} (full {choice['full_score']:.4f})"
             )
             print(
                 f"Optional {choice['cost']}: {choice['selected_cost']} (full {choice['full_cost']})"
@@ -313,6 +336,8 @@ def _run(args):
         ):
             raise ValueError("Model options require --model.")
     trace = []
+    truncation = {}
+    capped = []
     with ExitStack() as stack:
         if demo or args.observations:
             data = (
@@ -322,6 +347,7 @@ def _run(args):
             )
             observations = Observations(case, data)
             mode = observations.mode
+            truncation = observations.truncated
             compute = observations
         else:
             kwargs = {
@@ -345,13 +371,16 @@ def _run(args):
                         max_tokens=128 if args.max_tokens is None else args.max_tokens,
                     )
                 )
-                truncated = mismatches = 0
+                mismatches = 0
 
                 def compute(mask):
-                    nonlocal truncated, mismatches
+                    nonlocal mismatches
                     lines = model(case.prompt(mask)).splitlines()
-                    truncated += int(model.truncated)
+                    truncation[mask] = model.truncated
                     mismatches += int(len(lines) != len(expected))
+                    # A capped prefix can match the key before the model finishes.
+                    if model.truncated:
+                        return [0] * len(expected)
                     return [
                         int(i < len(lines) and lines[i].strip() == target)
                         for i, target in enumerate(expected)
@@ -367,18 +396,23 @@ def _run(args):
 
         def measure(mask):
             values = compute(mask)
+            if truncation.get(mask):
+                capped.append(mask)
             if args.trace:
                 kind = "losses" if mode == "loss" else "scores"
-                trace.append(
-                    {"mask": mask, kind: dict(zip(case.units, values, strict=True))}
-                )
+                row = {"mask": mask, kind: dict(zip(case.units, values, strict=True))}
+                if mask in truncation:
+                    row["truncated"] = truncation[mask]
+                trace.append(row)
             return values
 
         result = analyze(list(case.fields), case.weights, measure, mode=mode, **options)
-        if generate:
+        if truncation:
+            result["truncated_masks"] = capped
+            details = f"Line-count mismatches: {mismatches}. " if generate else ""
             print(
-                f"Line-count mismatches: {mismatches}. Truncated: {truncated}. "
-                "All responses included.",
+                f"{details}Truncated: {len(capped)}. "
+                "Truncated responses score zero on every unit.",
                 file=sys.stderr,
             )
         elif not demo and args.model and model.crossing_tokens:
@@ -401,7 +435,7 @@ def _run(args):
     if args.html:
         _write(args.html, render_html(result))
     if stdout_json:
-        sys.stdout.write(_dump(result))
+        sys.stdout.write(_dump(result, stdout=True))
     else:
         if args.json:
             _write(args.json, _dump(result))

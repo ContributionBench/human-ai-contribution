@@ -41,6 +41,11 @@ class ExplorerTests(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+    def test_adjacent_probabilities_preserve_direction(self):
+        for a, b in ((0.1, 0.10000000000000002), (0.10000000000000002, 0.1)):
+            values = self.p.evaluate("r => score(r)", [a, b, a, b])
+            self.assertGreater(values["htr"] * (b - a), 0)
+
     def test_each_measurement_matches_python(self):
         rows = self.p.evaluate("""() => rows.flatMap(c => c.records.slice(1).flatMap(r =>
           Object.keys(r.writers).map(m=>{

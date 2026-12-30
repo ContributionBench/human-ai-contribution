@@ -81,6 +81,38 @@ def _answer(response: dict) -> str:
     return answer
 
 
+def _openai_usage(usage):
+    """Check the reported breakdown before releasing any reservation."""
+    if not isinstance(usage, dict):
+        raise ValueError("Invalid OpenAI usage")
+    inputs = usage.get("input_tokens_details", {})
+    outputs = usage.get("output_tokens_details", {})
+    if not isinstance(inputs, dict) or not isinstance(outputs, dict):
+        raise ValueError("Invalid OpenAI token details")
+    incoming = usage.get("input_tokens")
+    outgoing = usage.get("output_tokens")
+    cached = inputs.get("cached_tokens", 0)
+    writes = inputs.get("cache_write_tokens", 0)
+    reasoning = outputs.get("reasoning_tokens", 0)
+    if (
+        type(incoming) is not int
+        or incoming < 1
+        or type(outgoing) is not int
+        or outgoing < 1
+        or type(cached) is not int
+        or cached < 0
+        or type(writes) is not int
+        or not 0 <= writes <= incoming - cached
+        or type(reasoning) is not int
+        or not 0 <= reasoning <= outgoing
+    ):
+        raise ValueError("Invalid OpenAI token counts")
+    total = usage.get("total_tokens", incoming + outgoing)
+    if type(total) is not int or total != incoming + outgoing:
+        raise ValueError("Inconsistent OpenAI token total")
+    return incoming, outgoing, writes
+
+
 def _valid_usd(value):
     return type(value) in (int, float) and 0 <= value < math.inf
 
@@ -249,9 +281,6 @@ class OpenAI(_Metered):
     def _settle(self, response, reservation):
         if response["model"] != self.model or response["service_tier"] != "default":
             raise ValueError("Unexpected OpenAI model or pricing tier")
-        incoming = response["usage"]["input_tokens"]
-        outgoing = response["usage"]["output_tokens"]
-        details = response["usage"].get("input_tokens_details", {})
-        writes = details.get("cache_write_tokens", 0)
+        incoming, outgoing, writes = _openai_usage(response.get("usage"))
         usage = self._charge(incoming, outgoing, writes, reservation)
         return {**usage, "answer": _answer(response)}
